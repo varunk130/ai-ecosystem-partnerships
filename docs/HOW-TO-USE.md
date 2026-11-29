@@ -81,6 +81,8 @@ Win rate with a partner attached: 71% | without: 40%
 | `--json` | all except `report` | Shorthand for `--format json` |
 | `--partner NAME` | all except `report` | Show one partner only, matched case-insensitively |
 | `--weights FILE` | `score`, `report` | Score with custom weights from a JSON file |
+| `--out FILE` | `report` | Where to write the page; `report.html` is the default |
+| `--title TEXT` | `report` | Title at the top of the page; `Partner ecosystem review` is the default |
 | `--opportunities FILE` | `overlap` | Rank each partner's plays by priority and open amount, and add an `open_amount` column |
 
 A weights file names all five dimensions and sums to 1. See `data/weights.pipeline-heavy.json` for an example.
