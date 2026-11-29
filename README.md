@@ -44,6 +44,8 @@ cd ai-ecosystem-partnerships
 python -m partner_ecosystem report        # writes report.html from the sample data
 ```
 
+Open `report.html` in any browser. It works offline and prints to one page.
+
 To use the skills with Claude Code, copy one into place, for example `cp -r skills/ecosystem-review ~/.claude/skills/`, and ask "run an ecosystem review".
 
 ## What's inside
