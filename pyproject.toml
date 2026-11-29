@@ -27,6 +27,7 @@ keywords = ["partnerships", "executive-report", "partner-ecosystem", "co-sell", 
 Homepage = "https://github.com/varunk130/ai-ecosystem-partnerships"
 Documentation = "https://github.com/varunk130/ai-ecosystem-partnerships/blob/main/docs/HOW-TO-USE.md"
 Changelog = "https://github.com/varunk130/ai-ecosystem-partnerships/blob/main/CHANGELOG.md"
+Issues = "https://github.com/varunk130/ai-ecosystem-partnerships/issues"
 
 [project.scripts]
 partner-eco = "partner_ecosystem.cli:main"
