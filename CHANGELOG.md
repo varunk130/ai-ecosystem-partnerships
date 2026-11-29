@@ -5,6 +5,10 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+- `--version` flag
+- The report declares light and dark color schemes and labels its headline numbers for screen readers
+
 ## [0.3.0] - 2026-11-26
 
 ### Added
