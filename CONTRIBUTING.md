@@ -25,4 +25,5 @@ Open an issue describing the partnership problem you are trying to solve and the
 ```bash
 python -m unittest discover -v
 python -m partner_ecosystem score data/partners.csv
+python -m partner_ecosystem report --out report.html
 ```
