@@ -29,6 +29,15 @@ REQUIRED_SECTIONS = [
 KEBAB = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 
 
+def unquote(value: str) -> str:
+    """Strip one pair of YAML quotes; '' inside single quotes is an escaped quote."""
+    if len(value) >= 2 and value[0] == value[-1] == "'":
+        return value[1:-1].replace("''", "'")
+    if len(value) >= 2 and value[0] == value[-1] == '"':
+        return value[1:-1]
+    return value
+
+
 def parse_frontmatter(text: str) -> dict[str, str] | None:
     if not text.startswith("---\n"):
         return None
@@ -39,7 +48,7 @@ def parse_frontmatter(text: str) -> dict[str, str] | None:
     for line in text[4:end].splitlines():
         if ":" in line and not line.startswith((" ", "\t")):
             key, value = line.split(":", 1)
-            fields[key.strip()] = value.strip().strip("'\"")
+            fields[key.strip()] = unquote(value.strip())
     return fields
 
 
