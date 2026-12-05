@@ -137,4 +137,4 @@ Key assumptions: [list, each with source]
 - [deal-structure-designer](../deal-structure-designer/SKILL.md): the structure the investment lines come from
 - [partner-due-diligence](../partner-due-diligence/SKILL.md): evidence behind the risk section
 - [partnership-renewal-review](../partnership-renewal-review/SKILL.md): where these targets get checked at term end
-- [Joint business plan](https://github.com/varunk130/ai-ecosystem-partnerships/blob/main/skills/joint-business-plan/SKILL.md): turning the approved case into a shared plan
+- [joint-business-plan](https://github.com/varunk130/ai-ecosystem-partnerships/blob/main/skills/joint-business-plan/SKILL.md): turning the approved case into a shared plan
