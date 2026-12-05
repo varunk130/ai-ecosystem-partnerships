@@ -1,0 +1,80 @@
+"""Tests for scripts/validate_skills.py. Standard library only."""
+
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
+
+import validate_skills as v  # noqa: E402
+
+SECTIONS = "".join(f"\n{s}\n\ntext\n" for s in v.REQUIRED_SECTIONS)
+
+
+def skill(description: str, body: str = SECTIONS) -> str:
+    return f"---\nname: demo-skill\ndescription: {description}\n---\n\n# Demo\n{body}"
+
+
+class ParseFrontmatterTests(unittest.TestCase):
+    def test_unescapes_single_quoted_value(self):
+        fm = v.parse_frontmatter(skill("'One company''s agent. Use when: x.'"))
+        self.assertEqual(fm["description"], "One company's agent. Use when: x.")
+
+    def test_keeps_inner_quotes_of_double_quoted_value(self):
+        fm = v.parse_frontmatter(skill('"Say \'hi\'. Use when: x."'))
+        self.assertEqual(fm["description"], "Say 'hi'. Use when: x.")
+
+    def test_accepts_crlf(self):
+        fm = v.parse_frontmatter(skill("'Use when: x.'").replace("\n", "\r\n"))
+        self.assertEqual(fm["name"], "demo-skill")
+
+    def test_missing_frontmatter(self):
+        self.assertIsNone(v.parse_frontmatter("# No frontmatter\n"))
+
+
+class CheckSkillTests(unittest.TestCase):
+    def check(self, text: str) -> list[str]:
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "skills" / "demo-skill" / "SKILL.md"
+            path.parent.mkdir(parents=True)
+            path.write_text(text, encoding="utf-8")
+            old_root, v.ROOT = v.ROOT, Path(tmp)
+            try:
+                return v.check_skill(path, "skills/demo-skill/SKILL.md")
+            finally:
+                v.ROOT = old_root
+
+    def test_valid_skill(self):
+        self.assertEqual(self.check(skill("'Does a thing. Use when: x.'")), [])
+
+    def test_block_scalar_description(self):
+        errors = self.check(skill(">"))
+        self.assertTrue(any("block scalars" in e for e in errors), errors)
+
+    def test_description_too_long(self):
+        errors = self.check(skill("'Use when: " + "x" * 1100 + "'"))
+        self.assertTrue(any("max 1024" in e for e in errors), errors)
+
+    def test_broken_relative_link(self):
+        body = SECTIONS + "\n- [gone](../missing-skill/SKILL.md)\n"
+        errors = self.check(skill("'Use when: x.'", body))
+        self.assertTrue(any("broken link" in e for e in errors), errors)
+
+    def test_external_and_anchor_links_are_ignored(self):
+        body = SECTIONS + "\n[a](https://example.com/x) [b](#process)\n"
+        self.assertEqual(self.check(skill("'Use when: x.'", body)), [])
+
+    def test_sections_out_of_order(self):
+        body = "".join(f"\n{s}\n\ntext\n" for s in reversed(v.REQUIRED_SECTIONS))
+        errors = self.check(skill("'Use when: x.'", body))
+        self.assertTrue(any("out of order" in e for e in errors), errors)
+
+    def test_repository_skills_are_valid(self):
+        readme = (v.ROOT / "README.md").read_text(encoding="utf-8")
+        for path in sorted(v.SKILLS.glob("*/SKILL.md")):
+            self.assertEqual(v.check_skill(path, readme), [], path)
+
+
+if __name__ == "__main__":
+    unittest.main()
