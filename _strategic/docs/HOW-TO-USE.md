@@ -8,8 +8,11 @@ The skills are plain Markdown folders. Install them with the script or copy them
 ./install.sh                         # all skills, user level (~/.claude/skills)
 ./install.sh --project               # all skills, current project (.claude/skills)
 ./install.sh partnership-thesis      # only the named skills
+./install.sh --list                  # list the available skills
 cp -r skills/negotiation-prep ~/.claude/skills/   # manual install
 ```
+
+Names are checked before anything is copied, so a typo installs nothing. Tab-completed paths such as `skills/negotiation-prep/` work too.
 
 For GitHub Copilot or another agent that reads instruction files, point it at the `SKILL.md` you want, or paste its contents into the agent's custom instructions.
 
