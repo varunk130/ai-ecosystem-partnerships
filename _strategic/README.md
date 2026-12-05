@@ -103,7 +103,7 @@ Each example follows one synthetic company through a skill, showing the input an
 ## Related work
 
 - [ai-ecosystem-partnerships](https://github.com/varunk130/ai-ecosystem-partnerships): run an existing partner portfolio on evidence: scoring, tiering, co-sell account mapping, attribution, QBRs, and joint business plans
-- [ai-partner-ecosystem-analysis](https://github.com/varunk130/ai-partner-ecosystem-analysis): research any ISV or partner from its public site
+- [partner-research](https://github.com/varunk130/ai-ecosystem-partnerships/blob/main/skills/partner-research/SKILL.md): research any ISV or partner from its public site (formerly ai-partner-ecosystem-analysis, now archived)
 - [ai-gtm-skill-library](https://github.com/varunk130/ai-gtm-skill-library): 37 opinionated GTM skills across the full discover to renew lifecycle
 - [ai-revops](https://github.com/varunk130/ai-revops): multi-agent runtime across GTM, Partnerships, and RevOps
 - [claude-code-skills](https://github.com/varunk130/claude-code-skills): 42 production-grade skills across AI UX, AI marketing, finance, product, strategy, and game theory
