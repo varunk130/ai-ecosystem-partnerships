@@ -65,6 +65,7 @@ cd ai-strategic-partnerships-skills
 ./install.sh                      # all skills to ~/.claude/skills
 ./install.sh negotiation-prep     # or only the ones you need
 ./install.sh --project            # or into this project's .claude/skills
+./install.sh --list               # see what is available
 ```
 
 Then ask Claude Code in plain language, for example:
