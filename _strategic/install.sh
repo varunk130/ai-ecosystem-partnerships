@@ -15,7 +15,11 @@ for arg in "$@"; do
   case "$arg" in
     --project) dest="$PWD/.claude/skills" ;;
     -h|--help) sed -n '2,7p' "$0"; exit 0 ;;
-    *) names+=("$arg") ;;
+    *)
+      # Accept tab-completed paths such as skills/negotiation-prep/.
+      name="${arg%/}"
+      names+=("${name#skills/}")
+      ;;
   esac
 done
 
