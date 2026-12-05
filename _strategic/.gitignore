@@ -2,3 +2,6 @@
 __pycache__/
 *.pyc
 .venv/
+
+# Created by ./install.sh --project when run inside this repo
+.claude/
