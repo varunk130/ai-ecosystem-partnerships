@@ -4,7 +4,7 @@
 Checks:
   - YAML frontmatter with `name` and `description`
   - `name` is kebab-case and matches the skill's folder name
-  - `description` includes explicit "Use when:" triggers
+  - `description` includes explicit "Use when:" triggers and fits in 1024 chars
   - the six required sections are present, in order
   - every skill is listed in the root README
 
@@ -26,6 +26,7 @@ REQUIRED_SECTIONS = [
     "## Guardrails",
     "## Related",
 ]
+MAX_DESCRIPTION = 1024  # Claude Code's limit for a skill description
 KEBAB = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 
 
@@ -71,6 +72,8 @@ def check_skill(path: Path, root_readme: str) -> list[str]:
         errors.append(f"{rel}: write description on one line; block scalars are not supported")
     elif "Use when:" not in description:
         errors.append(f"{rel}: description has no 'Use when:' triggers")
+    if len(description) > MAX_DESCRIPTION:
+        errors.append(f"{rel}: description is {len(description)} chars (max {MAX_DESCRIPTION})")
 
     positions = [text.find(f"\n{s}\n") for s in REQUIRED_SECTIONS]
     for section, pos in zip(REQUIRED_SECTIONS, positions):
