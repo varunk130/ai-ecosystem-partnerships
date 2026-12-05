@@ -39,6 +39,7 @@ def unquote(value: str) -> str:
 
 
 def parse_frontmatter(text: str) -> dict[str, str] | None:
+    text = text.replace("\r\n", "\n")
     if not text.startswith("---\n"):
         return None
     end = text.find("\n---", 4)
