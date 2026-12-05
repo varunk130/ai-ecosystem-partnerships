@@ -123,5 +123,5 @@ Invested: [x] vs planned [y] | Return: [x] vs planned [y]
 - [partnership-thesis](../partnership-thesis/SKILL.md): the thesis being tested
 - [negotiation-prep](../negotiation-prep/SKILL.md): for renegotiate outcomes
 - [partner-exec-briefing](../partner-exec-briefing/SKILL.md): preparing the exec conversation about the decision
-- [Partner fit scorecard](https://github.com/varunk130/ai-ecosystem-partnerships/blob/main/skills/partner-fit-scorecard/SKILL.md): portfolio context for the call
-- [Partner QBR brief](https://github.com/varunk130/ai-ecosystem-partnerships/blob/main/skills/partner-qbr-brief/SKILL.md): quarterly performance history
+- [partner-fit-scorecard](https://github.com/varunk130/ai-ecosystem-partnerships/blob/main/skills/partner-fit-scorecard/SKILL.md): portfolio context for the call
+- [partner-qbr-brief](https://github.com/varunk130/ai-ecosystem-partnerships/blob/main/skills/partner-qbr-brief/SKILL.md): quarterly performance history
