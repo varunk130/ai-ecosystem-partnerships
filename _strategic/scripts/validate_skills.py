@@ -66,7 +66,10 @@ def check_skill(path: Path, root_readme: str) -> list[str]:
         errors.append(f"{rel}: name '{name}' is not kebab-case")
     if name != path.parent.name:
         errors.append(f"{rel}: name '{name}' does not match folder '{path.parent.name}'")
-    if "Use when:" not in fm.get("description", ""):
+    description = fm.get("description", "")
+    if description[:1] in (">", "|"):
+        errors.append(f"{rel}: write description on one line; block scalars are not supported")
+    elif "Use when:" not in description:
         errors.append(f"{rel}: description has no 'Use when:' triggers")
 
     positions = [text.find(f"\n{s}\n") for s in REQUIRED_SECTIONS]
