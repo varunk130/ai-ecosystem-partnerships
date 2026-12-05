@@ -23,12 +23,16 @@ if [ ${#names[@]} -eq 0 ]; then
   for dir in "$src"/*/; do names+=("$(basename "$dir")"); done
 fi
 
-mkdir -p "$dest"
+# Check every name first so a typo does not leave a partial install behind.
 for name in "${names[@]}"; do
   if [ ! -f "$src/$name/SKILL.md" ]; then
     echo "Unknown skill: $name" >&2
     exit 1
   fi
+done
+
+mkdir -p "$dest"
+for name in "${names[@]}"; do
   rm -rf "${dest:?}/$name"
   cp -r "$src/$name" "$dest/$name"
   echo "Installed $name"
