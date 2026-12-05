@@ -120,5 +120,5 @@ Post-meeting capture (fill within 24 hours):
 - [negotiation-prep](../negotiation-prep/SKILL.md): when the meeting is a negotiation
 - [partnership-renewal-review](../partnership-renewal-review/SKILL.md): exec meetings ahead of term end
 - [ecosystem-landscape-map](../ecosystem-landscape-map/SKILL.md): context on the partner's competitive position
-- [Partner QBR brief](https://github.com/varunk130/ai-ecosystem-partnerships/blob/main/skills/partner-qbr-brief/SKILL.md): source for performance numbers
-- [Joint business plan](https://github.com/varunk130/ai-ecosystem-partnerships/blob/main/skills/joint-business-plan/SKILL.md): commitments to reference
+- [partner-qbr-brief](https://github.com/varunk130/ai-ecosystem-partnerships/blob/main/skills/partner-qbr-brief/SKILL.md): source for performance numbers
+- [joint-business-plan](https://github.com/varunk130/ai-ecosystem-partnerships/blob/main/skills/joint-business-plan/SKILL.md): commitments to reference
