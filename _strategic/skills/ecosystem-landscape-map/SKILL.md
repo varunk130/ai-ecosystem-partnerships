@@ -82,7 +82,7 @@ Ask: when a buyer's agent is solving a problem we solve, where does it look? Lis
 | Candidate | Layer | Reach | Fit | Effort | Comp. risk | Tier | Evidence |
 |-----------|-------|-------|-----|--------|-----------|------|----------|
 | Halcyon Cloud | Cloud | 5 | 4 | 4 | 4 | Pursue now | 60% of ICP runs here |
-| Corvid Labs | Model provider | 4 | 4 | 5 | 2 | Pursue now (guarded) | Ships adjacent feature |
+| Corvid Labs | Model provider | 4 | 4 | 5 | 2 | Build presence (guarded) | Ships adjacent feature |
 | Lumen Agent Hub | Agent marketplace | 3 | 4 | 5 | 5 | Build presence | Self-serve listing |
 
 ### Where must our capability be reachable by agents
