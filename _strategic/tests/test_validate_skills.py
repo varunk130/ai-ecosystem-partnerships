@@ -65,6 +65,17 @@ class CheckSkillTests(unittest.TestCase):
         body = SECTIONS + "\n[a](https://example.com/x) [b](#process)\n"
         self.assertEqual(self.check(skill("'Use when: x.'", body)), [])
 
+    def test_section_inside_code_block_does_not_count(self):
+        sections = [s for s in v.REQUIRED_SECTIONS if s != "## Related"]
+        body = "".join(f"\n{s}\n\ntext\n" for s in sections)
+        body = body.replace("## Guardrails", "```markdown\n## Related\n```\n\n## Guardrails")
+        errors = self.check(skill("'Use when: x.'", body))
+        self.assertIn("skills/demo-skill/SKILL.md: missing section '## Related'", errors)
+
+    def test_links_inside_code_block_are_ignored(self):
+        body = SECTIONS + "\n```markdown\n[template](../placeholder/SKILL.md)\n```\n"
+        self.assertEqual(self.check(skill("'Use when: x.'", body)), [])
+
     def test_sections_out_of_order(self):
         body = "".join(f"\n{s}\n\ntext\n" for s in reversed(v.REQUIRED_SECTIONS))
         errors = self.check(skill("'Use when: x.'", body))
