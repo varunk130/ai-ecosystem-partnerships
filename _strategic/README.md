@@ -81,7 +81,7 @@ Then ask Claude Code in plain language, for example:
 Each example follows one synthetic company through a skill, showing the input and the finished output.
 
 - [Partnership thesis: Kestrel AI and an enterprise workflow platform](examples/partnership-thesis-kestrel-ai.md)
-- [Deal structure: Northwind Data embedding a model provider's API](examples/deal-structure-northwind-data.md)
+- [Deal structure: Halcyon Cloud embedding Northwind Data's forecasting API](examples/deal-structure-northwind-data.md)
 - [Agentic trust agreement: a procurement agent acting in a supplier portal](examples/agentic-trust-agreement-procurement.md)
 - [Ecosystem landscape map: where Kestrel AI must be reachable](examples/ecosystem-landscape-map-kestrel-ai.md)
 - [Agent ecosystem distribution: Kestrel AI's MCP server and listings](examples/agent-ecosystem-distribution-kestrel-ai.md)
