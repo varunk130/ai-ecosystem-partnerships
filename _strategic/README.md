@@ -86,6 +86,7 @@ Each example follows one synthetic company through a skill, showing the input an
 - [Agent ecosystem distribution: Kestrel AI's MCP server and listings](examples/agent-ecosystem-distribution-kestrel-ai.md)
 - [Cloud marketplace GTM: Northwind Data's first marketplace listings](examples/cloud-marketplace-gtm-northwind-data.md)
 - [Partner due diligence: Northwind Data vetting Halcyon Cloud](examples/partner-due-diligence-halcyon-cloud.md)
+- [Model provider dependency: Kestrel AI's plan when its model is retired](examples/model-provider-dependency-kestrel-ai.md)
 - [Partnership business case: approving the Halcyon OEM deal](examples/partnership-business-case-northwind-data.md)
 - [Negotiation prep: countering Halcyon's revenue-share proposal](examples/negotiation-prep-halcyon-cloud.md)
 - [Term sheet: Northwind Data and Halcyon Cloud](examples/term-sheet-builder-halcyon-cloud.md)
