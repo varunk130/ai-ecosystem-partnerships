@@ -119,4 +119,5 @@ Agents in scope: [list] | Systems: [list] | Status: draft for security and legal
 - [partner-due-diligence](../partner-due-diligence/SKILL.md): security and AI practices review before this agreement
 - [agent-ecosystem-distribution](../agent-ecosystem-distribution/SKILL.md): when the agent is distributed through a partner platform
 - [term-sheet-builder](../term-sheet-builder/SKILL.md): carrying agreed terms into the deal
+- [model-provider-dependency](../model-provider-dependency/SKILL.md): when the agent's own model provider changes or retires the model behind it
 - [integration-launch-plan](https://github.com/varunk130/ai-ecosystem-partnerships/blob/main/skills/integration-launch-plan/SKILL.md): gating launch on this checklist

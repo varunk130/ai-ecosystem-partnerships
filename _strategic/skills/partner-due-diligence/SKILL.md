@@ -115,5 +115,6 @@ Scope: [what we will depend on them for] | Depth: [Light / Medium / Deep] | Date
 - [agentic-trust-agreement](../agentic-trust-agreement/SKILL.md): turns AI and data findings into contract terms
 - [term-sheet-builder](../term-sheet-builder/SKILL.md): Amber mitigations often become terms
 - [partnership-business-case](../partnership-business-case/SKILL.md): risk findings adjust the case
+- [model-provider-dependency](../model-provider-dependency/SKILL.md): when the partner is a model provider you build on, plan the fallback and lock-in terms
 - [partner-research](https://github.com/varunk130/ai-ecosystem-partnerships/blob/main/skills/partner-research/SKILL.md): public-site research to start the strategic and reputational checks
 - [ai-ecosystem-partnerships](https://github.com/varunk130/ai-ecosystem-partnerships): portfolio scoring and integration launch after commitment
