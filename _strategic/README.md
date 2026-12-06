@@ -3,7 +3,7 @@
 [![Validate skills](https://github.com/varunk130/ai-strategic-partnerships-skills/actions/workflows/validate.yml/badge.svg)](https://github.com/varunk130/ai-strategic-partnerships-skills/actions/workflows/validate.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-Twelve Claude Code skills for the deal side of strategic partnerships and business development in the agentic AI era: deciding whether to partner, finding where your capability has to be reachable by agents, structuring and negotiating the deal, and deciding what happens at renewal.
+Thirteen Claude Code skills for the deal side of strategic partnerships and business development in the agentic AI era: deciding whether to partner, finding where your capability has to be reachable by agents, structuring and negotiating the deal, and deciding what happens at renewal.
 
 When an agent picks your capability on a user's behalf and runs it inside another company's workflow, the integration is the product experience. These skills treat partnerships with the same rigor as a core product: a thesis, owners, economics both sides can live with, evaluations, and clear trust terms.
 
@@ -49,6 +49,7 @@ Start with a thesis, decide where to show up, check the partner, design and appr
 | Distribution | [agent-ecosystem-distribution](skills/agent-ecosystem-distribution/SKILL.md) | Getting a capability discovered and selected by agents through MCP, connector directories, and agent marketplaces |
 | Distribution | [cloud-marketplace-gtm](skills/cloud-marketplace-gtm/SKILL.md) | Listing, private offers, committed-spend drawdown, and co-sell through cloud marketplaces |
 | Diligence | [partner-due-diligence](skills/partner-due-diligence/SKILL.md) | Strategic, technical, AI, security, financial, and reputational checks before committing |
+| Diligence | [model-provider-dependency](skills/model-provider-dependency/SKILL.md) | Exposure, portability, fallback, and lock-in terms for the model provider your product runs on |
 | Deal design | [deal-structure-designer](skills/deal-structure-designer/SKILL.md) | Comparing referral, resell, revenue share, OEM, and commit structures on two-sided economics |
 | Deal design | [partnership-business-case](skills/partnership-business-case/SKILL.md) | The internal approval memo: investment, scenarios, leading indicators, and kill criteria |
 | Negotiation | [negotiation-prep](skills/negotiation-prep/SKILL.md) | Interests, BATNA, ZOPA, give-get trades, and walk-away triggers |
