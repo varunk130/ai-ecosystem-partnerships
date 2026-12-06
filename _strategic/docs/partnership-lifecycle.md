@@ -7,7 +7,7 @@ Most failed partnerships fail at a stage that was skipped, not at the stage wher
 | 1. Thesis | Why partner at all, and with what kind of company? | [partnership-thesis](../skills/partnership-thesis/SKILL.md) | The success test is falsifiable and a sponsor has signed off |
 | 2. Landscape | Where must we show up, and who first? | [ecosystem-landscape-map](../skills/ecosystem-landscape-map/SKILL.md) | You have a ranked shortlist with a reason for the top three |
 | 3. Channel | How will agents and buyers actually reach us? | [agent-ecosystem-distribution](../skills/agent-ecosystem-distribution/SKILL.md), [cloud-marketplace-gtm](../skills/cloud-marketplace-gtm/SKILL.md) | Each channel has an owner, a listing plan, and a metric |
-| 4. Diligence | Is this partner safe and able to deliver? | [partner-due-diligence](../skills/partner-due-diligence/SKILL.md) | No red ratings, and every amber has an owner and a date |
+| 4. Diligence | Is this partner safe and able to deliver? | [partner-due-diligence](../skills/partner-due-diligence/SKILL.md), [model-provider-dependency](../skills/model-provider-dependency/SKILL.md) | No red ratings, every amber has an owner and a date, and any model provider you build on has a tested fallback |
 | 5. Deal design | What structure works for both sides? | [deal-structure-designer](../skills/deal-structure-designer/SKILL.md) | Both sides make money at the base case |
 | 6. Approval | Will leadership fund it? | [partnership-business-case](../skills/partnership-business-case/SKILL.md) | The ask is approved with kill criteria written down |
 | 7. Negotiation | What do we trade, and where do we walk? | [negotiation-prep](../skills/negotiation-prep/SKILL.md), [partner-exec-briefing](../skills/partner-exec-briefing/SKILL.md) | Walk-away triggers are agreed internally before the first session |
@@ -21,6 +21,7 @@ Most failed partnerships fail at a stage that was skipped, not at the stage wher
 - **Referral-only or marketplace listing with no custom terms:** stages 1, 3, and 10 are enough. Do not run a full negotiation for a standard program.
 - **Existing partner, new product line:** start at stage 5. Re-run diligence only on what changed, usually the technical and AI checks.
 - **No agent access to either side's systems:** skip stage 9, and revisit it the moment that changes.
+- **Building on a model provider, not selling with one:** stages 4 and 8 carry most of the weight. Run model-provider-dependency again at every deprecation notice and before each renewal.
 
 ## The three most common shortcuts, and what they cost
 

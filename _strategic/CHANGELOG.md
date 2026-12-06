@@ -7,6 +7,7 @@ The format is loosely based on [Keep a Changelog](https://keepachangelog.com/en/
 ## [Unreleased]
 
 ### Added
+- `model-provider-dependency` skill and a worked example: exposure, portability, fallback, and lock-in terms for the model provider a product runs on. Linked from partner-due-diligence and agentic-trust-agreement.
 - `./install.sh --list`.
 - Validator checks for the 1024-character description limit and broken relative links, with a unit test suite run in CI alongside shellcheck and installer edge cases.
 - `SECURITY.md`, `CODE_OF_CONDUCT.md`, CODEOWNERS, issue and pull request templates.

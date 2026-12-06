@@ -30,6 +30,7 @@ flowchart LR
     M --> C[Cloud marketplace GTM]
     T --> D[Partner due diligence]
     D --> S[Deal structure designer]
+    D --> MP[Model provider dependency]
     S --> B[Partnership business case]
     S --> N[Negotiation prep]
     N --> TS[Term sheet builder]

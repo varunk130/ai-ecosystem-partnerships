@@ -37,6 +37,8 @@ The output of one skill is written to be the input of the next. A typical new-pa
 7. `agentic-trust-agreement` sets the operating terms if agents act across both companies.
 8. `partnership-renewal-review` closes the loop at term end, against the original thesis.
 
+If your product runs on a third-party model, add `model-provider-dependency` after step 3 and again whenever the provider announces a deprecation or price change.
+
 See [partnership-lifecycle.md](partnership-lifecycle.md) for when to skip steps.
 
 ## What the skills will not do
