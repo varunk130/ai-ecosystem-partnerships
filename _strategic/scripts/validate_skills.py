@@ -41,6 +41,18 @@ def unquote(value: str) -> str:
     return value
 
 
+def strip_code_blocks(text: str) -> str:
+    """Blank out fenced code blocks so headings in output templates are not read as sections."""
+    lines, fenced = [], False
+    for line in text.split("\n"):
+        if line.lstrip().startswith(("```", "~~~")):
+            fenced = not fenced
+            lines.append("")
+        else:
+            lines.append("" if fenced else line)
+    return "\n".join(lines)
+
+
 def parse_frontmatter(text: str) -> dict[str, str] | None:
     text = text.replace("\r\n", "\n")
     if not text.startswith("---\n"):
@@ -60,6 +72,7 @@ def check_skill(path: Path, root_readme: str) -> list[str]:
     rel = path.relative_to(ROOT)
     text = path.read_text(encoding="utf-8")
     fm = parse_frontmatter(text)
+    text = strip_code_blocks(text.replace("\r\n", "\n"))
     if fm is None:
         return [f"{rel}: missing or malformed YAML frontmatter"]
 
