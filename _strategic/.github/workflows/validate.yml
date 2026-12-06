@@ -16,7 +16,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Check SKILL.md format and README listings
+      - name: Check SKILL.md format, README listings, and links
         run: python scripts/validate_skills.py
       - name: Unit tests
         run: python -m unittest discover -s tests -v

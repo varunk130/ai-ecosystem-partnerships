@@ -76,10 +76,32 @@ class CheckSkillTests(unittest.TestCase):
         body = SECTIONS + "\n```markdown\n[template](../placeholder/SKILL.md)\n```\n"
         self.assertEqual(self.check(skill("'Use when: x.'", body)), [])
 
+    def test_broken_anchor(self):
+        body = SECTIONS + "\n[a](#process) [b](#what-youll-need) [c](#no-such-heading)\n"
+        errors = self.check(skill("'Use when: x.'", body))
+        self.assertEqual(errors, ["skills/demo-skill/SKILL.md: broken anchor #no-such-heading"])
+
     def test_sections_out_of_order(self):
         body = "".join(f"\n{s}\n\ntext\n" for s in reversed(v.REQUIRED_SECTIONS))
         errors = self.check(skill("'Use when: x.'", body))
         self.assertTrue(any("out of order" in e for e in errors), errors)
+
+    def test_doc_links_are_checked(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "examples" / "demo.md"
+            path.parent.mkdir()
+            path.write_text("# Demo\n\n[skill](../skills/gone/SKILL.md) [top](#demo)\n", encoding="utf-8")
+            old_root, v.ROOT = v.ROOT, Path(tmp)
+            try:
+                errors = v.check_links(path, path.read_text(encoding="utf-8"))
+            finally:
+                v.ROOT = old_root
+        self.assertEqual(errors, ["examples/demo.md: broken link to ../skills/gone/SKILL.md"])
+
+    def test_repository_docs_have_no_broken_links(self):
+        for pattern in v.DOC_GLOBS:
+            for path in sorted(v.ROOT.glob(pattern)):
+                self.assertEqual(v.check_links(path, path.read_text(encoding="utf-8")), [], path)
 
     def test_repository_skills_are_valid(self):
         readme = (v.ROOT / "README.md").read_text(encoding="utf-8")
