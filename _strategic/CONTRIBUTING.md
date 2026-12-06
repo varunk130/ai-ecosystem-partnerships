@@ -10,11 +10,13 @@ Open an issue that describes the partnership decision you are trying to make and
 
 1. Copy the shape in [docs/SKILL_TEMPLATE.md](docs/SKILL_TEMPLATE.md) into `skills/<skill-name>/SKILL.md`.
 2. Keep the folder name and the `name` field identical and kebab-case.
-3. Add the skill to the table in the [README](README.md).
-4. Run the validator before opening a pull request:
+3. Add the skill to the table in the [README](README.md) and to the Skill dropdown in `.github/ISSUE_TEMPLATE/bug_report.yml`.
+4. Add a worked example in `examples/` using synthetic companies, and list it in the README.
+5. Run the validator and the tests before opening a pull request:
 
 ```bash
-python scripts/validate_skills.py
+python3 scripts/validate_skills.py
+python3 -m unittest discover tests
 ```
 
 ## Ground rules
