@@ -56,7 +56,7 @@ must approve Sable Labs as a sub-processor before their data can be routed to it
 ### Terms to negotiate (Corvid renewal, 2027-06-30)
 | Term | Current | Ask | Mark (must-have / tradeable) |
 |------|---------|-----|------------------------------|
-| Deprecation notice | 120 days | 12 months, with old and new versions in parallel for 3 | Must-have |
+| Deprecation notice | 131 days (this notice) | 12 months, with old and new versions in parallel for 3 | Must-have |
 | Version pinning | Pinned versions until retired | Keep; changes ship only as new versions | Must-have |
 | Price protection | None | corvid-4 at the corvid-3 price through 2027; increases capped at 10% a year | Tradeable for a 2-year term |
 | Capacity | Best effort | Committed throughput for 2x current peak | Tradeable |
