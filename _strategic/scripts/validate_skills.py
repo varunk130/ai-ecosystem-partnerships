@@ -7,7 +7,7 @@ Checks:
   - `description` includes explicit "Use when:" triggers and fits in 1024 chars
   - the six required sections are present, in order
   - relative links point at files that exist, in skills and in the
-    README, docs, and examples; in-page #anchors match a heading
+    README, docs, and examples; #anchors (in-page or in another file) match a heading
   - every skill is listed in the root README and the bug report template
 
 Exit code is 1 if any check fails. Standard library only.
@@ -32,6 +32,7 @@ MAX_DESCRIPTION = 1024  # Claude Code's limit for a skill description
 KEBAB = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 LOCAL_LINK = re.compile(r"\]\((?!https?://|#|mailto:)([^)#\s]+)")
 ANCHOR_LINK = re.compile(r"\]\(#([^)\s]+)\)")
+FILE_ANCHOR_LINK = re.compile(r"\]\((?!https?://|mailto:)([^)#\s]+\.md)#([^)\s]+)\)")
 HEADING = re.compile(r"^#{1,6}\s+(.+?)\s*#*$", re.MULTILINE)
 BUG_TEMPLATE = ".github/ISSUE_TEMPLATE/bug_report.yml"
 DOC_GLOBS = ["README.md", "CONTRIBUTING.md", "docs/*.md", "examples/*.md"]
@@ -105,6 +106,13 @@ def check_links(path: Path, text: str) -> list[str]:
         for anchor in ANCHOR_LINK.findall(text)
         if anchor not in anchors
     ]
+    for target, anchor in FILE_ANCHOR_LINK.findall(text):
+        target_path = path.parent / target
+        if not target_path.exists():
+            continue  # already reported as a broken link
+        target_text = strip_code_blocks(target_path.read_text(encoding="utf-8").replace("\r\n", "\n"))
+        if anchor not in heading_anchors(target_text):
+            errors.append(f"{rel}: broken anchor {target}#{anchor}")
     return errors
 
 
