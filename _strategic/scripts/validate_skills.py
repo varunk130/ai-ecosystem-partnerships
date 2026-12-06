@@ -78,6 +78,18 @@ def slugify(heading: str) -> str:
     return re.sub(r"[^\w\- ]", "", heading.strip().lower()).replace(" ", "-")
 
 
+def heading_anchors(text: str) -> set[str]:
+    """Every anchor GitHub generates for a document, including -1, -2 for repeated headings."""
+    anchors: set[str] = set()
+    seen: dict[str, int] = {}
+    for heading in HEADING.findall(text):
+        slug = slugify(heading)
+        count = seen.get(slug, 0)
+        anchors.add(f"{slug}-{count}" if count else slug)
+        seen[slug] = count + 1
+    return anchors
+
+
 def check_links(path: Path, text: str) -> list[str]:
     """Report relative links to missing files and #anchors with no matching heading."""
     rel = path.relative_to(ROOT)
@@ -87,7 +99,7 @@ def check_links(path: Path, text: str) -> list[str]:
         for target in LOCAL_LINK.findall(text)
         if not (path.parent / target).exists()
     ]
-    anchors = {slugify(h) for h in HEADING.findall(text)}
+    anchors = heading_anchors(text)
     errors += [
         f"{rel}: broken anchor #{anchor}"
         for anchor in ANCHOR_LINK.findall(text)
