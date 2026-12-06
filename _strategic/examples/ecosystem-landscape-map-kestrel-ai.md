@@ -19,7 +19,7 @@ if competitive risk is 1 or 2. Effort sets sequencing, not importance.
 |-----------|-------|-------|-----|--------|-----------|------|----------|
 | Halcyon Workspace | Platform | 5 | 5 | 4 | 3 | Pursue now | 31 of 50 targets run legal ops here; MCP-compatible connector directory |
 | Ardent Consulting | SI | 4 | 4 | 3 | 5 | Pursue now | Deploys legal-ops workflows at 14 of 50 targets; no review product |
-| Corvid Labs | Model provider | 4 | 4 | 5 | 2 | Pursue now (guarded) | Assistant used by legal teams at 27 of 50 targets; ships a basic clause summarizer |
+| Corvid Labs | Model provider | 4 | 4 | 5 | 2 | Build presence (guarded) | Assistant used by legal teams at 27 of 50 targets; ships a basic clause summarizer |
 | Lumen Agent Hub | Agent marketplace | 3 | 4 | 5 | 5 | Build presence | Builders at 12 of 50 targets assemble workflows here; self-serve listing |
 | Halcyon Cloud | Cloud | 4 | 3 | 4 | 4 | Build presence | 29 of 50 targets hold committed spend; marketplace listing is self-serve |
 | Brightline Legal | ISV | 4 | 2 | 2 | 1 | Watch (guarded) | CLM at 22 of 50 targets; review feature on their public roadmap |
