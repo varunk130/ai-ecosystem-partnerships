@@ -37,7 +37,7 @@ List candidates in each layer. Aim for breadth first; cut later.
 | Layer | What to list | Example (synthetic) |
 |-------|-------------|---------------------|
 | Platforms | Systems of record and work your buyers live in | Halcyon Workspace |
-| Model providers | Providers whose apps, connectors, or tool directories reach users | Kestrel AI |
+| Model providers | Providers whose apps, connectors, or tool directories reach users | Corvid Labs |
 | Agent marketplaces | Directories and stores where agents or users pick tools | Lumen Agent Hub |
 | Clouds | Hyperscalers where buyers hold committed spend | Halcyon Cloud |
 | SIs | Integrators who deploy into your segment | Ardent Consulting |
@@ -82,7 +82,7 @@ Ask: when a buyer's agent is solving a problem we solve, where does it look? Lis
 | Candidate | Layer | Reach | Fit | Effort | Comp. risk | Tier | Evidence |
 |-----------|-------|-------|-----|--------|-----------|------|----------|
 | Halcyon Cloud | Cloud | 5 | 4 | 4 | 4 | Pursue now | 60% of ICP runs here |
-| Kestrel AI | Model provider | 4 | 4 | 5 | 2 | Pursue now (guarded) | Ships adjacent feature |
+| Corvid Labs | Model provider | 4 | 4 | 5 | 2 | Pursue now (guarded) | Ships adjacent feature |
 | Lumen Agent Hub | Agent marketplace | 3 | 4 | 5 | 5 | Build presence | Self-serve listing |
 
 ### Where must our capability be reachable by agents
