@@ -11,6 +11,22 @@ When an agent picks your capability on a user's behalf and runs it inside anothe
 
 > All examples in this repository use synthetic companies.
 
+### What the output looks like
+
+From the [model-provider-dependency example](examples/model-provider-dependency-kestrel-ai.md), where Kestrel AI's model provider retires the model its contract-review agent runs on:
+
+> **Overall exposure:** High - one provider serves 100% of calls, the current model retires in under four months, and the same provider ships an overlapping feature.
+>
+> | Alternate | Eval pass rate vs current | Cost per review | Rework |
+> |-----------|---------------------------|-----------------|--------|
+> | corvid-4 | 372/400 = 93.0% (-1.0 pt) | $0.72 | 1 week: prompt re-tune |
+> | sable-2 (Sable Labs) | 364/400 = 91.0% (-3.0 pts) | $0.55 | 3 weeks: tool schemas and output parser |
+> | Open-weight on Halcyon Cloud | 340/400 = 85.0% (-9.0 pts) | $0.41 plus one engineer | 8 weeks, plus fine-tuning |
+>
+> **Decision needed:** Fund 3 engineer-weeks for a sable-2 warm fallback on the three core steps by 2027-02-28, start sub-processor approvals with the six enterprise customers, and approve the Corvid renewal ask list.
+
+Every skill produces a decision-ready artifact like this: owners, numbers that reconcile, and a specific ask.
+
 ## Contents
 
 - [How the skills fit together](#how-the-skills-fit-together)
