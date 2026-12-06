@@ -103,6 +103,20 @@ class CheckSkillTests(unittest.TestCase):
                 v.ROOT = old_root
         self.assertEqual(errors, ["examples/demo.md: broken link to ../skills/gone/SKILL.md"])
 
+    def test_anchor_in_another_file_is_checked(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            docs = Path(tmp) / "docs"
+            docs.mkdir()
+            (docs / "guide.md").write_text("# Guide\n\n## Install\n", encoding="utf-8")
+            path = docs / "index.md"
+            path.write_text("[ok](guide.md#install) [bad](guide.md#uninstall)\n", encoding="utf-8")
+            old_root, v.ROOT = v.ROOT, Path(tmp)
+            try:
+                errors = v.check_links(path, path.read_text(encoding="utf-8"))
+            finally:
+                v.ROOT = old_root
+        self.assertEqual(errors, ["docs/index.md: broken anchor guide.md#uninstall"])
+
     def test_repository_docs_have_no_broken_links(self):
         for pattern in v.DOC_GLOBS:
             for path in sorted(v.ROOT.glob(pattern)):
