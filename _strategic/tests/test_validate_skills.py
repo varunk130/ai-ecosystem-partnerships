@@ -103,6 +103,17 @@ class CheckSkillTests(unittest.TestCase):
             for path in sorted(v.ROOT.glob(pattern)):
                 self.assertEqual(v.check_links(path, path.read_text(encoding="utf-8")), [], path)
 
+    def test_skill_missing_from_bug_template(self):
+        template = "options:\n        - partnership-thesis\n"
+        errors = v.check_bug_template(["partnership-thesis", "new-skill"], template)
+        self.assertEqual(len(errors), 1)
+        self.assertIn("'new-skill'", errors[0])
+
+    def test_repository_bug_template_lists_every_skill(self):
+        names = [p.parent.name for p in v.SKILLS.glob("*/SKILL.md")]
+        template = (v.ROOT / v.BUG_TEMPLATE).read_text(encoding="utf-8")
+        self.assertEqual(v.check_bug_template(names, template), [])
+
     def test_repository_skills_are_valid(self):
         readme = (v.ROOT / "README.md").read_text(encoding="utf-8")
         for path in sorted(v.SKILLS.glob("*/SKILL.md")):
