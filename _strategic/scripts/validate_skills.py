@@ -14,6 +14,7 @@ Exit code is 1 if any check fails. Standard library only.
 """
 from __future__ import annotations
 
+import functools
 import re
 import sys
 from pathlib import Path
@@ -91,6 +92,16 @@ def heading_anchors(text: str) -> set[str]:
     return anchors
 
 
+@functools.lru_cache(maxsize=None)
+def file_anchors(path: Path) -> frozenset[str]:
+    """Anchors of a Markdown file, read once per run however many links point at it.
+
+    Only .md targets are checked: anchors into other file types are not GitHub headings.
+    """
+    text = strip_code_blocks(path.read_text(encoding="utf-8").replace("\r\n", "\n"))
+    return frozenset(heading_anchors(text))
+
+
 def check_links(path: Path, text: str) -> list[str]:
     """Report relative links to missing files and #anchors with no matching heading."""
     rel = path.relative_to(ROOT)
@@ -110,8 +121,7 @@ def check_links(path: Path, text: str) -> list[str]:
         target_path = path.parent / target
         if not target_path.exists():
             continue  # already reported as a broken link
-        target_text = strip_code_blocks(target_path.read_text(encoding="utf-8").replace("\r\n", "\n"))
-        if anchor not in heading_anchors(target_text):
+        if anchor not in file_anchors(target_path.resolve()):
             errors.append(f"{rel}: broken anchor {target}#{anchor}")
     return errors
 
