@@ -118,6 +118,7 @@ Post-meeting capture (fill within 24 hours):
 ## Related
 
 - [negotiation-prep](../negotiation-prep/SKILL.md): when the meeting is a negotiation
+- [term-sheet-builder](../term-sheet-builder/SKILL.md): the must-haves your executive should not trade, and where agreed points get written down
 - [partnership-renewal-review](../partnership-renewal-review/SKILL.md): exec meetings ahead of term end
 - [ecosystem-landscape-map](../ecosystem-landscape-map/SKILL.md): context on the partner's competitive position
 - [partner-qbr-brief](https://github.com/varunk130/ai-ecosystem-partnerships/blob/main/skills/partner-qbr-brief/SKILL.md): source for performance numbers
