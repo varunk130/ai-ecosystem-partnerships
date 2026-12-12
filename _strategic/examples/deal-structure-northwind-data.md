@@ -25,11 +25,12 @@ will not accept a minimum commit.
 | Revenue share 50/50 + floor | Medium | Medium | Medium | Medium | Medium | Medium | Fallback |
 | OEM wholesale + min commit | Medium-high | High | Medium | Medium | Medium | Strong | Recommended |
 
-### Two-sided economics (annual, per year one volume)
+### Two-sided economics (annual, at year-one volume)
 | Case | Customers | Our net | Partner net | Notes |
 |------|-----------|---------|-------------|-------|
 | Their proposal, base | 60 | $360K | $1.68M | 30% of $2.4M, minus $6K serving each |
-| OEM, low | 30 (commit applies: 40) | $700K | $320K | Halcyon pays for 40; commit protects us |
+| OEM, low, ramp year | 30 | $480K | $540K | Commit not yet measured; $16K net per customer to us |
+| OEM, low, after ramp | 30 (commit applies: 40) | $700K | $320K | Halcyon pays for 40; commit protects us |
 | OEM, base | 60 | $960K | $1.08M | $16K net per customer to us |
 | OEM, high | 120 | $1.92M | $2.16M | Both sides scale together |
 
