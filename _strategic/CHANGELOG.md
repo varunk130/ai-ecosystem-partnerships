@@ -16,6 +16,7 @@ The format is loosely based on [Keep a Changelog](https://keepachangelog.com/en/
 - Worked examples for the remaining nine skills, so every skill now has one. The Northwind Data and Halcyon Cloud examples follow one deal from due diligence through business case, negotiation, term sheet, and exec briefing.
 
 ### Fixed
+- The Northwind/Halcyon low case no longer bills the 40-customer commit in year one. The commit is first measured after the 12-month ramp from Halcyon's launch, so the business case's year-one low case is 30 customers at $22K: $660K revenue, $480K contribution, a $60K net loss, and a 13.5-month payback. The deal-structure example splits the low case into the ramp year and the year after, and the business case explains that the commit protects year two.
 - The validator checks `#anchors` in links to other Markdown files and matches GitHub's `-1`, `-2` anchors for repeated headings.
 - The Kestrel model-provider example states the actual 131-day notice period.
 - `install.sh` accepts `./skills/<name>/`, rejects names that point outside `skills/`, and installs a repeated name once.
