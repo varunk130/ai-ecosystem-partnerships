@@ -10,12 +10,19 @@ The format is loosely based on [Keep a Changelog](https://keepachangelog.com/en/
 - `model-provider-dependency` skill and a worked example: exposure, portability, fallback, and lock-in terms for the model provider a product runs on. Linked from partner-due-diligence and agentic-trust-agreement.
 - `./install.sh --list`.
 - Validator checks for the 1024-character description limit and broken relative links, with a unit test suite run in CI alongside shellcheck and installer edge cases.
+- Validator checks that every worked example is listed in the README and every skill has a worked example.
+- agentic-trust-agreement's output now includes the permitted-action list that Step 1 builds.
 - `SECURITY.md`, `CODE_OF_CONDUCT.md`, CODEOWNERS, issue and pull request templates.
 - Worked examples for the remaining nine skills, so every skill now has one. The Northwind Data and Halcyon Cloud examples follow one deal from due diligence through business case, negotiation, term sheet, and exec briefing.
 
 ### Fixed
 - The validator checks `#anchors` in links to other Markdown files and matches GitHub's `-1`, `-2` anchors for repeated headings.
 - The Kestrel model-provider example states the actual 131-day notice period.
+- `install.sh` accepts `./skills/<name>/`, rejects names that point outside `skills/`, and installs a repeated name once.
+- The validator accepts SKILL.md files saved with a UTF-8 byte order mark.
+- Halcyon examples: the negotiation prompt uses the 50/50, $16K-floor fallback, and the term sheet's economics walk-away no longer rules that fallback out.
+- The procurement trust agreement names one accountable party per row, as the skill requires.
+- The README diagram puts negotiation after business-case approval; exec briefing and renewal review link their missing sibling skills.
 - `install.sh` checks every name before copying, so a typo no longer leaves a partial install. It accepts tab-completed paths like `skills/negotiation-prep/` and reports unknown options as options.
 - The validator unescapes `''` in single-quoted descriptions, accepts CRLF files, and explains block-scalar descriptions.
 - The deal-structure example's fallback revenue share: 55/45 with a $20K floor always hit the floor at list price. It is now 50/50 with a $16K floor, which only binds when the partner discounts more than 20%.

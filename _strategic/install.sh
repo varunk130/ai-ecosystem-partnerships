@@ -30,7 +30,12 @@ for arg in "$@"; do
       # ./skills/negotiation-prep/.
       name="${arg%/}"
       name="${name#./}"
-      names+=("${name#skills/}")
+      name="${name#skills/}"
+      # Skip repeats so the summary counts each skill once.
+      case " ${names[*]:-} " in
+        *" $name "*) ;;
+        *) names+=("$name") ;;
+      esac
       ;;
   esac
 done
