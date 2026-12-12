@@ -29,7 +29,7 @@ we gain is $600K they lose: the gives below have to carry real value to them.
 ### Interests
 | Side | Position | Interest |
 |------|----------|----------|
-| Us | $22K wholesale, 40 commit | Cover serving cost with margin; protect the low case if Halcyon underperforms |
+| Us | $22K wholesale, 40 commit | Cover serving cost with margin; protect the low case from the first year after the ramp if Halcyon underperforms |
 | Us | Named-account exclusivity only | Keep selling direct to the rest of FS |
 | Them | 70/30 share | Healthy margin on a module their sellers will discount |
 | Them | 3-year FS exclusivity | Stop competitors buying the same engine during their launch window |
