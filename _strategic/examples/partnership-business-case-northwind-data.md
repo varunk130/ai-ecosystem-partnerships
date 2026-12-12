@@ -89,6 +89,7 @@ Key assumptions:
 | Halcyon replaces us with its in-house beta | Medium | High | 12-month roadmap notice; exclusivity only while the commit is met | Partnerships |
 | Assistant summaries misstate forecasts (4.5% in our test) | High | Medium | Raw figures beside every summary; quarterly joint evals | Data science |
 | Halcyon discounts below our economics | Low | Medium | Fixed wholesale fee; $16K floor in the fallback | Finance |
+| Halcyon ramps slowly in the ramp year, before the commit is measured | Medium | Medium | Low case loses $60K in year one; day-180 kill review on joint opportunities and live customers | Partnerships |
 
 ## What we are not asking for
 Exclusivity beyond the top 50 named FS accounts, any term over two years, payment on bookings
