@@ -98,7 +98,7 @@ Track per channel: installs or connections, active accounts, calls per account, 
 | Channel | Priority | Listing owner | Launch date | Status |
 |---------|---------|--------------|------------|--------|
 | MCP server | 1 | Platform eng | | |
-| Kestrel AI connector directory | 2 | Partnerships | | |
+| Corvid Labs connector directory | 2 | Partnerships | | |
 
 ### Tool surface
 | Tool name | Description (as agents see it) | Selection test result |
