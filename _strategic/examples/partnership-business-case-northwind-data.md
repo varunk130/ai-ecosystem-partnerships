@@ -50,13 +50,13 @@ wholesale, so it is not subtracted a second time.
 |---|-----|------|------|
 | Joint opportunities created | 100 | 150 | 240 |
 | Win rate on joint deals | 30% | 40% | 50% |
-| Customers live (year one) | 30 (billed at 40 commit) | 60 | 120 |
+| Customers live (year one) | 30 | 60 | 120 |
 | Average deal size to us | $22K | $22K | $22K |
-| Attributable revenue | $880K | $1.32M | $2.64M |
+| Attributable revenue | $660K | $1.32M | $2.64M |
 | Less serving cost ($6K x customers live) | $180K | $360K | $720K |
-| Contribution | $700K | $960K | $1.92M |
-| Net return after $540K cash investment | $160K | $420K | $1.38M |
-| Payback at full run rate (months) | 9.3 | 6.8 | 3.4 |
+| Contribution | $480K | $960K | $1.92M |
+| Net return after $540K cash investment | -$60K | $420K | $1.38M |
+| Payback at full run rate (months) | 13.5 | 6.8 | 3.4 |
 Key assumptions:
 - Opportunity counts: Halcyon's pipeline estimate (base), cut by a third for low; a guess for high
 - Win rates: our pilot rate inside a partner suite was 40%; low and high are plus or minus 10 points
