@@ -61,7 +61,8 @@ def strip_code_blocks(text: str) -> str:
 
 
 def parse_frontmatter(text: str) -> dict[str, str] | None:
-    text = text.replace("\r\n", "\n")
+    # Editors on Windows often save UTF-8 with a byte order mark; it is not content.
+    text = text.removeprefix("\ufeff").replace("\r\n", "\n")
     if not text.startswith("---\n"):
         return None
     end = text.find("\n---", 4)
