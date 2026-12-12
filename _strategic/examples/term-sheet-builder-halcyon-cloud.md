@@ -30,8 +30,9 @@ Draft 1, 2026-11-18. For discussion only. Subject to definitive agreement and co
 ### Walk-away triggers
 - Exclusivity: we stop if Halcyon requires exclusivity across all of financial services, or
   any exclusivity not conditional on the 40-customer commit.
-- Economics: we stop if our payout is calculated on bookings instead of cash collected, or if
-  our effective take falls below $20K per customer.
+- Economics: we stop if our payout is calculated on bookings instead of cash collected, if the
+  wholesale fee falls below $20K per customer, or if the fallback revenue share loses its
+  $16K per-customer floor.
 - AI and model usage: we stop if Halcyon requires the right to train or distill models on
   Northwind outputs or customer data, including through a broad "service outputs" clause.
 - Term: we stop if Halcyon requires an initial term over two years, which is outside the
