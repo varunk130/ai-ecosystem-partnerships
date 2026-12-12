@@ -31,6 +31,7 @@ jobs:
           test -f "$RUNNER_TEMP/tab/.claude/skills/negotiation-prep/SKILL.md"
           HOME="$RUNNER_TEMP/dot" ./install.sh ./skills/term-sheet-builder/
           test -f "$RUNNER_TEMP/dot/.claude/skills/term-sheet-builder/SKILL.md"
+          HOME="$RUNNER_TEMP/dup" ./install.sh negotiation-prep skills/negotiation-prep/ | grep -q "Done: 1 skill(s)"
           if HOME="$RUNNER_TEMP/typo" ./install.sh partnership-thesis no-such-skill; then exit 1; fi
           test ! -e "$RUNNER_TEMP/typo/.claude/skills/partnership-thesis"
           if HOME="$RUNNER_TEMP/up" ./install.sh ../skills/negotiation-prep; then exit 1; fi
