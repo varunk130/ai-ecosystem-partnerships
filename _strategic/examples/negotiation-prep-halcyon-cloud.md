@@ -4,7 +4,7 @@ Skill: [negotiation-prep](../skills/negotiation-prep/SKILL.md). All companies an
 
 ## The prompt
 
-> We're Northwind Data. Halcyon Cloud proposed a 70/30 revenue share in their favor plus three-year exclusivity across financial services for embedding and reselling our forecasting API. Our CRO approved countering with an OEM structure: $22K wholesale per customer (list is $40K, serving cost $6K), a 40-customer commit, and exclusivity only on the top 50 FS accounts. Fallback is 55/45 with a $20K floor. Next session is 2026-11-19 with their VP Ecosystem and, we think, their SVP of Analytics. Build the plan.
+> We're Northwind Data. Halcyon Cloud proposed a 70/30 revenue share in their favor plus three-year exclusivity across financial services for embedding and reselling our forecasting API. Our CRO approved countering with an OEM structure: $22K wholesale per customer (list is $40K, serving cost $6K), a 40-customer commit, and exclusivity only on the top 50 FS accounts. Fallback is 50/50 with a $16K floor. Next session is 2026-11-19 with their VP Ecosystem and, we think, their SVP of Analytics. Build the plan.
 
 ## The output
 
