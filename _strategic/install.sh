@@ -26,8 +26,10 @@ for arg in "$@"; do
       exit 2
       ;;
     *)
-      # Accept tab-completed paths such as skills/negotiation-prep/.
+      # Accept tab-completed paths such as skills/negotiation-prep/ or
+      # ./skills/negotiation-prep/.
       name="${arg%/}"
+      name="${name#./}"
       names+=("${name#skills/}")
       ;;
   esac
