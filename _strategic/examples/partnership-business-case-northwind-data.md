@@ -62,7 +62,11 @@ Key assumptions:
 - Win rates: our pilot rate inside a partner suite was 40%; low and high are plus or minus 10 points
 - Base of 60 customers is Halcyon's estimate, not ours; diligence found 22 named opportunities behind it
 - $22K wholesale, $40K list, $6K serving cost: deal-structure analysis and finance's cost model
-- Low case depends on the commit: without it, 30 customers x $16K = $480K, a $60K loss
+- The commit does not protect year one: it is measured after a 12-month ramp from Halcyon's
+  launch, so year-one revenue counts only customers live. The low case loses $60K in year one
+- The commit protects year two: at 30 customers live Halcyon still pays for 40, so $880K less
+  $180K serving cost is $700K, against $470K of year-two cash; under the 50/50 fallback with
+  no commit, the same 30 customers bring 30 x $16K = $480K before serving cost
 
 ## Leading indicators
 | Day | Indicator | Target |
