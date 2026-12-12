@@ -75,6 +75,11 @@ Build the matrix in the output. Every row needs exactly one accountable party, e
 # Agentic Trust Agreement: [Us] x [Partner]
 Agents in scope: [list] | Systems: [list] | Status: draft for security and legal review
 
+## Permitted actions
+| Action | Allowed | Limit | Human approval |
+|--------|---------|-------|----------------|
+| Anything not listed | No | Denied by default | - |
+
 ## Responsibilities matrix
 | Area | Us | Partner | Joint | Accountable |
 |------|----|---------|-------|-------------|
