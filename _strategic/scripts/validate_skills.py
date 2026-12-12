@@ -10,6 +10,7 @@ Checks:
     README, docs, and examples; #anchors (in-page or in another file) match a heading
   - every skill is listed in the root README and the bug report template
   - every worked example in examples/ is listed in the root README
+  - every skill has a worked example whose "Skill:" line links to it
 
 Exit code is 1 if any check fails. Standard library only.
 """
@@ -180,6 +181,15 @@ def check_examples_listed(example_files: list[Path], root_readme: str) -> list[s
     ]
 
 
+EXAMPLE_SKILL = re.compile(r"^Skill: \[[^\]]*\]\(\.\./skills/([a-z0-9-]+)/SKILL\.md\)", re.MULTILINE)
+
+
+def check_skills_have_examples(skill_names: list[str], example_texts: list[str]) -> list[str]:
+    """Every skill needs an example that names it on its "Skill:" line."""
+    covered = {name for text in example_texts for name in EXAMPLE_SKILL.findall(text)}
+    return [f"skills/{n}/SKILL.md: no worked example in examples/" for n in skill_names if n not in covered]
+
+
 def main() -> int:
     root_readme = (ROOT / "README.md").read_text(encoding="utf-8")
     skill_files = sorted(SKILLS.glob("*/SKILL.md"))
@@ -190,6 +200,10 @@ def main() -> int:
         errors += check_bug_template(names, bug_template.read_text(encoding="utf-8"))
     example_files = sorted((ROOT / "examples").glob("*.md"))
     errors += check_examples_listed(example_files, root_readme)
+    errors += check_skills_have_examples(
+        [p.parent.name for p in skill_files],
+        [p.read_text(encoding="utf-8") for p in example_files],
+    )
     doc_files = sorted(f for pattern in DOC_GLOBS for f in ROOT.glob(pattern))
     errors += [e for path in doc_files for e in check_links(path, path.read_text(encoding="utf-8"))]
 

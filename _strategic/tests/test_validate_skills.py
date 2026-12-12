@@ -153,6 +153,19 @@ class CheckSkillTests(unittest.TestCase):
         examples = sorted((v.ROOT / "examples").glob("*.md"))
         self.assertEqual(v.check_examples_listed(examples, readme), [])
 
+    def test_skill_without_example(self):
+        example = "# Example\n\nSkill: [covered](../skills/covered/SKILL.md). Synthetic.\n"
+        later_link = "See [other](../skills/other/SKILL.md) next.\n"
+        self.assertEqual(
+            v.check_skills_have_examples(["covered", "other"], [example + later_link]),
+            ["skills/other/SKILL.md: no worked example in examples/"],
+        )
+
+    def test_repository_skills_have_examples(self):
+        names = [p.parent.name for p in v.SKILLS.glob("*/SKILL.md")]
+        texts = [p.read_text(encoding="utf-8") for p in (v.ROOT / "examples").glob("*.md")]
+        self.assertEqual(v.check_skills_have_examples(names, texts), [])
+
     def test_repository_skills_are_valid(self):
         readme = (v.ROOT / "README.md").read_text(encoding="utf-8")
         for path in sorted(v.SKILLS.glob("*/SKILL.md")):
