@@ -29,6 +29,10 @@ class ParseFrontmatterTests(unittest.TestCase):
         fm = v.parse_frontmatter(skill("'Use when: x.'").replace("\n", "\r\n"))
         self.assertEqual(fm["name"], "demo-skill")
 
+    def test_accepts_byte_order_mark(self):
+        fm = v.parse_frontmatter("\ufeff" + skill("'Use when: x.'"))
+        self.assertEqual(fm["name"], "demo-skill")
+
     def test_missing_frontmatter(self):
         self.assertIsNone(v.parse_frontmatter("# No frontmatter\n"))
 
@@ -47,6 +51,9 @@ class CheckSkillTests(unittest.TestCase):
 
     def test_valid_skill(self):
         self.assertEqual(self.check(skill("'Does a thing. Use when: x.'")), [])
+
+    def test_valid_skill_with_byte_order_mark(self):
+        self.assertEqual(self.check("\ufeff" + skill("'Does a thing. Use when: x.'")), [])
 
     def test_block_scalar_description(self):
         errors = self.check(skill(">"))
