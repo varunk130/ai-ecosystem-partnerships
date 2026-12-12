@@ -33,3 +33,6 @@ jobs:
           test -f "$RUNNER_TEMP/dot/.claude/skills/term-sheet-builder/SKILL.md"
           if HOME="$RUNNER_TEMP/typo" ./install.sh partnership-thesis no-such-skill; then exit 1; fi
           test ! -e "$RUNNER_TEMP/typo/.claude/skills/partnership-thesis"
+          if HOME="$RUNNER_TEMP/up" ./install.sh ../skills/negotiation-prep; then exit 1; fi
+          if HOME="$RUNNER_TEMP/up" ./install.sh ../"$(basename "$PWD")"/skills/negotiation-prep; then exit 1; fi
+          test ! -e "$RUNNER_TEMP/up/.claude"
