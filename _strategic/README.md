@@ -48,7 +48,7 @@ flowchart LR
     D --> S[Deal structure designer]
     D --> MP[Model provider dependency]
     S --> B[Partnership business case]
-    S --> N[Negotiation prep]
+    B --> N[Negotiation prep]
     N --> TS[Term sheet builder]
     TS --> TR[Agentic trust agreement]
     N --> E[Partner exec briefing]
