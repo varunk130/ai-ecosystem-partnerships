@@ -26,18 +26,18 @@ orders, order status APIs) | Status: draft for security and legal review
 ## Responsibilities matrix
 | Area | Us (Ardent) | Partner (Northwind) | Joint | Accountable |
 |------|-------------|---------------------|-------|-------------|
-| Permitted action list | Propose | Enforce in API scopes | Approve | Joint |
+| Permitted action list | Propose | Enforce in API scopes | Approve | Northwind |
 | Agent identity and credentials | Request per-customer credentials | Issue and scope them | | Northwind |
-| Credential revocation | Revoke on customer offboarding | Revoke on misuse within 15 min | Test quarterly | Joint |
-| Data flows and retention | Keep order data 7 years for customer audit | Keep agent logs 1 year | | Each for own systems |
-| Training-use restrictions | No Northwind pricing used to train models | No customer order data used to train models | | Each |
+| Credential revocation | Revoke on customer offboarding | Revoke on misuse within 15 min | Test quarterly | Northwind |
+| Data flows and retention | Keep order data 7 years for customer audit | Keep agent logs 1 year | | Ardent |
+| Training-use restrictions | No Northwind pricing used to train models | No customer order data used to train models | | Ardent |
 | Human approval enforcement | Route over-limit orders to the customer buyer | Reject over-limit orders without an approval token | | Northwind (hard stop) |
-| Audit log storage and access | Log every agent decision with reason | Log every API call | Shared read access | Joint |
-| Incident detection | Monitor agent behavior and error rates | Monitor API anomalies | | Joint |
-| Agent pause / kill switch | Pause per customer | Block agent credentials | | Either side, without notice |
+| Audit log storage and access | Log every agent decision with reason | Log every API call | Shared read access | Ardent |
+| Incident detection | Monitor agent behavior and error rates | Monitor API anomalies | | Ardent |
+| Agent pause / kill switch | Pause per customer | Block agent credentials | Either side acts without notice | Northwind |
 | Customer notification | Notify affected customers within 24 hours | Provide incident details within 12 hours | | Ardent |
-| Model/version change notice | 30 days notice of agent model changes | 30 days notice of API changes | | Each |
-| Evaluation evidence | Share order-accuracy evals quarterly | Share API reliability metrics | Review together | Joint |
+| Model/version change notice | 30 days notice of agent model changes | 30 days notice of API changes | | Ardent |
+| Evaluation evidence | Share order-accuracy evals quarterly | Share API reliability metrics | Review together | Ardent |
 
 ## Readiness checklist
 - [x] Every agent action listed; unlisted actions denied
