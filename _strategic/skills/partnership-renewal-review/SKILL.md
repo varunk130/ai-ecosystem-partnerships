@@ -122,6 +122,7 @@ Invested: [x] vs planned [y] | Return: [x] vs planned [y]
 - [partnership-business-case](../partnership-business-case/SKILL.md): source of the original targets and kill criteria
 - [partnership-thesis](../partnership-thesis/SKILL.md): the thesis being tested
 - [negotiation-prep](../negotiation-prep/SKILL.md): for renegotiate outcomes
+- [agentic-trust-agreement](../agentic-trust-agreement/SKILL.md): when renegotiated terms change what a partner's agent may do, such as spending limits
 - [partner-exec-briefing](../partner-exec-briefing/SKILL.md): preparing the exec conversation about the decision
 - [partner-fit-scorecard](https://github.com/varunk130/ai-ecosystem-partnerships/blob/main/skills/partner-fit-scorecard/SKILL.md): portfolio context for the call
 - [partner-qbr-brief](https://github.com/varunk130/ai-ecosystem-partnerships/blob/main/skills/partner-qbr-brief/SKILL.md): quarterly performance history
