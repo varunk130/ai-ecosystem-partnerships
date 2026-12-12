@@ -45,8 +45,10 @@ if [ ${#names[@]} -eq 0 ]; then
 fi
 
 # Check every name first so a typo does not leave a partial install behind.
+# A name must be a single folder under skills/: anything with a slash, such
+# as ../skills/x, would point rm -rf below at a path outside the destination.
 for name in "${names[@]}"; do
-  if [ ! -f "$src/$name/SKILL.md" ]; then
+  if [[ "$name" == */* ]] || [ ! -f "$src/$name/SKILL.md" ]; then
     echo "Unknown skill: $name" >&2
     exit 1
   fi
