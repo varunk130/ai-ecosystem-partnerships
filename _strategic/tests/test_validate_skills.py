@@ -140,6 +140,19 @@ class CheckSkillTests(unittest.TestCase):
         template = (v.ROOT / v.BUG_TEMPLATE).read_text(encoding="utf-8")
         self.assertEqual(v.check_bug_template(names, template), [])
 
+    def test_example_missing_from_readme(self):
+        readme = "- [Listed](examples/listed.md)\n"
+        files = [Path("examples/listed.md"), Path("examples/unlisted.md")]
+        self.assertEqual(
+            v.check_examples_listed(files, readme),
+            ["examples/unlisted.md: not listed in README.md"],
+        )
+
+    def test_repository_examples_are_listed(self):
+        readme = (v.ROOT / "README.md").read_text(encoding="utf-8")
+        examples = sorted((v.ROOT / "examples").glob("*.md"))
+        self.assertEqual(v.check_examples_listed(examples, readme), [])
+
     def test_repository_skills_are_valid(self):
         readme = (v.ROOT / "README.md").read_text(encoding="utf-8")
         for path in sorted(v.SKILLS.glob("*/SKILL.md")):

@@ -9,6 +9,7 @@ Checks:
   - relative links point at files that exist, in skills and in the
     README, docs, and examples; #anchors (in-page or in another file) match a heading
   - every skill is listed in the root README and the bug report template
+  - every worked example in examples/ is listed in the root README
 
 Exit code is 1 if any check fails. Standard library only.
 """
@@ -170,6 +171,15 @@ def check_bug_template(skill_names: list[str], template: str) -> list[str]:
     return [f"{BUG_TEMPLATE}: skill '{n}' missing from the dropdown" for n in skill_names if n not in options]
 
 
+def check_examples_listed(example_files: list[Path], root_readme: str) -> list[str]:
+    """Every worked example must be linked from the README's example list."""
+    return [
+        f"examples/{p.name}: not listed in README.md"
+        for p in example_files
+        if f"(examples/{p.name})" not in root_readme
+    ]
+
+
 def main() -> int:
     root_readme = (ROOT / "README.md").read_text(encoding="utf-8")
     skill_files = sorted(SKILLS.glob("*/SKILL.md"))
@@ -178,6 +188,8 @@ def main() -> int:
     if bug_template.exists():
         names = [p.parent.name for p in skill_files]
         errors += check_bug_template(names, bug_template.read_text(encoding="utf-8"))
+    example_files = sorted((ROOT / "examples").glob("*.md"))
+    errors += check_examples_listed(example_files, root_readme)
     doc_files = sorted(f for pattern in DOC_GLOBS for f in ROOT.glob(pattern))
     errors += [e for path in doc_files for e in check_links(path, path.read_text(encoding="utf-8"))]
 
