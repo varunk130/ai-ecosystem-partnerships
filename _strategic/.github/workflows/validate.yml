@@ -29,5 +29,7 @@ jobs:
           test "$(./install.sh --list | wc -l)" -eq "$(ls -d skills/*/ | wc -l)"
           HOME="$RUNNER_TEMP/tab" ./install.sh skills/negotiation-prep/
           test -f "$RUNNER_TEMP/tab/.claude/skills/negotiation-prep/SKILL.md"
+          HOME="$RUNNER_TEMP/dot" ./install.sh ./skills/term-sheet-builder/
+          test -f "$RUNNER_TEMP/dot/.claude/skills/term-sheet-builder/SKILL.md"
           if HOME="$RUNNER_TEMP/typo" ./install.sh partnership-thesis no-such-skill; then exit 1; fi
           test ! -e "$RUNNER_TEMP/typo/.claude/skills/partnership-thesis"
