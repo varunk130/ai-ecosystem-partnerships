@@ -62,6 +62,10 @@ class CheckSkillTests(unittest.TestCase):
     def test_valid_skill_with_byte_order_mark(self):
         self.assertEqual(self.check("\ufeff" + skill("'Does a thing. Use when: x.'")), [])
 
+    def test_missing_name_is_one_clear_error(self):
+        errors = self.check(skill("'Use when: x.'").replace("name: demo-skill\n", ""))
+        self.assertEqual(errors, ["skills/demo-skill/SKILL.md: frontmatter has no name"])
+
     def test_block_scalar_description(self):
         errors = self.check(skill(">"))
         self.assertTrue(any("block scalars" in e for e in errors), errors)
