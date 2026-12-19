@@ -12,10 +12,12 @@ The format is loosely based on [Keep a Changelog](https://keepachangelog.com/en/
 - Validator checks for the 1024-character description limit and broken relative links, with a unit test suite run in CI alongside shellcheck and installer edge cases.
 - Validator checks that every worked example is listed in the README and every skill has a worked example.
 - agentic-trust-agreement's output now includes the permitted-action list that Step 1 builds.
+- Ruff lint and format checks for the validator and tests in CI.
 - `SECURITY.md`, `CODE_OF_CONDUCT.md`, CODEOWNERS, issue and pull request templates.
 - Worked examples for the remaining nine skills, so every skill now has one. The Northwind Data and Halcyon Cloud examples follow one deal from due diligence through business case, negotiation, term sheet, and exec briefing.
 
 ### Fixed
+- Validator: frontmatter ends only at a line of exactly three dashes; a missing name or description is reported as missing; headings containing links anchor on the link text; code fences close only on a matching fence; links in inline code are skipped; %20-encoded link paths resolve.
 - The Northwind/Halcyon low case no longer bills the 40-customer commit in year one. The commit is first measured after the 12-month ramp from Halcyon's launch, so the business case's year-one low case is 30 customers at $22K: $660K revenue, $480K contribution, a $60K net loss, and a 13.5-month payback. The deal-structure example splits the low case into the ramp year and the year after, and the business case explains that the commit protects year two.
 - The validator checks `#anchors` in links to other Markdown files and matches GitHub's `-1`, `-2` anchors for repeated headings.
 - The Kestrel model-provider example states the actual 131-day notice period.
