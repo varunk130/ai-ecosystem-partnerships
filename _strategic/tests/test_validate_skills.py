@@ -22,7 +22,7 @@ class ParseFrontmatterTests(unittest.TestCase):
         self.assertEqual(fm["description"], "One company's agent. Use when: x.")
 
     def test_keeps_inner_quotes_of_double_quoted_value(self):
-        fm = v.parse_frontmatter(skill('"Say \'hi\'. Use when: x."'))
+        fm = v.parse_frontmatter(skill("\"Say 'hi'. Use when: x.\""))
         self.assertEqual(fm["description"], "Say 'hi'. Use when: x.")
 
     def test_accepts_crlf(self):
