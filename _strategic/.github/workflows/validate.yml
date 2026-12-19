@@ -20,6 +20,11 @@ jobs:
         run: python scripts/validate_skills.py
       - name: Unit tests
         run: python -m unittest discover -s tests -v
+      - name: Lint and format-check the Python
+        run: |
+          pip install ruff==0.17.7
+          ruff check scripts tests
+          ruff format --check scripts tests
       - name: Lint the installer
         run: shellcheck install.sh
       - name: Smoke-test the installer
