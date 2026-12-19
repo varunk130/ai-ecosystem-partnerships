@@ -152,7 +152,7 @@ def check_skill(path: Path, root_readme: str) -> list[str]:
         errors.append(f"{rel}: description is {len(description)} chars (max {MAX_DESCRIPTION})")
 
     positions = [text.find(f"\n{s}\n") for s in REQUIRED_SECTIONS]
-    for section, pos in zip(REQUIRED_SECTIONS, positions):
+    for section, pos in zip(REQUIRED_SECTIONS, positions, strict=True):
         if pos == -1:
             errors.append(f"{rel}: missing section '{section}'")
     found = [p for p in positions if p != -1]
