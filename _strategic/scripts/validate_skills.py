@@ -37,6 +37,7 @@ LOCAL_LINK = re.compile(r"\]\((?!https?://|#|mailto:)([^)#\s]+)")
 ANCHOR_LINK = re.compile(r"\]\(#([^)\s]+)\)")
 FILE_ANCHOR_LINK = re.compile(r"\]\((?!https?://|mailto:)([^)#\s]+\.md)#([^)\s]+)\)")
 FENCE = re.compile(r"\s*(`{3,}|~{3,})")
+INLINE_CODE = re.compile(r"(`+)(?!`).*?(?<!`)\1(?!`)")
 HEADING = re.compile(r"^#{1,6}\s+(.+?)\s*#*$", re.MULTILINE)
 BUG_TEMPLATE = ".github/ISSUE_TEMPLATE/bug_report.yml"
 DOC_GLOBS = ["README.md", "CONTRIBUTING.md", "docs/*.md", "examples/*.md"]
@@ -118,18 +119,19 @@ def check_links(path: Path, text: str) -> list[str]:
     """Report relative links to missing files and #anchors with no matching heading."""
     rel = path.relative_to(ROOT)
     text = strip_code_blocks(text.replace("\r\n", "\n"))
+    prose = INLINE_CODE.sub("", text)  # `[x](y)` in a code span is not a link
     errors = [
         f"{rel}: broken link to {target}"
-        for target in LOCAL_LINK.findall(text)
+        for target in LOCAL_LINK.findall(prose)
         if not (path.parent / target).exists()
     ]
     anchors = heading_anchors(text)
     errors += [
         f"{rel}: broken anchor #{anchor}"
-        for anchor in ANCHOR_LINK.findall(text)
+        for anchor in ANCHOR_LINK.findall(prose)
         if anchor not in anchors
     ]
-    for target, anchor in FILE_ANCHOR_LINK.findall(text):
+    for target, anchor in FILE_ANCHOR_LINK.findall(prose):
         target_path = path.parent / target
         if not target_path.exists():
             continue  # already reported as a broken link
