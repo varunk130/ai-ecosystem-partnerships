@@ -104,6 +104,10 @@ class CheckSkillTests(unittest.TestCase):
         body = SECTIONS + "\n````markdown\n```\n[template](../placeholder/SKILL.md)\n````\n"
         self.assertEqual(self.check(skill("'Use when: x.'", body)), [])
 
+    def test_links_inside_inline_code_are_ignored(self):
+        body = SECTIONS + "\nWrite links as `[name](../other-skill/SKILL.md)` or ``[a](#b)``.\n"
+        self.assertEqual(self.check(skill("'Use when: x.'", body)), [])
+
     def test_broken_anchor(self):
         body = SECTIONS + "\n[a](#process) [b](#what-youll-need) [c](#no-such-heading)\n"
         errors = self.check(skill("'Use when: x.'", body))
