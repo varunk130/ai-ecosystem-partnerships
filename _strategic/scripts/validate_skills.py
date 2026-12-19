@@ -141,9 +141,11 @@ def check_skill(path: Path, root_readme: str) -> list[str]:
 
     errors = []
     name = fm.get("name", "")
-    if not KEBAB.match(name):
+    if not name:
+        errors.append(f"{rel}: frontmatter has no name")
+    elif not KEBAB.match(name):
         errors.append(f"{rel}: name '{name}' is not kebab-case")
-    if name != path.parent.name:
+    elif name != path.parent.name:
         errors.append(f"{rel}: name '{name}' does not match folder '{path.parent.name}'")
     description = fm.get("description", "")
     if description[:1] in (">", "|"):
@@ -163,7 +165,7 @@ def check_skill(path: Path, root_readme: str) -> list[str]:
 
     errors += check_links(path, text)
 
-    if f"skills/{name}/SKILL.md" not in root_readme:
+    if f"skills/{path.parent.name}/SKILL.md" not in root_readme:
         errors.append(f"{rel}: not listed in README.md")
     return errors
 
