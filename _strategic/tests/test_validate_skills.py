@@ -108,6 +108,10 @@ class CheckSkillTests(unittest.TestCase):
         errors = self.check(skill("'Use when: x.'", body))
         self.assertEqual(errors, ["skills/demo-skill/SKILL.md: broken anchor #notes-2"])
 
+    def test_heading_with_link_anchors_on_link_text(self):
+        body = SECTIONS + "\n### See [the guide](https://example.com)\n\n[a](#see-the-guide)\n"
+        self.assertEqual(self.check(skill("'Use when: x.'", body)), [])
+
     def test_sections_out_of_order(self):
         body = "".join(f"\n{s}\n\ntext\n" for s in reversed(v.REQUIRED_SECTIONS))
         errors = self.check(skill("'Use when: x.'", body))
