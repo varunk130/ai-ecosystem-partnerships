@@ -7,7 +7,8 @@ Checks:
   - `description` includes explicit "Use when:" triggers and fits in 1024 chars
   - the six required sections are present, in order
   - relative links point at files that exist, in skills and in the
-    README, docs, and examples; #anchors (in-page or in another file) match a heading
+    README, docs, and examples; #anchors (in-page or in another file) match a heading;
+    links shown in code blocks or inline code are skipped, and %20-style paths are decoded
   - every skill is listed in the root README and the bug report template
   - every worked example in examples/ is listed in the root README
   - every skill has a worked example whose "Skill:" line links to it
