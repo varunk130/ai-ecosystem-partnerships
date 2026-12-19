@@ -17,6 +17,7 @@ Open an issue that describes the partnership decision you are trying to make and
 ```bash
 python3 scripts/validate_skills.py
 python3 -m unittest discover tests
+ruff check scripts tests && ruff format --check scripts tests  # optional locally; CI runs it
 ```
 
 ## Ground rules
