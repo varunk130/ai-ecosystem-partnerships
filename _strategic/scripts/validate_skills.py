@@ -20,6 +20,7 @@ import functools
 import re
 import sys
 from pathlib import Path
+from urllib.parse import unquote as url_unquote
 
 ROOT = Path(__file__).resolve().parent.parent
 SKILLS = ROOT / "skills"
@@ -123,7 +124,7 @@ def check_links(path: Path, text: str) -> list[str]:
     errors = [
         f"{rel}: broken link to {target}"
         for target in LOCAL_LINK.findall(prose)
-        if not (path.parent / target).exists()
+        if not (path.parent / url_unquote(target)).exists()
     ]
     anchors = heading_anchors(text)
     errors += [
@@ -132,7 +133,7 @@ def check_links(path: Path, text: str) -> list[str]:
         if anchor not in anchors
     ]
     for target, anchor in FILE_ANCHOR_LINK.findall(prose):
-        target_path = path.parent / target
+        target_path = path.parent / url_unquote(target)
         if not target_path.exists():
             continue  # already reported as a broken link
         if anchor not in file_anchors(target_path.resolve()):
