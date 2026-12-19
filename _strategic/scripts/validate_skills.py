@@ -95,7 +95,7 @@ def heading_anchors(text: str) -> set[str]:
     return anchors
 
 
-@functools.lru_cache(maxsize=None)
+@functools.cache
 def file_anchors(path: Path) -> frozenset[str]:
     """Anchors of a Markdown file, read once per run however many links point at it.
 
