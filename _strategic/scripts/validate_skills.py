@@ -14,6 +14,7 @@ Checks:
 
 Exit code is 1 if any check fails. Standard library only.
 """
+
 from __future__ import annotations
 
 import functools
@@ -128,9 +129,7 @@ def check_links(path: Path, text: str) -> list[str]:
     ]
     anchors = heading_anchors(text)
     errors += [
-        f"{rel}: broken anchor #{anchor}"
-        for anchor in ANCHOR_LINK.findall(prose)
-        if anchor not in anchors
+        f"{rel}: broken anchor #{anchor}" for anchor in ANCHOR_LINK.findall(prose) if anchor not in anchors
     ]
     for target, anchor in FILE_ANCHOR_LINK.findall(prose):
         target_path = path.parent / url_unquote(target)
