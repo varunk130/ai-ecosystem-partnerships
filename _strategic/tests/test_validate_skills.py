@@ -98,6 +98,12 @@ class CheckSkillTests(unittest.TestCase):
         body = SECTIONS + "\n```markdown\n[template](../placeholder/SKILL.md)\n```\n"
         self.assertEqual(self.check(skill("'Use when: x.'", body)), [])
 
+    def test_shorter_or_other_fence_inside_block_does_not_close_it(self):
+        body = SECTIONS + "\n````markdown\n```\n~~~\n[template](../placeholder/SKILL.md)\n````\n"
+        self.assertEqual(self.check(skill("'Use when: x.'", body)), [])
+        body = SECTIONS + "\n````markdown\n```\n[template](../placeholder/SKILL.md)\n````\n"
+        self.assertEqual(self.check(skill("'Use when: x.'", body)), [])
+
     def test_broken_anchor(self):
         body = SECTIONS + "\n[a](#process) [b](#what-youll-need) [c](#no-such-heading)\n"
         errors = self.check(skill("'Use when: x.'", body))

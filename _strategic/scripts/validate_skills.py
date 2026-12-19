@@ -36,6 +36,7 @@ KEBAB = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 LOCAL_LINK = re.compile(r"\]\((?!https?://|#|mailto:)([^)#\s]+)")
 ANCHOR_LINK = re.compile(r"\]\(#([^)\s]+)\)")
 FILE_ANCHOR_LINK = re.compile(r"\]\((?!https?://|mailto:)([^)#\s]+\.md)#([^)\s]+)\)")
+FENCE = re.compile(r"\s*(`{3,}|~{3,})")
 HEADING = re.compile(r"^#{1,6}\s+(.+?)\s*#*$", re.MULTILINE)
 BUG_TEMPLATE = ".github/ISSUE_TEMPLATE/bug_report.yml"
 DOC_GLOBS = ["README.md", "CONTRIBUTING.md", "docs/*.md", "examples/*.md"]
@@ -52,13 +53,18 @@ def unquote(value: str) -> str:
 
 def strip_code_blocks(text: str) -> str:
     """Blank out fenced code blocks so headings in output templates are not read as sections."""
-    lines, fenced = [], False
+    lines: list[str] = []
+    fence = ""  # the opening fence while inside a block
     for line in text.split("\n"):
-        if line.lstrip().startswith(("```", "~~~")):
-            fenced = not fenced
+        marker = FENCE.match(line)
+        if marker and not fence:
+            fence = marker.group(1)
+            lines.append("")
+        elif fence and line.strip() and set(line.strip()) == {fence[0]} and len(line.strip()) >= len(fence):
+            fence = ""  # CommonMark: same character, at least as long, nothing after it
             lines.append("")
         else:
-            lines.append("" if fenced else line)
+            lines.append("" if fence else line)
     return "\n".join(lines)
 
 
