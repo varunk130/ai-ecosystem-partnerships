@@ -139,6 +139,18 @@ class CheckSkillTests(unittest.TestCase):
                 v.ROOT = old_root
         self.assertEqual(errors, ["examples/demo.md: broken link to ../skills/gone/SKILL.md"])
 
+    def test_percent_encoded_link_resolves(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            (Path(tmp) / "Team Notes.md").write_text("# Notes\n\n## Owners\n", encoding="utf-8")
+            path = Path(tmp) / "index.md"
+            path.write_text("[a](Team%20Notes.md) [b](Team%20Notes.md#owners)\n", encoding="utf-8")
+            old_root, v.ROOT = v.ROOT, Path(tmp)
+            try:
+                errors = v.check_links(path, path.read_text(encoding="utf-8"))
+            finally:
+                v.ROOT = old_root
+        self.assertEqual(errors, [])
+
     def test_anchor_in_another_file_is_checked(self):
         with tempfile.TemporaryDirectory() as tmp:
             docs = Path(tmp) / "docs"
