@@ -67,9 +67,11 @@ def parse_frontmatter(text: str) -> dict[str, str] | None:
     text = text.removeprefix("\ufeff").replace("\r\n", "\n")
     if not text.startswith("---\n"):
         return None
-    end = text.find("\n---", 4)
-    if end == -1:
+    # The closing delimiter is a line of exactly three dashes, not a "----" rule.
+    match = re.search(r"^---[ \t]*$", text[4:], re.MULTILINE)
+    if match is None:
         return None
+    end = 4 + match.start() - 1
     fields = {}
     for line in text[4:end].splitlines():
         if ":" in line and not line.startswith((" ", "\t")):

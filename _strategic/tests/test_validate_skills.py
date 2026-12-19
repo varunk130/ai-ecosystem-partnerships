@@ -33,6 +33,13 @@ class ParseFrontmatterTests(unittest.TestCase):
         fm = v.parse_frontmatter("\ufeff" + skill("'Use when: x.'"))
         self.assertEqual(fm["name"], "demo-skill")
 
+    def test_closing_delimiter_must_be_three_dashes(self):
+        self.assertIsNone(v.parse_frontmatter("---\nname: x\n----\n# Body\n"))
+
+    def test_closing_delimiter_may_have_trailing_spaces(self):
+        fm = v.parse_frontmatter("---\nname: demo\n---  \n# Body\n")
+        self.assertEqual(fm, {"name": "demo"})
+
     def test_missing_frontmatter(self):
         self.assertIsNone(v.parse_frontmatter("# No frontmatter\n"))
 
