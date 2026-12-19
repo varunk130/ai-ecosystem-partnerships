@@ -66,6 +66,10 @@ class CheckSkillTests(unittest.TestCase):
         errors = self.check(skill("'Use when: x.'").replace("name: demo-skill\n", ""))
         self.assertEqual(errors, ["skills/demo-skill/SKILL.md: frontmatter has no name"])
 
+    def test_missing_description(self):
+        errors = self.check("---\nname: demo-skill\n---\n\n# Demo\n" + SECTIONS)
+        self.assertEqual(errors, ["skills/demo-skill/SKILL.md: frontmatter has no description"])
+
     def test_block_scalar_description(self):
         errors = self.check(skill(">"))
         self.assertTrue(any("block scalars" in e for e in errors), errors)
