@@ -7,7 +7,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
 
-import validate_skills as v  # noqa: E402
+import validate_skills as v
 
 SECTIONS = "".join(f"\n{s}\n\ntext\n" for s in v.REQUIRED_SECTIONS)
 
