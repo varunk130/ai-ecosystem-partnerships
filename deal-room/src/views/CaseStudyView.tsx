@@ -50,7 +50,7 @@ export function CaseStudyView() {
       </nav>
       <header className="cs-hero">
         <span className="cs-kicker">Case study · B2B partnerships · Agent-to-agent</span>
-        <h1>The right partner nearly doubles a deal’s odds. AI agents find and engage that partner in minutes, not days.</h1>
+        <h1>AI agents that pick a partner for each deal and check terms with that partner’s own agent.</h1>
         <p className="lede">
           A network of AI agents that picks the partner for each deal, agrees terms directly with that partner’s own agent, and hands the seller a
           ready co-sell plan.
@@ -64,7 +64,7 @@ export function CaseStudyView() {
             <div className="v">
               {Math.round(MODEL.none.win * 100)}% → {Math.round(MODEL['high-fit'].win * 100)}%
             </div>
-            <div className="k">win rate: no partner vs. right partner*</div>
+            <div className="k">assumed win rate: no partner vs. right partner*</div>
           </div>
           <div className="cs-hero-stat">
             <div className="v">+{money(m.lift)}</div>
@@ -77,7 +77,7 @@ export function CaseStudyView() {
             <div className="k">agents: your team + one per partner</div>
           </div>
         </div>
-        <p style={{ margin: '8px 0 0', fontSize: 11.5, color: 'rgba(255,255,255,0.65)' }}>*Demo data. Market figures cited below.</p>
+        <p style={{ margin: '8px 0 0', fontSize: 11.5, color: 'rgba(255,255,255,0.65)' }}>*Win rates are assumptions we set, and the lift follows from them. Market figures cited below.</p>
         <div className="cs-hero-actions">
           <button className="cs-btn" onClick={() => go('#/agents')}>
             ▶ Watch the agents work a deal
@@ -323,17 +323,17 @@ export function CaseStudyView() {
           <span className="cs-num">6</span>
           <div>
             <h2>Results in the demo</h2>
-            <p>On a synthetic pipeline of {m.deals} deals and {PARTNERS.length} partners.</p>
+            <p>On a synthetic pipeline of {m.deals} deals and {PARTNERS.length} partners. Win rates and cycle times are assumptions we set, not measured results.</p>
           </div>
         </div>
         <div className="cs-results">
           <div className="cs-result">
             <div className="v">{(MODEL['high-fit'].win / MODEL.none.win).toFixed(1)}x</div>
-            <div className="k">win rate with a high-fit partner vs. none</div>
+            <div className="k">assumed win rate with a high-fit partner vs. none</div>
           </div>
           <div className="cs-result">
             <div className="v">−{MODEL.none.days - MODEL['high-fit'].days} days</div>
-            <div className="k">shorter sales cycle with a high-fit partner</div>
+            <div className="k">assumed shorter sales cycle with a high-fit partner</div>
           </div>
           <div className="cs-result">
             <div className="v">+{money(m.lift)}</div>

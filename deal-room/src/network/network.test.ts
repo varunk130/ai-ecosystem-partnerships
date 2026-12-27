@@ -6,6 +6,8 @@ import type { TraceEvent } from '../agent/types';
 import { AGENTS, MISSIONS } from './agents';
 import { POLICIES } from './policies';
 import { TOOLS } from './tools';
+import { DEALS } from '../data/deals';
+import { PARTNER_CRM } from '../data/partnerCrm';
 
 const network = { agents: AGENTS, tools: TOOLS };
 
@@ -36,6 +38,30 @@ describe('agents and tools', () => {
       expect(a.tools).not.toContain('score_partners');
     }
   });
+});
+
+test("a partner's CRM holds no Northwind deal data and only its own accounts", () => {
+  for (const [id, rows] of Object.entries(PARTNER_CRM)) {
+    for (const r of rows) {
+      expect(Object.keys(r).sort()).toEqual(['account', 'relationship', 'unusedCommitUsd']);
+      const d = DEALS.find((x) => x.account === r.account)!;
+      expect(Boolean(d.relationships[id]) || d.cloud === id).toBe(true);
+    }
+  }
+});
+
+test("a partner's answer does not change when Northwind's deal size changes", async () => {
+  const d = DEALS.find((x) => x.id === 'harborview')!;
+  const original = d.amount;
+  const ask = () => TOOLS.check_account_relationship.run({ account: d.account }, { agent: AGENTS.partner_stratus } as never);
+  try {
+    d.amount = 1;
+    const small = await ask();
+    d.amount = 50_000_000;
+    expect(await ask()).toEqual(small);
+  } finally {
+    d.amount = original;
+  }
 });
 
 describe.each(MISSIONS.map((m) => m.id))('mission %s (replay)', (id) => {

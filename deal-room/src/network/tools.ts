@@ -3,7 +3,8 @@
  * models; each partner's agent can read only that partner's own records.
  * Cross-company information moves only through send_a2a_message.
  */
-import { DEALS, dealById, type Deal } from '../data/deals';
+import { dealById, type Deal } from '../data/deals';
+import { PARTNER_CRM, type PartnerAccount } from '../data/partnerCrm';
 import { partnerById, PARTNERS, BLOCKER_LABEL } from '../data/partners';
 import { introEmail, rankPartners } from '../lib/match';
 import { MODEL } from '../lib/history';
@@ -160,12 +161,12 @@ const draftIntro: ToolDef = {
 
 const selfPartner = (agentId: string) => partnerById(agentId.replace(/^partner_/, ''));
 
-/** Partners look accounts up by name in their own CRM; they never see Northwind's deal ids. */
-function findAccount(name: string): Deal | undefined {
+/** Partners look accounts up by name in their own CRM; they never see Northwind's deals. */
+function findAccount(partnerId: string, name: string): PartnerAccount | undefined {
   const q = name.toLowerCase().trim();
   if (!q) return undefined;
-  return DEALS.find((d) => {
-    const a = d.account.toLowerCase();
+  return PARTNER_CRM[partnerId]?.find((r) => {
+    const a = r.account.toLowerCase();
     return a === q || q.includes(a) || a.includes(q);
   });
 }
@@ -175,17 +176,15 @@ const checkRelationship: ToolDef = {
   description: "Look up an account in your own company's CRM: do you have a relationship, and what kind.",
   input_schema: obj({ account: { type: 'string' } }, ['account']),
   run: ({ account }, ctx) => {
-    const me = selfPartner(ctx.agent.id);
-    const d = findAccount(String(account));
-    const rel = d?.relationships[me.id];
-    const cloudCustomer = d && me.type === 'Cloud marketplace' && d.cloud === me.id;
-    if (!d || (!rel && !cloudCustomer)) return { account, relationship: 'none' };
+    const rec = findAccount(selfPartner(ctx.agent.id).id, String(account));
+    if (!rec) return { account, relationship: 'none' };
+    const rel = rec.relationship;
     return {
-      account: d.account,
+      account: rec.account,
       relationship: rel === 'active-project' ? 'active project' : rel === 'customer' ? 'existing customer' : 'cloud customer',
       detail:
-        me.type === 'Cloud marketplace' && cloudCustomer
-          ? `On our enterprise agreement; committed spend available this fiscal year: ${d.commitRemaining >= d.amount ? 'yes, ample' : 'some'}.`
+        rec.unusedCommitUsd !== null
+          ? `On our enterprise agreement; committed spend available this fiscal year: ${band(rec.unusedCommitUsd)}.`
           : rel === 'active-project'
             ? 'Our team is on site on a current engagement.'
             : 'They buy from us today; no active project.',

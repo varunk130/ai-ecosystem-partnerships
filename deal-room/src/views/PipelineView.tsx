@@ -41,7 +41,7 @@ export function PipelineView({ status }: { status: Record<string, CoSellStatus> 
         <Kpi
           label="Expected revenue lift"
           value={<span className="delta-up">+{money(lift)}</span>}
-          hint={`Win rate ${Math.round(MODEL.none.win * 100)}% alone vs ${Math.round(MODEL['high-fit'].win * 100)}% with a high-fit partner`}
+          hint={`Assumed win rate ${Math.round(MODEL.none.win * 100)}% alone vs ${Math.round(MODEL['high-fit'].win * 100)}% with a high-fit partner`}
         />
         <Kpi label="Co-sell requests sent" value={engaged} hint={engaged ? 'Partners notified' : 'None yet'} />
       </div>
