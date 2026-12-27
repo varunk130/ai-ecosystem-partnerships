@@ -89,7 +89,7 @@ export function ImpactView() {
       <div className="page-head">
         <div>
           <h1>Impact</h1>
-          <p>What the right partner is worth, across {all.deals} closed deals in six quarters.</p>
+          <p>What the right partner is worth, across {all.deals} simulated deals in six quarters. Win rates and cycle times are assumptions we set, not measured results.</p>
         </div>
       </div>
 
@@ -101,10 +101,10 @@ export function ImpactView() {
       </div>
 
       <div className="halves">
-        <Card title="Win rate by partner fit" sub="Any partner barely helps. The right one nearly doubles it.">
+        <Card title="Win rate by partner fit" sub="Assumed rates we set for the demo, with random variation.">
           <ColorBars items={FIT.map((f) => ({ key: f.key, label: f.label, value: eng[f.key].winRate, display: pct(eng[f.key].winRate), color: f.color, note: `${eng[f.key].deals} deals` }))} />
         </Card>
-        <Card title="Days to close by partner fit" sub="High-fit partners shorten the cycle by a month.">
+        <Card title="Days to close by partner fit" sub="Assumed cycle times we set for the demo.">
           <ColorBars items={FIT.map((f) => ({ key: f.key, label: f.label, value: eng[f.key].avgCycleDays, display: `${Math.round(eng[f.key].avgCycleDays)} days`, color: f.color }))} />
         </Card>
 
