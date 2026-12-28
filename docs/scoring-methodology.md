@@ -6,7 +6,7 @@ The fit score answers one question: given limited partner-team time, where does 
 - [Design choices](#design-choices)
 - [Tiers](#tiers)
 - [Worked example](#worked-example)
-- [Estimating ICP overlap](#estimating-icp-overlap)
+- [Estimating ideal customer profile (ICP) overlap](#estimating-icp-overlap)
 - [Limits](#limits)
 
 ## Dimensions

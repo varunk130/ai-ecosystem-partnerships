@@ -15,7 +15,7 @@ flowchart LR
     A[Product partnership<br/>build, buy, or partner] --> B[Integration launch]
     B --> C[Ecosystem operating model<br/>tiers, cadence, metrics]
     C --> D[Co-sell<br/>account mapping to joint wins]
-    D --> E[Attribution and QBR]
+    D --> E[Attribution and quarterly business review (QBR)]
     E --> C
 ```
 

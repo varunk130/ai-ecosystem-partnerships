@@ -40,7 +40,7 @@ See [the scoring methodology](../docs/scoring-methodology.md) for weights and th
 |---------|---------|--------|
 | Weekly | Co-sell pipeline review per Strategic partner | Next step and owner on every shared deal |
 | Monthly | Portfolio stand-up | Blockers, tier changes proposed |
-| Quarterly | QBR per Strategic and Growth partner | One-page brief, one ask, one give |
+| Quarterly | Quarterly business review (QBR) per Strategic and Growth partner | One-page brief, one ask, one give |
 | Twice a year | Portfolio review | Promote, hold, or exit each partner |
 | Yearly | Joint business plan with Strategic partners | Targets, investments, executive sign-off |
 
@@ -84,7 +84,7 @@ A portfolio that only grows gets worse. Each portfolio review should exit or dow
 
 ## Related
 
-- Skill: [partner-fit-scorecard](../skills/partner-fit-scorecard/SKILL.md)
-- Skill: [joint-business-plan](../skills/joint-business-plan/SKILL.md)
-- Skill: [partner-qbr-brief](../skills/partner-qbr-brief/SKILL.md)
+- Skill: [partner-fit-scorecard](../skills/2-find-and-vet/partner-fit-scorecard/SKILL.md)
+- Skill: [joint-business-plan](../skills/4-go-to-market/joint-business-plan/SKILL.md)
+- Skill: [partner-qbr-brief](../skills/5-operate/partner-qbr-brief/SKILL.md)
 - [Back to all playbooks](README.md)

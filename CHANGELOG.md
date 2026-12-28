@@ -5,7 +5,30 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-28
+
 ### Added
+- Partner Deal Room: a live demo in which two companies' agents negotiate a deal, a check reads every message, and people approve the exact terms. Six scenarios, a leak test and three guided tours
+- Thirteen skills for strategy, deals and renewals, merged with their history from ai-strategic-partnerships-skills
+- The agent app from ai-cosell-matchmaker, merged with its history and rebuilt as the Deal Room's Agents page
+- Five plugins for Claude Code in `.claude-plugin/marketplace.json`, and `install.sh`
+- `export` command: portfolio results as JSON for the Deal Room
+- Skill validator that also checks links, the README tables, the playbooks and the docs
+
+### Changed
+- Skills now sit in five categories, from `skills/1-strategy` to `skills/5-operate`. The old paths no longer work
+- Every sample company has a new made-up name
+- Short forms are spelled out on first use, and the README lists them
+- The report uses the Deal Room's colors, and its headline no longer says partners raised the win rate. Twelve closed sample deals cannot show that
+- Market figures updated to October 2025 and January 2026 sources
+
+### Removed
+- The Impact and Case study pages from ai-cosell-matchmaker. Their win rates were assumptions typed into the code, not results
+
+### Fixed
+- The introduction email to a partner no longer includes the exact deal value or our internal score
+
+### Added earlier, first released here
 - `--version` flag
 - The report declares light and dark color schemes and labels its headline numbers for screen readers
 
