@@ -15,10 +15,10 @@ It runs in your browser. No sign-in and no keys.
 
 | | |
 |---|---|
-| **Where things stand** | Partners deliver [more than $4 trillion of technology sales](https://www.channeldive.com/news/channel-partner-sales-growth-2026-omdia/810530/) a year. The work behind each deal sits in email, slides, spreadsheets and contracts that different teams own. |
-| **Problem** | What the executives agree, what product can build and what the contract says drift apart. [71% of companies](https://kpmg.com/us/en/articles/2025/architecting-partner-ecosystems.html) have trouble aligning partners with their goals, and poor contract management costs the average business value equal to [almost 9% of its yearly revenue](https://info.worldcc.com/contract-management-aug-2025). |
-| **Size** | Software sold through cloud marketplaces is forecast to grow from $30 billion in 2024 to [$163 billion in 2030](https://omdia.tech.informa.com/pr/2025/oct/hyperscaler-cloud-marketplace-sales-to-hit-us-163-billion-us-dollars-by-2030), with partners handling nearly 60% of it. |
-| **What I built** | Partner Deal Room. One deal between an AI company and a cloud provider, in 12 steps. Agents research, draft, read contracts and check claims. People meet, negotiate and decide. |
+| **Where things stand** | Partners will deliver [more than $4 trillion of technology sales](https://www.channeldive.com/news/channel-partner-sales-growth-2026-omdia/810530/) in 2026. The work behind each deal sits in email, slides, spreadsheets and contracts that different teams own. |
+| **Problem** | What the executives agree, what product can build and what the contract says drift apart. Companies lose [nearly 10% of contract value](https://www.worldcc.com/knowledge-insights/market-insights.html) through weak contracting, and a partnership depends on several contracts at once. |
+| **Size** | Spending on generative AI models is forecast to reach [$28 billion in 2026 and $52 billion in 2027](https://www.dqindia.com/news/gartner-sees-ai-spend-hit-usd-27-trillion-but-the-boom-is-uneven-12593726). Customers bought $46 billion through cloud marketplaces in 2025, and that is forecast to reach [$163 billion by 2030](https://wisdominterface.com/wp-content/uploads/2026/08/cl-omdia-aws-hyperscaler-marketplaces-analyst-material-3529484-202602-en.pdf). |
+| **What I built** | Partner Deal Room. One deal between an AI company and a cloud provider, in 16 steps: models, toolkits, pricing, revenue share, contracts, marketplace, launch and renewal. Agents prepare the work. People negotiate and decide. |
 | **Result** | My written rules read 24 of 60 unfamiliar contract clauses correctly. Claude read all 60 in one run. [The test and every answer](deal-room/README.md#the-contract-reading-test) |
 | **Not proven** | No company has used it on a real deal, and I have not confirmed the need with a partnerships team yet. The public demo has no AI model connected. |
 
@@ -32,25 +32,34 @@ My first version had two companies' agents negotiating with each other. It was h
 
 | | Step | The agent prepares | A person decides |
 |---|---|---|---|
+| | **Partner** | | |
 | 1 | Prove the need | Why deals stall, and three ways to respond | Product manager |
 | 2 | Choose the partner | Three partners' answers, scored, with the dodges marked | Partnerships manager |
 | 3 | Meet the executives | A brief, then promises separated from ideas | Partnerships manager |
-| 4 | Answer their security questions | Drafts from approved answers only | Security |
-| 5 | Agree what to build | Features matched to the deals that need them | Product manager |
-| 6 | Set terms and draft agreements | Six documents that always match | Partnerships manager |
-| 7 | Review their contract | Every clause explained and compared with our limits | Legal |
-| 8 | Negotiate the open points | What each point is worth and what we could trade | Partnerships manager |
-| 9 | Approve and sign | Who must say yes, and why | Chief executive |
-| 10 | Launch together | Every claim checked against the agreement | Go-to-market lead |
-| 11 | Sell together | Shared accounts, each with a first move | Go-to-market lead |
-| 12 | Review and renew | Results against commitments, and the dates that matter | Partnerships manager |
+| | **Product** | | |
+| 4 | Choose models and toolkits | Every model tested on every customer job | Product manager |
+| 5 | Answer their security questions | Drafts from approved answers only | Security |
+| 6 | Agree what to build | Features matched to the deals that need them | Product manager |
+| | **Pricing** | | |
+| 7 | Set the price | Ways to charge, and what each discount really costs | Finance |
+| 8 | Split the revenue | Where each $100 goes, for deals they bring and deals we bring | Partnerships manager |
+| 9 | Set terms and draft agreements | Six documents that always match | Partnerships manager |
+| | **Agreement** | | |
+| 10 | Review their contract | Every clause explained and compared with our limits | Legal |
+| 11 | Negotiate the open points | What each point is worth and what we could trade | Partnerships manager |
+| 12 | Approve and sign | Who must say yes, and why | Chief executive |
+| | **Launch** | | |
+| 13 | Set up the marketplace | Offers matched to buyers, a test purchase and real marketplace fees | Go-to-market lead |
+| 14 | Launch together | Every claim checked against the agreement | Go-to-market lead |
+| 15 | Sell together | Shared accounts, each with a first move | Go-to-market lead |
+| 16 | Review and renew | Results against commitments, and the dates that matter | Partnerships manager |
 
 ## What's inside
 
 | Part | What it does | Where |
 |---|---|---|
 | **Partner Deal Room** | The live demo above | [`deal-room/`](deal-room/README.md) |
-| **25 skills** | Written methods an agent reads before it does a job, from the partnership thesis to the renewal decision | [`skills/`](#skills) |
+| **27 skills** | Written methods an agent reads before it does a job, from the partnership thesis to the renewal decision | [`skills/`](#skills) |
 | **5 plugins** | The same skills, packaged so a team can install only the part it owns | [Install](#install) |
 | **Python toolkit** | Scores partners, finds shared accounts, credits revenue and writes a one-page report | [`partner_ecosystem/`](docs/HOW-TO-USE.md) |
 | **Playbooks** | How to lead a partner program, build product partnerships and sell together | [`playbooks/`](playbooks/README.md) |
@@ -73,7 +82,7 @@ Or copy the files with the script:
 ```bash
 git clone https://github.com/varunk130/ai-ecosystem-partnerships.git
 cd ai-ecosystem-partnerships
-./install.sh                      # all 25 skills
+./install.sh                      # all 27 skills
 ./install.sh negotiation-prep     # only the ones you name
 ```
 
@@ -122,6 +131,7 @@ Plugin: `partner-deals`
 | [deal-structure-designer](skills/3-deal/deal-structure-designer/SKILL.md) | Comparing referral, resale, revenue share and embedded deals from both sides | [Example](examples/deal-structure-designer-forecastlark.md) |
 | [negotiation-prep](skills/3-deal/negotiation-prep/SKILL.md) | Interests, limits, trades and walk-away points | [Example](examples/negotiation-prep-tarnwick-cloud.md) |
 | [partner-exec-briefing](skills/3-deal/partner-exec-briefing/SKILL.md) | A one-page brief for an executive meeting | [Example](examples/partner-exec-briefing-tarnwick-cloud.md) |
+| [partner-pricing](skills/3-deal/partner-pricing/SKILL.md) | Choosing how to charge, and what each discount really costs | [Example](examples/partner-pricing-corvenmoor.md) |
 | [partnership-business-case](skills/3-deal/partnership-business-case/SKILL.md) | The internal approval memo: cost, scenarios and when to stop | [Example](examples/partnership-business-case-forecastlark.md) |
 | [rfi-response](skills/3-deal/rfi-response/SKILL.md) | Answering a partner's questionnaire from approved sources only | [Example](examples/rfi-response-corvenmoor.md) |
 | [term-sheet-builder](skills/3-deal/term-sheet-builder/SKILL.md) | A non-binding term sheet, with each term marked must-have, tradeable or walk-away | [Example](examples/term-sheet-builder-tarnwick-cloud.md) |
@@ -138,6 +148,7 @@ Plugin: `partner-go-to-market`
 | [integration-launch-plan](skills/4-go-to-market/integration-launch-plan/SKILL.md) | Launching an integration with a partner |  |
 | [joint-business-plan](skills/4-go-to-market/joint-business-plan/SKILL.md) | Shared goals, investments and reviews for a year |  |
 | [marketing-terms](skills/4-go-to-market/marketing-terms/SKILL.md) | Rules for names, logos and claims, and a line-by-line check of launch copy | [Example](examples/marketing-terms-corvenmoor.md) |
+| [model-and-toolkit-plan](skills/4-go-to-market/model-and-toolkit-plan/SKILL.md) | Choosing which models and developer tools to launch, from real customer jobs | [Example](examples/model-and-toolkit-plan-corvenmoor.md) |
 
 ### Operate
 
@@ -156,7 +167,7 @@ The [lifecycle guide](docs/partnership-lifecycle.md) says which skill to use at 
 - **Made up:** every company, person, deal, price and contract clause in the skills, sample data and demo.
 - **Rules, not a model:** the live demo sorts notes, matches answers, reads clauses and checks claims with written rules. Tarnwick's replies in the negotiation are scripted.
 - **A model:** the skills, when you run them in Claude Code, and the Claude result in the contract test.
-- **Published:** the market figures above. Each one links to its source.
+- **Published:** the market figures above, all from 2026 reports, and the AWS, Google Cloud and Microsoft marketplace fees in step 13. Each one links to its source. Omdia prepared its marketplace forecast for AWS.
 - **Not legal advice:** the agreements use sample wording. A lawyer should review anything you plan to sign.
 
 ## Short forms used here
@@ -181,6 +192,7 @@ Each one is also spelled out the first time a page uses it.
 | QBR | Quarterly business review |
 | RFI | Request for information: a list of questions one company sends another |
 | RFP | Request for proposal |
+| SDK | Software development kit: code that helps developers use a product |
 | SLA | Service-level agreement |
 | SOC 2 | A security audit report, from System and Organization Controls |
 | SOW | Statement of work |
