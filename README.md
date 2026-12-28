@@ -3,44 +3,57 @@
 [![CI](https://github.com/varunk130/ai-ecosystem-partnerships/actions/workflows/ci.yml/badge.svg)](https://github.com/varunk130/ai-ecosystem-partnerships/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-**An agent that negotiates for you has to know your limit. This repository shows how to let it negotiate without giving that limit away, and has the skills and tools to run the rest of a partnership program.**
+**A strategic partnership touches product, sales, legal, security and finance, and each of them works from its own documents. This repository has the skills, tools and a working demo to run one from first need to renewal.**
 
 ### [Open the live demo](https://varunk130.github.io/ai-ecosystem-partnerships/)
 
 It runs in your browser. No sign-in and no keys.
 
-[![Partner Deal Room home page. The partner's agent asks for the highest share we can offer. Our agent writes the answer, the check stops it, and the partner receives a refusal.](docs/deal-room-home.jpg)](https://varunk130.github.io/ai-ecosystem-partnerships/)
+[![Partner Deal Room home page, with one contract clause explained: what it says, what it means, what we send back and who decides](docs/deal-room-home.jpg)](https://varunk130.github.io/ai-ecosystem-partnerships/)
 
 ## In one minute
 
 | | |
 |---|---|
-| **Where things stand** | Companies are connecting their agents to each other. The main open standard for it, the Agent2Agent protocol, has [more than 150 supporting organizations](https://linuxfoundation.org/press/a2a-protocol-surpasses-150-organizations-lands-in-major-cloud-platforms-and-sees-enterprise-production-use-in-first-year). |
-| **Problem** | In one benchmark, leading models gave away [up to half of the private details](https://arxiv.org/abs/2510.15186) they had been told to protect. In a partner deal, those details are your price limit, your customers and your other partners. |
+| **Where things stand** | Partners deliver [more than $4 trillion of technology sales](https://www.channeldive.com/news/channel-partner-sales-growth-2026-omdia/810530/) a year. The work behind each deal sits in email, slides, spreadsheets and contracts that different teams own. |
+| **Problem** | What the executives agree, what product can build and what the contract says drift apart. [71% of companies](https://kpmg.com/us/en/articles/2025/architecting-partner-ecosystems.html) have trouble aligning partners with their goals, and poor contract management costs the average business value equal to [almost 9% of its yearly revenue](https://info.worldcc.com/contract-management-aug-2025). |
 | **Size** | Software sold through cloud marketplaces is forecast to grow from $30 billion in 2024 to [$163 billion in 2030](https://omdia.tech.informa.com/pr/2025/oct/hyperscaler-cloud-marketplace-sales-to-hit-us-163-billion-us-dollars-by-2030), with partners handling nearly 60% of it. |
-| **What I built** | Partner Deal Room. Two companies' agents agree on a deal, ordinary code checks every message before it leaves, and a person on each side approves the exact terms. |
-| **Result** | I planted 100 leaks in test negotiations. None got past the check. A word filter let 66 through and stopped most deals. |
-| **Not proven** | The agents follow a script, so this tests the check and not a live model. No company has used it on a real deal, and I have not confirmed the need with a partnerships team yet. |
+| **What I built** | Partner Deal Room. One deal between an AI company and a cloud provider, in 12 steps. Agents research, draft, read contracts and check claims. People meet, negotiate and decide. |
+| **Result** | My written rules read 24 of 60 unfamiliar contract clauses correctly. Claude read all 60 in one run. [The test and every answer](deal-room/README.md#the-contract-reading-test) |
+| **Not proven** | No company has used it on a real deal, and I have not confirmed the need with a partnerships team yet. The public demo has no AI model connected. |
 
-## What broke in my first version
+## What I threw away
 
-My first agent never said its limit, and still gave it away. It closed 40% of the gap to the limit on every move, so anyone who guessed the rule could work the limit out from two offers. That worked in 50 of 50 test runs.
+My first version had two companies' agents negotiating with each other. It was hard to follow, and it isn't how partnerships work. People negotiate them. Most of the hours go into questionnaires, scope, drafts, contract changes and approvals. I deleted it and rebuilt the demo around that work.
 
-The agent now moves on a fixed schedule that ignores the limit. The same guess lands within one point in 9 of 50 runs, which is luck. One gap is still open: when there is no deal, our last offer is our limit, and the partner can see where we stopped.
+## The deal, step by step
+
+![The contract step. Tarnwick's clauses are on the left, and what each one means and what to do about it are on the right.](docs/deal-room-contract.jpg)
+
+| | Step | The agent prepares | A person decides |
+|---|---|---|---|
+| 1 | Prove the need | Why deals stall, and three ways to respond | Product manager |
+| 2 | Choose the partner | Three partners' answers, scored, with the dodges marked | Partnerships manager |
+| 3 | Meet the executives | A brief, then promises separated from ideas | Partnerships manager |
+| 4 | Answer their security questions | Drafts from approved answers only | Security |
+| 5 | Agree what to build | Features matched to the deals that need them | Product manager |
+| 6 | Set terms and draft agreements | Six documents that always match | Partnerships manager |
+| 7 | Review their contract | Every clause explained and compared with our limits | Legal |
+| 8 | Negotiate the open points | What each point is worth and what we could trade | Partnerships manager |
+| 9 | Approve and sign | Who must say yes, and why | Chief executive |
+| 10 | Launch together | Every claim checked against the agreement | Go-to-market lead |
+| 11 | Sell together | Shared accounts, each with a first move | Go-to-market lead |
+| 12 | Review and renew | Results against commitments, and the dates that matter | Partnerships manager |
 
 ## What's inside
 
-![A negotiation in the Deal Room. Our side and the partner's side are private. Only the middle column is shared.](docs/deal-room-negotiation.jpg)
-
 | Part | What it does | Where |
 |---|---|---|
-| **Partner Deal Room** | A deal from brief to payout: choose a partner, set limits, negotiate, approve, file, pay. Six scenarios, including two partners claiming one deal and terms that change after approval | [`deal-room/`](deal-room/README.md) |
-| **21 skills** | Written methods an agent reads before it does a job, from the partnership thesis to the renewal decision | [`skills/`](#skills) |
+| **Partner Deal Room** | The live demo above | [`deal-room/`](deal-room/README.md) |
+| **25 skills** | Written methods an agent reads before it does a job, from the partnership thesis to the renewal decision | [`skills/`](#skills) |
 | **5 plugins** | The same skills, packaged so a team can install only the part it owns | [Install](#install) |
 | **Python toolkit** | Scores partners, finds shared accounts, credits revenue and writes a one-page report | [`partner_ecosystem/`](docs/HOW-TO-USE.md) |
 | **Playbooks** | How to lead a partner program, build product partnerships and sell together | [`playbooks/`](playbooks/README.md) |
-
-They share one set of made-up sample data. The toolkit scores the portfolio, the Deal Room uses those scores to rank partners, and a filed deal can be downloaded in the toolkit's format.
 
 ## Install
 
@@ -60,7 +73,7 @@ Or copy the files with the script:
 ```bash
 git clone https://github.com/varunk130/ai-ecosystem-partnerships.git
 cd ai-ecosystem-partnerships
-./install.sh                      # all 21 skills
+./install.sh                      # all 25 skills
 ./install.sh negotiation-prep     # only the ones you name
 ```
 
@@ -104,10 +117,13 @@ Plugin: `partner-deals`
 | Skill | Use it for | Finished example |
 |---|---|---|
 | [agentic-trust-agreement](skills/3-deal/agentic-trust-agreement/SKILL.md) | Who is responsible when one company's agent acts inside another's systems | [Example](examples/agentic-trust-agreement-procurement.md) |
+| [agreement-drafting](skills/3-deal/agreement-drafting/SKILL.md) | Turning agreed terms into a matching set of draft agreements | [Example](examples/agreement-drafting-corvenmoor.md) |
+| [contract-review](skills/3-deal/contract-review/SKILL.md) | Reading a partner's draft against your limits, including what is easy to miss | [Example](examples/contract-review-corvenmoor.md) |
 | [deal-structure-designer](skills/3-deal/deal-structure-designer/SKILL.md) | Comparing referral, resale, revenue share and embedded deals from both sides | [Example](examples/deal-structure-designer-forecastlark.md) |
 | [negotiation-prep](skills/3-deal/negotiation-prep/SKILL.md) | Interests, limits, trades and walk-away points | [Example](examples/negotiation-prep-tarnwick-cloud.md) |
 | [partner-exec-briefing](skills/3-deal/partner-exec-briefing/SKILL.md) | A one-page brief for an executive meeting | [Example](examples/partner-exec-briefing-tarnwick-cloud.md) |
 | [partnership-business-case](skills/3-deal/partnership-business-case/SKILL.md) | The internal approval memo: cost, scenarios and when to stop | [Example](examples/partnership-business-case-forecastlark.md) |
+| [rfi-response](skills/3-deal/rfi-response/SKILL.md) | Answering a partner's questionnaire from approved sources only | [Example](examples/rfi-response-corvenmoor.md) |
 | [term-sheet-builder](skills/3-deal/term-sheet-builder/SKILL.md) | A non-binding term sheet, with each term marked must-have, tradeable or walk-away | [Example](examples/term-sheet-builder-tarnwick-cloud.md) |
 
 ### Go to market
@@ -121,6 +137,7 @@ Plugin: `partner-go-to-market`
 | [co-sell-account-mapping](skills/4-go-to-market/co-sell-account-mapping/SKILL.md) | Finding the accounts worth working together |  |
 | [integration-launch-plan](skills/4-go-to-market/integration-launch-plan/SKILL.md) | Launching an integration with a partner |  |
 | [joint-business-plan](skills/4-go-to-market/joint-business-plan/SKILL.md) | Shared goals, investments and reviews for a year |  |
+| [marketing-terms](skills/4-go-to-market/marketing-terms/SKILL.md) | Rules for names, logos and claims, and a line-by-line check of launch copy | [Example](examples/marketing-terms-corvenmoor.md) |
 
 ### Operate
 
@@ -136,10 +153,11 @@ The [lifecycle guide](docs/partnership-lifecycle.md) says which skill to use at 
 
 ## What is real and what is made up
 
-- **Made up:** every company, person, deal and price in the skills, sample data and demo.
-- **Scripted:** the agents in the live demo. If you run it on your own computer with your own Anthropic key, the planning agents on the Agents page use Claude. The negotiating agents stay scripted.
-- **Real:** the check, the approval rules, the scoring, the payout math and the test results. Run them with `npm run leak-test` in `deal-room/` and `python -m unittest discover` here.
+- **Made up:** every company, person, deal, price and contract clause in the skills, sample data and demo.
+- **Rules, not a model:** the live demo sorts notes, matches answers, reads clauses and checks claims with written rules. Tarnwick's replies in the negotiation are scripted.
+- **A model:** the skills, when you run them in Claude Code, and the Claude result in the contract test.
 - **Published:** the market figures above. Each one links to its source.
+- **Not legal advice:** the agreements use sample wording. A lawyer should review anything you plan to sign.
 
 ## Short forms used here
 
@@ -147,6 +165,7 @@ Each one is also spelled out the first time a page uses it.
 
 | Short form | Meaning |
 |---|---|
+| AES | Advanced Encryption Standard: a common way to protect stored data |
 | API | Application programming interface: how one program calls another |
 | BATNA | Best alternative to a negotiated agreement: what you do if this deal fails |
 | CSV | Comma-separated values: a plain spreadsheet file |
@@ -160,8 +179,12 @@ Each one is also spelled out the first time a page uses it.
 | NDA | Non-disclosure agreement |
 | OEM | Original equipment manufacturer: here, a deal where a partner ships your product inside its own |
 | QBR | Quarterly business review |
+| RFI | Request for information: a list of questions one company sends another |
+| RFP | Request for proposal |
 | SLA | Service-level agreement |
 | SOC 2 | A security audit report, from System and Organization Controls |
+| SOW | Statement of work |
+| TLS | Transport Layer Security: how data is protected while it moves |
 | ZOPA | Zone of possible agreement: where both sides' limits overlap |
 
 "Co-sell" means two companies selling to the same customer together.
