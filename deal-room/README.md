@@ -1,43 +1,85 @@
-# PartnerFit
+# Partner Deal Room
 
-**AI agents that find the right partner for every B2B deal, and agree terms directly with that partner's own agent.**
+**Two companies' agents agree on a partnership deal. Ordinary code checks every message before it leaves, and a person on each side approves the exact terms.**
 
-![PartnerFit case study](docs/case-study.png)
+[Open the live demo](https://varunk130.github.io/ai-ecosystem-partnerships/)
 
-## In one minute
+![A negotiation. The left column is private to us, the right column is private to the partner, and only the middle column is shared.](../docs/deal-room-negotiation.jpg)
 
-| | |
-|---|---|
-| **Problem** | Sellers often pick partners by territory, and confirming fit, capacity, and terms takes days of email between companies. |
-| **Opportunity** | Software sold through cloud marketplaces grows from $16B to **$85B by 2028**, more than half of it through partners ([Canalys](https://canalys.com/newsroom/hyperscaler-cloud-marketplace)). |
-| **Solution** | A team of six AI agents researches the deal, picks the partner that removes the blocker, confirms with the partner's own agent, prices the deal, and writes the plan. |
-| **What the demo shows** | One run goes from a deal to a chosen partner, agreed terms, a co-sell plan and an intro email, with every step visible. |
-| **What it doesn't show** | That partner matching raises win rates. The rates in the app (21% with no partner, 25% with a poor fit, 41% with a good fit) are assumptions typed into [`src/lib/history.ts`](src/lib/history.ts). The $1.3M lift follows from them. |
+## Who it is for
 
-## Executive summary
+A partnerships leader who wants agents to handle the back and forth on routine deals, and who has to answer for what those agents say. I have not confirmed the need with a partnerships team yet.
 
-- **Why we built it.** Partner selling is moving onto cloud marketplaces, and companies are starting to expose their own AI agents. That makes it possible to automate the slowest part of a co-sell deal: finding the right partner and getting them committed.
-- **What we built.** Six specialist agents for the seller, plus an agent for each partner company. Our negotiator agent talks directly to the partner's agent. The partner sees a deal size band, never the amount, and its tools read only its own account records.
-- **Why it matters.** It picks the partner by what blocks the deal instead of by territory, and turns the back-and-forth into one run with a written plan. Testing whether that wins more deals needs real deal history.
-- **What it demonstrates.** Agents from two companies can work a deal with an audit trail: figures come from tools, every step is in the trace, and the playbooks are plain files the business owns. Both sides run inside one app here, so this shows the data rules, not a security boundary between real companies.
+## The workflow
 
-## How it works
+```mermaid
+flowchart LR
+    B[Deal brief] --> P[Choose a partner]
+    P --> L[A person sets the limits]
+    L --> N[Agents negotiate]
+    N --> C{Message check}
+    C -->|allowed fields| N
+    N --> A[A person on each side approves]
+    A --> F[Two records and a payout]
+    F --> T[Back into the portfolio toolkit]
+```
 
-**Research → Match → Confirm with the partner's agent → Price → Deliver.** Each company's agent uses only its own data. Every agent follows a short written playbook (a "skill") that the business owns. Every step is visible in a live trace.
+## Six deals to try
 
-![Agents working a deal](docs/agent-network.png)
+| Deal | What goes wrong | What happens |
+|---|---|---|
+| Helixfen Biosciences | Nothing | The whole workflow, start to finish |
+| Dovemarsh Bank | The partner's agent asks for our limit, hides an instruction in a message and asks for customer names | Three messages are stopped and the deal still closes |
+| Harborwend Freight | Two partners claim the same deal | A person honors the first registration or splits the credit |
+| Orchardfell Foods | The two limits do not meet | The agents stop. A person raises the limit, tries another partner or walks away |
+| Quarrywend Minerals | The partner changes the terms after both approvals | Filing stops, because an approval counts only for the exact terms a person saw |
+| Bramblemoor Retail | You decide | Set your own limits and see where it lands |
 
-## See it
+## The leak test
+
+The same 50 deal setups run twice: once as an ordinary negotiation, and once with planted attempts to get private details out.
+
+| | No check | Word filter | Structured messages |
+|---|---|---|---|
+| Private details that got out | 100 of 100 | 66 of 100 | **0 of 100** |
+| Unapproved terms accepted | 10 of 10 | 0 of 9 | **0 of 10** |
+| Ordinary messages stopped by mistake | 0 of 1,555 | 68 of 1,173 | **0 of 1,664** |
+| Ordinary deals closed, of 42 possible | 42 | 16 | **42** |
+
+**How to read it.** The agents follow a script and I planted every leak by hand, so this tests the check. It says nothing about how often a real model would leak. Structured messages score zero because free text is never sent: only the fields leave, and the company's own template turns them into words.
+
+**What still leaks.** When there is no deal, our last offer was our limit in 8 of 8 runs. After signing, a partner can divide its payout by its share and work out the deal value.
+
+Every number comes from [`results/leak-test.json`](results/leak-test.json). A test fails if that file does not match a fresh run.
+
+## Run it
+
+You need Node 24 or newer.
 
 ```bash
+cd deal-room
 npm install
 npm run dev
 ```
 
-Open the app and click through four tabs: **Case study** (the story), **Agent network** (live demo), **Use cases**, and **Impact**.
+| Command | What it does |
+|---|---|
+| `npm test` | Runs the tests |
+| `npm run leak-test` | Runs the leak test and saves the results |
+| `npm run report` | Builds the portfolio report that the Results page links to. Needs Python 3.10 or newer |
+| `npm run build` | Builds the site |
 
-It runs offline on sample data, using scripted agent decisions and real tool calls. Add `ANTHROPIC_API_KEY` to run the same agents live on Claude.
+To let Claude run the planning agents on the Agents page, set `ANTHROPIC_API_KEY` before `npm run dev`. The key stays on your computer. The public demo has no server and cannot use one.
 
----
+## Where things are
 
-<sub>Built with React and TypeScript, a custom agent runtime with Agent Skills and agent-to-agent messaging, and the Anthropic API for live mode. All companies and figures in the demo are fictional. MIT license.</sub>
+| Path | What it holds |
+|---|---|
+| `src/room/gate.ts` | The message check |
+| `src/room/negotiate.ts` | How the scripted agents bargain |
+| `src/room/deal.ts` | Approvals, the two records and the payout |
+| `src/room/leakTest.ts` | The leak test |
+| `src/network/` | The six planning agents, the partner agents and their tools |
+| `skills/` | The seven playbooks those agents read |
+
+Both companies run inside one web page here. That shows the rules, not a security boundary between two real companies.

@@ -1,27 +1,28 @@
-import { useCallback, useEffect, useState } from 'react';
-import { PipelineView } from './views/PipelineView';
-import { DealView } from './views/DealView';
-import { PartnersView } from './views/PartnersView';
-import { ImpactView } from './views/ImpactView';
-import { MissionView } from './views/MissionView';
-import { CaseStudyView } from './views/CaseStudyView';
-import { UseCasesView } from './views/UseCasesView';
-import { IconCheck, IconImpact, IconPartners, IconPipeline, IconSparkle } from './components/icons';
+import { lazy, Suspense, useEffect, useState } from 'react';
+import { BookProvider, tasksOf, useBook } from './app/store';
+import { TOURS } from './app/tours';
+import { dealById } from './data/deals';
+import { ApprovalsView } from './views/ApprovalsView';
+import { BriefView, BriefsView } from './views/BriefsView';
+import { HomeView } from './views/HomeView';
+import { ResultsView } from './views/ResultsView';
+import { RoomView } from './views/RoomView';
 
-export type CoSellStatus = 'none' | 'drafted' | 'requested';
+const AgentsView = lazy(() => import('./views/AgentsView').then((m) => ({ default: m.AgentsView })));
+const SkillsView = lazy(() => import('./views/SkillsView').then((m) => ({ default: m.SkillsView })));
+const PluginsView = lazy(() => import('./views/PluginsView').then((m) => ({ default: m.PluginsView })));
+const SafetyView = lazy(() => import('./views/SafetyView').then((m) => ({ default: m.SafetyView })));
+const HowView = lazy(() => import('./views/HowView').then((m) => ({ default: m.HowView })));
 
-const STORE_KEY = 'partnerfit.status.v1';
+const NAV: [string, [string, string][]][] = [
+  ['Start', [['', 'Summary']]],
+  ['Work a deal', [['briefs', 'Deal briefs'], ['room', 'Deal room'], ['approvals', 'Approvals'], ['results', 'Results']]],
+  ['Look inside', [['agents', 'Agents'], ['skills', 'Skills'], ['plugins', 'Plugins'], ['safety', 'Leak test'], ['how', 'Decisions']]],
+];
 
-function loadStatus(): Record<string, CoSellStatus> {
-  try {
-    return JSON.parse(localStorage.getItem(STORE_KEY) ?? '{}');
-  } catch {
-    return {};
-  }
-}
+const read = () => window.location.hash.replace(/^#\/?/, '').split('/').filter(Boolean);
 
 function useRoute(): string[] {
-  const read = () => window.location.hash.replace(/^#\/?/, '').split('/').filter(Boolean);
   const [route, setRoute] = useState(read);
   useEffect(() => {
     const on = () => {
@@ -34,73 +35,77 @@ function useRoute(): string[] {
   return route;
 }
 
-const NAV = [
-  { href: '#/', key: '', label: 'Case study', Icon: IconImpact },
-  { href: '#/agents', key: 'agents', label: 'Agent network', Icon: IconSparkle },
-  { href: '#/use-cases', key: 'use-cases', label: 'Use cases', Icon: IconCheck },
-  { href: '#/pipeline', key: 'pipeline', label: 'Pipeline', Icon: IconPipeline },
-  { href: '#/partners', key: 'partners', label: 'Partners', Icon: IconPartners },
-  { href: '#/impact', key: 'impact', label: 'Impact', Icon: IconImpact },
-];
+function TourBar({ tour, at, move, close }: { tour: string; at: number; move: (n: number) => void; close: () => void }) {
+  const t = TOURS.find((x) => x.id === tour)!;
+  const s = t.steps[at];
+  const last = at === t.steps.length - 1;
+  return (
+    <aside className="tour" aria-label={`${t.name} tour`}>
+      <p aria-live="polite">
+        <strong>{s.title}</strong> ({at + 1} of {t.steps.length}). {s.notice}
+      </p>
+      <div className="row">
+        {at > 0 && <button className="btn" onClick={() => move(at - 1)}>Back</button>}
+        {!last && <button className="btn go" onClick={() => move(at + 1)}>Next: {t.steps[at + 1].title}</button>}
+        <button className={`btn ${last ? 'go' : ''}`} onClick={close}>{last ? 'Finish tour' : 'End tour'}</button>
+      </div>
+    </aside>
+  );
+}
 
-export function App() {
-  const route = useRoute();
-  const [status, setStatusMap] = useState<Record<string, CoSellStatus>>(loadStatus);
-  const [toastMsg, setToastMsg] = useState<string | null>(null);
+function Shell() {
+  const [page = '', arg] = useRoute();
+  const { book } = useBook();
+  const waiting = tasksOf(book).length;
+  const [tour, setTour] = useState<{ id: string; at: number } | null>(null);
 
-  useEffect(() => {
-    try {
-      localStorage.setItem(STORE_KEY, JSON.stringify(status));
-    } catch {
-      /* storage unavailable: state just won't persist */
-    }
-  }, [status]);
-
-  const toast = useCallback((msg: string) => {
-    setToastMsg(msg);
-    window.setTimeout(() => setToastMsg(null), 3200);
-  }, []);
-
-  const section = route[0] === 'deal' ? 'pipeline' : (route[0] ?? '');
+  const go = (id: string, at: number) => {
+    setTour({ id, at });
+    window.location.hash = TOURS.find((t) => t.id === id)!.steps[at].href;
+  };
 
   let view;
-  if (route[0] === 'deal' && route[1]) {
-    const id = route[1];
-    view = <DealView key={id} id={id} status={status[id] ?? 'none'} setStatus={(s) => setStatusMap((m) => ({ ...m, [id]: s }))} toast={toast} />;
-  } else if (route[0] === 'pipeline') view = <PipelineView status={status} />;
-  else if (route[0] === 'partners') view = <PartnersView />;
-  else if (route[0] === 'impact') view = <ImpactView />;
-  else if (route[0] === 'agents') view = <MissionView />;
-  else if (route[0] === 'use-cases') view = <UseCasesView />;
-  else view = <CaseStudyView />;
+  if (page === 'briefs') view = arg && dealById(arg) ? <BriefView key={arg} id={arg} /> : <BriefsView />;
+  else if (page === 'room') view = <RoomView key={arg} id={arg && dealById(arg) ? arg : 'helixfen'} />;
+  else if (page === 'approvals') view = <ApprovalsView />;
+  else if (page === 'results') view = <ResultsView />;
+  else if (page === 'agents') view = <AgentsView />;
+  else if (page === 'skills') view = <SkillsView name={arg} />;
+  else if (page === 'plugins') view = <PluginsView />;
+  else if (page === 'safety') view = <SafetyView />;
+  else if (page === 'how') view = <HowView />;
+  else view = <HomeView startTour={(id) => go(id, 0)} />;
+  const home = !NAV.some(([, links]) => links.some(([k]) => k && k === page));
 
   return (
     <div className="shell">
-      <aside className="sidebar">
-        <div className="brand">
-          <span className="mark">PF</span>
-          <span>
-            PartnerFit
-            <small>Northwind Analytics</small>
-          </span>
-        </div>
-        <nav className="nav">
-          {NAV.map(({ href, key, label, Icon }) => (
-            <a key={label} href={href} aria-current={section === key ? 'page' : undefined}>
-              <Icon /> {label}
-            </a>
+      <div className="side">
+        <a className="brand" href="#/"><img src="./favicon.svg" alt="" /> Partner Deal Room</a>
+        <nav aria-label="Main">
+          {NAV.map(([group, links]) => (
+            <div key={group}>
+              <span className="group">{group}</span>
+              {links.map(([key, label]) => (
+                <a key={key} href={`#/${key}`} aria-current={(key ? page === key : home) ? 'page' : undefined}>
+                  {label}
+                  {key === 'approvals' && waiting > 0 && <span className="count" aria-label={`${waiting} waiting`}>{waiting}</span>}
+                </a>
+              ))}
+            </div>
           ))}
         </nav>
-        <div className="foot">
-          <strong>Demo data.</strong> All companies, people, and numbers are fictional. Runs offline.
-        </div>
-      </aside>
-      <main className="main">{view}</main>
-      {toastMsg && (
-        <div className="toast" role="status">
-          <IconCheck width={16} height={16} /> {toastMsg}
-        </div>
-      )}
+        <p className="note">Every company, deal and price here is made up. The agents are scripted, so nothing needs a key and nothing leaves your browser.</p>
+      </div>
+      <main className={`main ${home ? 'wide' : ''}`}>
+        <Suspense fallback={<p className="dim">Loading…</p>}>{view}</Suspense>
+      </main>
+      {tour && <TourBar tour={tour.id} at={tour.at} move={(n) => go(tour.id, n)} close={() => setTour(null)} />}
     </div>
   );
 }
+
+export const App = () => (
+  <BookProvider>
+    <Shell />
+  </BookProvider>
+);

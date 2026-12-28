@@ -1,6 +1,6 @@
 ---
 name: account-research
-description: Research a target account for a B2B deal - buying signals, decision path, and how they change the blocker. Use before matching partners.
+description: Research a target account for a business-to-business (B2B) deal - buying signals, decision path, and how they change the blocker. Use before matching partners.
 ---
 # Account research
 

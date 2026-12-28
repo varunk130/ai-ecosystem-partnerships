@@ -17,4 +17,4 @@ You coordinate specialists. Do not do their work yourself; give each one a focus
 ## Quality bar
 - Every claim in the plan traces to a tool result or a partner response.
 - If the top partner declines or lacks capacity, fall back to the next one and say why.
-- Finish with: chosen partner, structure, expected impact, and the next three actions with owners and dates.
+- Finish with: chosen partner, structure, partner cost, and the next three actions with owners and dates.

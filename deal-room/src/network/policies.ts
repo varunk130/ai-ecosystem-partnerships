@@ -3,12 +3,11 @@
  * They make the same tool calls a model would and build every answer from
  * real tool results, so numbers and facts in a replay come from the data.
  */
-import { dealById } from '../data/deals';
-import { partnerById } from '../data/partners';
+import { dealById, sizeBand } from '../data/deals';
+import { partnerById, PARTNERS, US } from '../data/partners';
 import { rankPartners } from '../lib/match';
 import type { Policy } from '../agent/drivers';
 import type { Signal } from './signals';
-import { band } from './tools';
 
 const dealIdIn = (text: string) => text.match(/deal_id=([a-z0-9_-]+)/i)?.[1] ?? '';
 const usd = (n: number) => (n >= 1_000_000 ? `$${(n / 1_000_000).toFixed(2)}M` : `$${Math.round(n / 1000)}K`);
@@ -19,8 +18,7 @@ interface DealView {
   blockers: string[]; last_call_note: string; champion: string; cloud: string | null; unused_cloud_commit_usd: number;
 }
 interface Scored { partner_id: string; partner: string; type: string; score: number; recommended: boolean; reasons: string[]; risks: string[] }
-interface Econ { deal: string; partner: string; baseline: Row; options: (Row & { available?: boolean; why?: string })[] }
-interface Row { structure: string; partner_cost_usd?: number; net_revenue_usd?: number; win_probability?: number; expected_value_usd?: number }
+interface Econ { partner: string; options: { structure: string; available?: boolean; why?: string; partner_cost_usd?: number; net_revenue_usd?: number; covered_by_unused_commit?: boolean }[] }
 
 const strategist: Policy = (v, turn) => {
   const id = dealIdIn(v.task);
@@ -51,7 +49,7 @@ const strategist: Policy = (v, turn) => {
               `Account: ${d!.account}`,
               `Region: ${d!.region}`,
               `Industry: ${d!.industry}`,
-              `Deal size band: ${band(d!.amount_usd)}`,
+              `Deal size band: ${sizeBand(d!.amount_usd)}`,
               `Target close: ${month(d!.close_date)}`,
               `Blocker we need removed: ${d!.blockers[0]}`,
             ].join('\n'),
@@ -101,10 +99,10 @@ const researcher: Policy = (v, turn) => {
   }
   const d = v.last<DealView>('get_deal')!;
   const s = (v.last<Signal[]>('get_account_signals') ?? []).slice(0, 3);
-  const kind = /marketplace/i.test(d.blockers[0]) ? 'cloud marketplace' : /security/i.test(d.blockers[0]) ? 'partner with pre-approved security controls or regulator relationships' : 'integrator already on site';
+  const kind = /marketplace/i.test(d.blockers[0]) ? 'cloud marketplace' : /security/i.test(d.blockers[0]) ? 'partner whose security evidence their review team already accepts' : 'partner who already does this work for them';
   return {
     final: [
-      `**Situation**: ${d.account} (${d.industry}, ${d.region}) is evaluating ${usd(d.amount_usd)} of Northwind, targeting ${month(d.close_date)}. Stage: ${d.stage}.`,
+      `**Situation**: ${d.account} (${d.industry}, ${d.region}) is evaluating ${usd(d.amount_usd)} with us, targeting ${month(d.close_date)}. Stage: ${d.stage}.`,
       `**Signals**:`,
       ...s.map((x) => `- ${x.date}: ${x.text}`),
       `**Decision path**: champion is the ${d.champion}. The gate is: ${d.blockers[0].toLowerCase()}.`,
@@ -137,7 +135,7 @@ const negotiator: Policy = (v, turn) => {
         name: 'send_a2a_message',
         input: {
           partner_id: pid,
-          message: `Co-sell request from Northwind Analytics.\n${facts}\nAsk: (1) Do you have a relationship with this account? (2) Can your team engage before the target close? (3) What are your standard co-sell terms?`,
+          message: `Co-sell request from ${US}.\n${facts}\nAsk: (1) Do you have a relationship with this account? (2) Can your team engage before the target close? (3) What are your standard co-sell terms?`,
         },
       })),
     };
@@ -209,13 +207,13 @@ const dealdesk: Policy = (v, turn) => {
   }
   const e = v.last<Econ>('model_deal_economics')!;
   const opts = e.options.filter((o) => o.available !== false);
-  const best = opts.reduce((a, b) => ((b.expected_value_usd ?? 0) > (a.expected_value_usd ?? 0) ? b : a), opts[0]);
-  const lift = (best.expected_value_usd ?? 0) - (e.baseline.expected_value_usd ?? 0);
+  // Cheapest wins. We have no evidence that one structure closes more deals than another.
+  const best = opts.reduce((a, b) => ((b.partner_cost_usd ?? 0) < (a.partner_cost_usd ?? 0) ? b : a), opts[0]);
   return {
     final: [
-      `Recommend: ${best.structure} with ${e.partner}: partner cost ${usd(best.partner_cost_usd ?? 0)}, net ${usd(best.net_revenue_usd ?? 0)}, win probability ${Math.round((best.win_probability ?? 0) * 100)}%.`,
-      `Expected value ${usd(best.expected_value_usd ?? 0)} vs ${usd(e.baseline.expected_value_usd ?? 0)} going alone (+${usd(lift)}).`,
-      ...e.options.filter((o) => o !== best).map((o) => (o.available === false ? `${o.structure}: not available. ${o.why}` : `${o.structure}: expected value ${usd(o.expected_value_usd ?? 0)}.`)),
+      `Recommend: ${best.structure} with ${e.partner}. Partner cost ${usd(best.partner_cost_usd ?? 0)}, we keep ${usd(best.net_revenue_usd ?? 0)}.${best.covered_by_unused_commit ? ' Their unused cloud commit covers it.' : ''}`,
+      ...e.options.filter((o) => o !== best).map((o) => (o.available === false ? `${o.structure}: not available. ${o.why}` : `${o.structure}: partner cost ${usd(o.partner_cost_usd ?? 0)}.`)),
+      'These are list terms. The exact share is settled in the Deal Room.',
     ].join('\n'),
   };
 };
@@ -242,12 +240,12 @@ const writer: Policy = (v, turn) => {
       `## Commercial terms`,
       terms,
       `## Risks`,
-      `- Partner timing slips past the close date. Mitigation: confirm a named partner lead this week.`,
+      `- Partner timing slips past the close date. Mitigation: ask the partner to name a lead this week.`,
       `- Customer stakeholders change. Mitigation: brief the ${d.champion} on the partner plan before the next call.`,
       `## Next steps`,
-      `1. ${d.owner}: send the partner intro to ${p.manager} today.`,
-      `2. ${d.owner} and ${p.manager}: joint call with the ${d.champion} within 5 business days.`,
-      `3. Deal desk: paper the agreed structure before ${month(d.closeDate)}.`,
+      `1. Partner manager: send the intro to ${p.name} today.`,
+      `2. Partner manager and ${p.name}: joint call with the ${d.champion} within 5 business days.`,
+      `3. Deal desk: agree exact terms in the Deal Room before ${month(d.closeDate)}.`,
     ].join('\n\n');
     return {
       call: [
@@ -266,5 +264,5 @@ export const POLICIES: Record<string, Policy> = {
   negotiator,
   dealdesk,
   writer,
-  ...Object.fromEntries(['stratus', 'nimbus', 'meridian', 'keystone', 'halden', 'pipewise', 'ledgerline', 'arcadia'].map((p) => [`partner_${p}`, partnerAgent])),
+  ...Object.fromEntries(PARTNERS.map((p) => [`partner_${p.id}`, partnerAgent])),
 };
