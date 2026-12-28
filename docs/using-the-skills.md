@@ -40,9 +40,12 @@ The output of one skill is written to be the input of the next. A typical new-pa
 3. `partner-due-diligence` checks them before you invest time.
 4. `deal-structure-designer` picks the commercial model.
 5. `partnership-business-case` gets internal approval with that model.
-6. `negotiation-prep`, `partner-exec-briefing`, and `term-sheet-builder` carry the negotiation.
-7. `agentic-trust-agreement` sets the operating terms if agents act across both companies.
-8. `partnership-renewal-review` closes the loop at term end, against the original thesis.
+6. `rfi-response` answers the partner's security and product questions.
+7. `partner-exec-briefing` and `term-sheet-builder` set the terms, and `agreement-drafting` turns them into documents.
+8. `contract-review` reads what comes back, and `negotiation-prep` plans the open points.
+9. `agentic-trust-agreement` sets the operating terms if agents act across both companies.
+10. `integration-launch-plan` and `marketing-terms` prepare the launch, and `co-sell-account-mapping` picks the first accounts.
+11. `partnership-renewal-review` closes the loop at term end, against the original thesis.
 
 If your product runs on a third-party model, add `model-provider-dependency` after step 3 and again whenever the provider announces a deprecation or price change.
 
@@ -50,10 +53,10 @@ See [partnership-lifecycle.md](partnership-lifecycle.md) for when to skip steps.
 
 ## What the skills will not do
 
-- Give legal advice. Term sheets and trust agreements are drafts for your counsel and security teams.
+- Give legal advice. Term sheets, agreements and contract reviews are drafts for your counsel and security teams.
 - Invent market data. Where a number is needed and not given, the skill marks it as an assumption.
 - Name real companies in examples. Bring your own data; keep it out of public forks.
 
-## All 21 skills
+## All 25 skills
 
 The [README](../README.md#skills) lists every skill with a finished example. Three need the Python toolkit and the files described in [HOW-TO-USE.md](HOW-TO-USE.md): `partner-fit-scorecard`, `co-sell-account-mapping` and `ecosystem-review`.

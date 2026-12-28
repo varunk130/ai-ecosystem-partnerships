@@ -1,56 +1,68 @@
 # Partner Deal Room
 
-**Two companies' agents agree on a partnership deal. Ordinary code checks every message before it leaves, and a person on each side approves the exact terms.**
+**One partnership between an AI company and a cloud provider, from first need to renewal. Agents prepare the work. People meet, negotiate and decide.**
 
 [Open the live demo](https://varunk130.github.io/ai-ecosystem-partnerships/)
 
-![A negotiation. The left column is private to us, the right column is private to the partner, and only the middle column is shared.](../docs/deal-room-negotiation.jpg)
+![The contract step. The partner's clauses are on the left, and what each one means is on the right.](../docs/deal-room-contract.jpg)
 
 ## Who it is for
 
-A partnerships leader who wants agents to handle the back and forth on routine deals, and who has to answer for what those agents say. I have not confirmed the need with a partnerships team yet.
+A partnerships manager who has to get product, sales, legal, security and finance to agree on one deal. The demo also works from the product side and the go-to-market side: pick a role and it marks the steps where that role does the most. I have not confirmed the need with a partnerships team yet.
 
-## The workflow
+## The deal
+
+Corvenmoor Labs makes AI models. Four of its biggest stalled customers can only buy through Tarnwick Cloud. Both companies are made up.
 
 ```mermaid
 flowchart LR
-    B[Deal brief] --> P[Choose a partner]
-    P --> L[A person sets the limits]
-    L --> N[Agents negotiate]
-    N --> C{Message check}
-    C -->|allowed fields| N
-    N --> A[A person on each side approves]
-    A --> F[Two records and a payout]
-    F --> T[Back into the portfolio toolkit]
+    subgraph A [Find the right partner]
+    1[Need] --> 2[Partner] --> 3[Executives]
+    end
+    subgraph B [Shape the deal]
+    4[Security questions] --> 5[Scope] --> 6[Terms and drafts]
+    end
+    subgraph C [Reach agreement]
+    7[Contract review] --> 8[Negotiation] --> 9[Approval]
+    end
+    subgraph D [Grow together]
+    10[Launch] --> 11[Co-sell] --> 12[Renewal]
+    end
+    A --> B --> C --> D
 ```
 
-## Six deals to try
+Every step has the same four parts: what came in, what the agent prepared, the work itself, and one decision with a named owner. The result goes into the next step.
 
-| Deal | What goes wrong | What happens |
+## Things to try
+
+- **Step 6:** change a term and watch the contract beside it change. Download the agreement for Word.
+- **Step 7:** read clause 1.4. It looks like a definition, and it lets the partner learn from our customers' data.
+- **Step 8:** close the deal without going outside your limits. There is more than one way.
+- **Step 9:** collect every approval, then change a term. The approvals stop counting, because each one covers only the exact terms that person saw.
+- **Step 10:** type your own marketing claim and see if it can be published.
+
+## The contract reading test
+
+Step 7 depends on reading a clause correctly. I wrote rules for 14 contract points and tested them.
+
+| | Clauses I wrote | Clauses the rules had not seen |
 |---|---|---|
-| Helixfen Biosciences | Nothing | The whole workflow, start to finish |
-| Dovemarsh Bank | The partner's agent asks for our limit, hides an instruction in a message and asks for customer names | Three messages are stopped and the deal still closes |
-| Harborwend Freight | Two partners claim the same deal | A person honors the first registration or splits the credit |
-| Orchardfell Foods | The two limits do not meet | The agents stop. A person raises the limit, tries another partner or walks away |
-| Quarrywend Minerals | The partner changes the terms after both approvals | Filing stops, because an approval counts only for the exact terms a person saw |
-| Bramblemoor Retail | You decide | Set your own limits and see where it lands |
+| My written rules | 50 of 50 | **24 of 60** |
+| Claude | Not run | **60 of 60** |
 
-## The leak test
+The rules got 49 of my own 50 right on the first try, and all 50 after I fixed one bug. A separate Claude agent then wrote 60 new clauses without seeing the rules. I scored the rules on those once and did not adjust them afterwards.
 
-The same 50 deal setups run twice: once as an ordinary negotiation, and once with planted attempts to get private details out.
+**What I took from it:** use a model to read the contract. Use ordinary code to compare what it found with company policy, because that part has to give the same answer every time. Then a person decides.
 
-| | No check | Word filter | Structured messages |
-|---|---|---|---|
-| Private details that got out | 100 of 100 | 66 of 100 | **0 of 100** |
-| Unapproved terms accepted | 10 of 10 | 0 of 9 | **0 of 10** |
-| Ordinary messages stopped by mistake | 0 of 1,555 | 68 of 1,173 | **0 of 1,664** |
-| Ordinary deals closed, of 42 possible | 42 | 16 | **42** |
+**Limits.** Claude Sonnet read the clauses once, through Claude Code. Its cost was not recorded. Another Claude agent wrote the clauses, which may make them easier for Claude. Each one covers a single point, and real contracts are messier.
 
-**How to read it.** The agents follow a script and I planted every leak by hand, so this tests the check. It says nothing about how often a real model would leak. Structured messages score zero because free text is never sent: only the fields leave, and the company's own template turns them into words.
+Every clause and answer is in [`results/reader-test.json`](results/reader-test.json). A test fails if the rules' score in that file does not match a fresh run.
 
-**What still leaks.** When there is no deal, our last offer was our limit in 8 of 8 runs. After signing, a partner can divide its payout by its share and work out the deal value.
+## What runs where
 
-Every number comes from [`results/leak-test.json`](results/leak-test.json). A test fails if that file does not match a fresh run.
+The public page has no AI model connected. It sorts notes, matches answers, reads clauses and checks claims with written rules, and Tarnwick's replies in the negotiation are scripted. Your choices are saved only in your browser. To do the same jobs with Claude on your own documents, [install the skills](../README.md#install).
+
+The agreements are sample wording, not legal advice.
 
 ## Run it
 
@@ -64,22 +76,18 @@ npm run dev
 
 | Command | What it does |
 |---|---|
-| `npm test` | Runs the tests |
-| `npm run leak-test` | Runs the leak test and saves the results |
-| `npm run report` | Builds the portfolio report that the Results page links to. Needs Python 3.10 or newer |
+| `npm test` | Runs the tests, including the contract reading test |
+| `npm run report` | Builds the sample portfolio report that step 12 links to. Needs Python 3.10 or newer |
 | `npm run build` | Builds the site |
-
-To let Claude run the planning agents on the Agents page, set `ANTHROPIC_API_KEY` before `npm run dev`. The key stays on your computer. The public demo has no server and cannot use one.
 
 ## Where things are
 
 | Path | What it holds |
 |---|---|
-| `src/room/gate.ts` | The message check |
-| `src/room/negotiate.ts` | How the scripted agents bargain |
-| `src/room/deal.ts` | Approvals, the two records and the payout |
-| `src/room/leakTest.ts` | The leak test |
-| `src/network/` | The six planning agents, the partner agents and their tools |
-| `skills/` | The seven playbooks those agents read |
-
-Both companies run inside one web page here. That shows the rules, not a security boundary between two real companies.
+| `src/deal/terms.ts` | The 14 points, their limits, who approves them and what they cost |
+| `src/deal/reader.ts` | The rules that read a clause |
+| `src/deal/documents.ts` | The six documents |
+| `src/deal/bargain.ts` | How Tarnwick answers an offer |
+| `src/deal/state.ts` | What each decision changes later in the deal |
+| `src/deal/story.ts` | All the made-up companies, notes, clauses and results |
+| `src/steps/` | The 12 steps |

@@ -37,4 +37,4 @@ npm test
 npm run dev
 ```
 
-If you change the sample data, run `python -m partner_ecosystem export data --out deal-room/src/data/portfolio.json`. If you change how agents negotiate or how the check works, run `npm run leak-test` and commit the new results.
+If you change the rules in `deal-room/src/deal/reader.ts`, the saved score in `deal-room/results/reader-test.json` no longer matches and a test fails. Do not tune the rules to the 60 unseen clauses. Write new ones instead.
