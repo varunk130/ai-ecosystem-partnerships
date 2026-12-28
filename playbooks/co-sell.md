@@ -63,7 +63,7 @@ Recording the partner role at the time of the action is the only way attribution
 ## 6. Review
 
 ```bash
-python -m partner_ecosystem attribution data/opportunities.csv --partner "Northwind Data"
+python -m partner_ecosystem attribution data/opportunities.csv --partner "Ledgermoor Finance"
 ```
 
 Review weekly on shared deals and quarterly on results. Ask three questions: what did we close together, what stalled and why, and what did each side give.
@@ -77,6 +77,6 @@ Review weekly on shared deals and quarterly on results. Ask three questions: wha
 
 ## Related
 
-- Skill: [co-sell-account-mapping](../skills/co-sell-account-mapping/SKILL.md)
+- Skill: [co-sell-account-mapping](../skills/4-go-to-market/co-sell-account-mapping/SKILL.md)
 - Next: [Leading a partner ecosystem](leading-a-partner-ecosystem.md), for the cadence co-sell runs on
 - [Back to all playbooks](README.md)

@@ -52,7 +52,7 @@ Keep the first agreement simple and time-boxed.
 | No money changes hands | Both sides gain retention or reach | Nobody is accountable for adoption |
 | Referral fee | One side clearly originates demand | Disputes over who sourced the deal |
 | Revenue share or resale | The partner's product is sold on your paper | Margin, support cost, renewals |
-| OEM or embedded license | Their capability ships inside your product | Dependency, pricing changes, exit terms |
+| Original equipment manufacturer (OEM) or embedded license | Their capability ships inside your product | Dependency, pricing changes, exit terms |
 
 Always settle data rights, exit terms, and what happens to joint customers if the partnership ends.
 
@@ -77,6 +77,6 @@ At 90 days, make one of three calls: deepen, hold, or retire. Retiring an unused
 
 ## Related
 
-- Skill: [product-partnership-evaluator](../skills/product-partnership-evaluator/SKILL.md)
-- Skill: [integration-launch-plan](../skills/integration-launch-plan/SKILL.md)
+- Skill: [product-partnership-evaluator](../skills/1-strategy/product-partnership-evaluator/SKILL.md)
+- Skill: [integration-launch-plan](../skills/4-go-to-market/integration-launch-plan/SKILL.md)
 - [Back to all playbooks](README.md)
