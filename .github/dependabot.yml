@@ -1,0 +1,13 @@
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    # 0 turns off routine version-update PRs. It does not affect security updates.
+    open-pull-requests-limit: 0
+  - package-ecosystem: npm
+    directory: /deal-room
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 0
