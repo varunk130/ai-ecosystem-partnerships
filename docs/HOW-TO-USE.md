@@ -31,7 +31,6 @@ partner-eco score data/partners.csv
 | `overlap <ours.csv> <theirs.csv>` | Two account lists | Which shared accounts to work, and how |
 | `attribution <opportunities.csv>` | Opportunity export | What partners sourced and influenced, and whether attached deals win more |
 | `report [data folder]` | All four files in one folder | Everything above on one page, with a ranked action list |
-| `export [data folder]` | The same folder | The portfolio results as JSON, a text format other programs read. The Deal Room uses it |
 
 ### The executive report
 
