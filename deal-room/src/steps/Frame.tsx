@@ -20,17 +20,17 @@ export function Frame({ id, summary, ready = true, wait, onDecide, assumed, chil
     <>
       <header className="head">
         <div>
-          <p className="where">Step {at + 1} of {STEPS.length}: {step.phase}</p>
+          <p className="where"><span>{step.phase}, step {at + 1} of {STEPS.length}</span>{at > 0 && <a href={`#/step/${STEPS[at - 1].id}`}>Back</a>}{next && <a href={`#/step/${next.id}`}>Skip ahead</a>}<a href={`#/skills/${step.skill}`}>See the skill behind this step</a></p>
           <h1>{step.title}</h1>
           <p>{step.now}</p>
         </div>
       </header>
       <dl className="hand">
         <div><dt>What came in</dt><dd>{step.came}</dd></div>
-        <div><dt>What the agent prepared</dt><dd>{step.prepared}. <a href={`#/skills/${step.skill}`}>See the skill it uses</a></dd></div>
+        <div><dt>What the agent prepared</dt><dd>{step.prepared}</dd></div>
         <div className="person"><dt>{step.lead} decides</dt><dd>{step.decide}</dd></div>
       </dl>
-      {assumed && <p className="callout" style={{ marginBottom: 18 }}>{assumed}</p>}
+      {assumed && <p className="callout slim" style={{ marginBottom: 12 }}>{assumed}</p>}
       <div className="stack">{children}</div>
       <section className={`decide ${done ? 'done' : ''}`} aria-label="Decision">
         <div>

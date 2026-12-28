@@ -1,14 +1,15 @@
 import { useEffect, useRef, useState } from 'react';
 import { useDeal } from '../app/store';
-import { download, GradeTag, money, day } from '../components/ui';
+import { Tabs } from '../components/Tabs';
+import { download, GradeTag, money, day, Seg } from '../components/ui';
 import { documents, NOTICE, toWord, type DocId } from '../deal/documents';
 import { ASKED, draftAnswer, FROM_PEOPLE } from '../deal/rfi';
+import { bestFor, WORK } from '../deal/offer';
 import { launchOf, weeksOf } from '../deal/state';
 import { BUILD_WEEKS, FEATURES, STALLED } from '../deal/story';
 import { approvalsFor, choiceOf, clashes, ISSUES, SALES, yearOne, type IssueId, type Terms } from '../deal/terms';
 import { Frame } from './Frame';
 
-/* Step 4 */
 export function Questions() {
   const { deal, set } = useDeal();
   const [q, setQ] = useState('');
@@ -20,9 +21,9 @@ export function Questions() {
   const own = q.trim().length > 5 ? draftAnswer(q) : null;
   return (
     <Frame id="questions" ready={!waiting.length} wait={`${waiting.length} answers still need a person.`} summary={<p><strong>{rows.length - waiting.length} of {rows.length} answers approved.</strong> Nothing goes to Tarnwick until every answer has a person behind it.</p>}>
-      <section className="panel">
+      <Tabs label="Security questions" tabs={[{ name: 'Their questions', flag: waiting.length || undefined, view: <section className="panel">
         <div className="bar"><h2>Tarnwick’s questions</h2>{ready.length > 0 && <button className="btn" onClick={() => set({ asked: { ...deal.asked, ...Object.fromEntries(ready.map((r) => [r.id, 'approved' as const])) } })}>Approve the {ready.length} current answers</button>}</div>
-        <ul className="rows">{rows.map((r) => {
+        <ul className="rows tight tall">{rows.map((r) => {
           const { status, from, age } = r.draft;
           return (
             <li key={r.id}>
@@ -39,23 +40,24 @@ export function Questions() {
             </li>
           );
         })}</ul>
-      </section>
-      <section className="panel pad">
+      </section> }, { name: 'Try your own', view: <section className="panel pad">
         <label htmlFor="own"><h2>Try your own question</h2></label>
         <input id="own" type="search" className="mt" placeholder="For example: Do you store prompts?" value={q} onChange={(e) => setQ(e.target.value)} />
         {own && <p className="mt" aria-live="polite">{own.from ? <><strong>{own.status === 'old' ? 'Found, but out of date: ' : 'Found: '}</strong>{own.from.answer} <span className="dim small">{own.from.source}</span></> : <><strong>No approved answer.</strong> This would go to a person.</>}</p>}
-      </section>
+      </section> }]} />
     </Frame>
   );
 }
 
-/* Step 5 */
 export function Scope() {
   const { deal, set } = useDeal();
   const used = weeksOf(deal.scope);
-  const launch = launchOf(deal.scope);
+  const launch = launchOf(deal.scope, deal.plan.models);
   const deals = STALLED.filter((s) => s.blocker === 'cloud' && s.cloud === 'Tarnwick');
-  const missing = (account: string) => FEATURES.filter((f) => f.needs.includes(account) && !deal.scope.includes(f.id));
+  const missing = (account: string) => [
+    ...(bestFor(WORK.find((w) => w.account === account)!, deal.plan.models) ? [] : ['a model that can do its job']),
+    ...FEATURES.filter((f) => f.needs.includes(account) && !deal.scope.includes(f.id)).map((f) => f.name.toLowerCase()),
+  ];
   const open = deals.filter((d) => !missing(d.account).length);
   const flip = (id: string) => set({ scope: deal.scope.includes(id) ? deal.scope.filter((x) => x !== id) : [...deal.scope, id] });
   return (
@@ -67,30 +69,31 @@ export function Scope() {
       <div className="side-by">
         <section className="panel pad">
           <h2>What goes in the first release?</h2>
-          {FEATURES.map((f) => (
+          <div className="picks">{FEATURES.map((f) => (
             <label key={f.id} className="toggle">
               <input type="checkbox" checked={deal.scope.includes(f.id)} disabled={f.must} onChange={() => flip(f.id)} />
               <span><span className="row"><strong>{f.name}</strong><span className="tag">{f.weeks} weeks</span>{f.must && <span className="tag hold">Required</span>}</span><span className="dim">{f.why}</span></span>
             </label>
-          ))}
+          ))}</div>
         </section>
         <aside className="panel pad">
           <h2>Blocked deals</h2>
-          <ul className="log mt">{deals.map((d) => { const m = missing(d.account); return <li key={d.account}><span className="row between"><strong>{d.account}</strong><span className={`tag ${m.length ? 'hold' : 'us'}`}>{m.length ? 'Still blocked' : 'Unblocked'}</span></span>{m.length > 0 && <span className="dim small">Needs: {m.map((f) => f.name.toLowerCase()).join(', ')}</span>}</li>; })}</ul>
+          <ul className="log mt">{deals.map((d) => { const m = missing(d.account); return <li key={d.account}><span className="row between"><strong>{d.account}</strong><span className={`tag ${m.length ? 'hold' : 'us'}`}>{m.length ? 'Still blocked' : 'Unblocked'}</span></span>{m.length > 0 && <span className="dim small">Needs: {m.join(', ')}</span>}</li>; })}</ul>
         </aside>
       </div>
     </Frame>
   );
 }
 
-/* Step 6, and reused wherever the money matters */
+/** Reused wherever the money matters. */
 export function Money({ terms }: { terms: Terms }) {
+  const { deal: { plan } } = useDeal();
   return (
     <section className="panel pad">
       <h2>What year one leaves us</h2>
-      <p className="dim small">After Tarnwick’s share, running costs (38% of sales) and joint marketing.</p>
-      <dl className="cases">{([['low', 'Slow'], ['base', 'Expected'], ['high', 'Strong']] as const).map(([k, label]) => { const y = yearOne(terms, SALES[k]); return <div key={k}><dt>{label}: {money(y.sales)} sold</dt><dd>{money(y.left)}</dd></div>; })}</dl>
-      {yearOne(terms, SALES.low).shortfall > 0 && <p className="small dim">The slow year includes {money(yearOne(terms, SALES.low).shortfall)} that Tarnwick owes us for missing its commitment.</p>}
+      <p className="dim small">After Tarnwick’s share, discounts, running costs (38% of list price) and joint marketing.</p>
+      <dl className="cases">{([['low', 'Slow'], ['base', 'Expected'], ['high', 'Strong']] as const).map(([k, label]) => { const y = yearOne(terms, SALES[k], plan); return <div key={k}><dt>{label}: {money(y.sales)} sold</dt><dd>{money(y.left)}</dd></div>; })}</dl>
+      {yearOne(terms, SALES.low, plan).shortfall > 0 && <p className="small dim">The slow year includes {money(yearOne(terms, SALES.low, plan).shortfall)} that Tarnwick owes us for missing its commitment.</p>}
     </section>
   );
 }
@@ -98,7 +101,8 @@ export function Money({ terms }: { terms: Terms }) {
 export function DocViewer({ terms, scope, launch, last }: { terms: Terms; scope: string[]; launch: string; last?: IssueId | null }) {
   const [id, setId] = useState<DocId>('terms');
   const paper = useRef<HTMLOListElement>(null);
-  const docs = documents(terms, scope, launch);
+  const { deal: { plan } } = useDeal();
+  const docs = documents(terms, scope, launch, plan);
   const doc = docs.find((d) => d.id === id)!;
   // Open a document that holds the changed clause, unless this one does.
   useEffect(() => {
@@ -123,28 +127,30 @@ export function DocViewer({ terms, scope, launch, last }: { terms: Terms; scope:
   );
 }
 
+const GROUPS: Record<'money' | 'product' | 'legal', { name: string; ids: IssueId[] }> = {
+  money: { name: 'Money', ids: ['share', 'commit', 'compute', 'fund', 'pay'] },
+  product: { name: 'Product', ids: ['exclusive', 'parity', 'training', 'support', 'brand'] },
+  legal: { name: 'Legal', ids: ['term', 'exit', 'liability', 'breach'] },
+};
 export function TermsStep() {
   const { deal, set } = useDeal();
   const [last, setLast] = useState<IssueId | null>(null);
-  const extra = approvalsFor(deal.terms).filter((a) => a.reasons.length > 1 || !['Legal', 'Chief executive'].includes(a.role));
+  const [group, setGroup] = useState<keyof typeof GROUPS>('money');
+  const extra = approvalsFor(deal.terms, deal.plan).filter((a) => a.reasons.length > 1 || !['Legal', 'Chief executive'].includes(a.role));
   return (
     <Frame id="terms" summary={<p><strong>Tarnwick keeps {deal.terms.share}%, {choiceOf('commit', deal.terms.commit).label.toLowerCase()} in committed sales, {choiceOf('term', deal.terms.term).label}.</strong> {extra.length ? `${extra.map((a) => a.role).join(', ')} would need to approve this.` : 'Everything is within our standard terms.'}</p>}>
-      <div className="drafting">
+      {clashes(deal.terms).map((c) => <p key={c.text} className="callout bad"><strong>These terms clash.</strong> {c.text}</p>)}
+      <Tabs label="Terms" tabs={[{ name: 'Terms and documents', view: <div className="drafting">
         <section className="panel pad">
           <h2>Choose the terms</h2>
-          <p className="dim small">Change one and every document that uses it changes too.</p>
-          <div className="fields">{ISSUES.map((i) => {
+          <div className="mt"><Seg label="Group of terms" value={group} options={(Object.keys(GROUPS) as (keyof typeof GROUPS)[]).map((k) => [k, GROUPS[k].name] as const)} onChange={setGroup} /></div>
+          <div className="fields">{ISSUES.filter((i) => GROUPS[group].ids.includes(i.id)).map((i) => {
             const c = choiceOf(i.id, deal.terms[i.id]);
-            return <div key={i.id}><label htmlFor={i.id}>{i.name}</label><span className="row"><select id={i.id} value={c.id} onChange={(e) => { setLast(i.id); set({ terms: { ...deal.terms, [i.id]: e.target.value } }); }}>{i.choices.map((x) => <option key={x.id} value={x.id}>{x.label}</option>)}</select>{c.grade !== 'standard' && <GradeTag grade={c.grade} />}</span></div>;
+            return <div key={i.id}><label htmlFor={i.id}>{i.name}</label><span className="row"><select id={i.id} value={c.id} onChange={(e) => { setLast(i.id); set({ terms: { ...deal.terms, [i.id]: e.target.value } }); }}>{i.choices.map((x) => <option key={x.id} value={x.id}>{x.label}</option>)}</select>{c.grade !== 'standard' && <GradeTag grade={c.grade} />}</span>{last === i.id && <p className="small dim" aria-live="polite">{i.why} Owner: {i.owner}.</p>}</div>;
           })}</div>
         </section>
-        <div className="stack">
-          <DocViewer terms={deal.terms} scope={deal.scope} launch={launchOf(deal.scope)} last={last} />
-          <Money terms={deal.terms} />
-          {clashes(deal.terms).map((c) => <p key={c.text} className="callout bad"><strong>These terms clash.</strong> {c.text}</p>)}
-          {last && <section className="panel pad" aria-live="polite"><h2>Why it matters</h2><p className="mt">{ISSUES.find((i) => i.id === last)!.why} <span className="dim">Owner: {ISSUES.find((i) => i.id === last)!.owner}.</span></p></section>}
-        </div>
-      </div>
+        <DocViewer terms={deal.terms} scope={deal.scope} launch={launchOf(deal.scope, deal.plan.models)} last={last} />
+      </div> }, { name: 'What year one leaves us', view: <Money terms={deal.terms} /> }]} />
     </Frame>
   );
 }
