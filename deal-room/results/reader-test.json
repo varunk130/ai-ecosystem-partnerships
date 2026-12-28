@@ -1,0 +1,496 @@
+{
+ "date": "2026-12-28",
+ "model": "Claude Sonnet, run once through Claude Code",
+ "cost": "Not recorded",
+ "clausesWrittenBy": "A separate Claude agent that had not seen the rules",
+ "rules": {
+  "right": 24,
+  "of": 60
+ },
+ "claude": {
+  "right": 60,
+  "of": 60
+ },
+ "rows": [
+  {
+   "text": "Reseller shall be entitled to retain, as its sole compensation hereunder, fifteen percent (15%) of Net Revenue actually received from End Customers in respect of the Models, and shall remit the balance to Corvenmoor.",
+   "expected": "share: 15",
+   "model": "share: 15",
+   "modelRight": true,
+   "rules": "share: 15",
+   "rulesRight": true
+  },
+  {
+   "text": "For every dollar of net receipts attributable to usage of the Models, eighty cents shall be for Corvenmoor’s account and twenty cents for Tarnwick’s.",
+   "expected": "share: 20",
+   "model": "share: 20",
+   "modelRight": true,
+   "rules": "nothing",
+   "rulesRight": false
+  },
+  {
+   "text": "Tarnwick’s margin on the Models is fixed at 16.5% of net sales. The margin is inclusive of all listing, billing and collection costs, none of which may be charged back to Corvenmoor.",
+   "expected": "share: 18",
+   "model": "share: 18",
+   "modelRight": true,
+   "rules": "share: 12",
+   "rulesRight": false
+  },
+  {
+   "text": "The parties have agreed a revenue split of 88/12 in favour of Corvenmoor, calculated on amounts invoiced to and collected from End Users net of taxes, refunds and credits.",
+   "expected": "share: 12",
+   "model": "share: 12",
+   "modelRight": true,
+   "rules": "nothing",
+   "rulesRight": false
+  },
+  {
+   "text": "In every Contract Year Tarnwick shall procure not less than USD 12 million in aggregate Model bookings, failing which it shall make a true-up payment equal to the amount Corvenmoor would have earned on the deficit.",
+   "expected": "commit: 12",
+   "model": "commit: 12",
+   "modelRight": true,
+   "rules": "nothing",
+   "rulesRight": false
+  },
+  {
+   "text": "Tarnwick guarantees that sales of the Models through its marketplace will total at least ten million dollars ($10,000,000) in each Contract Year and shall compensate Corvenmoor for its portion of any amount by which actual sales fall short.",
+   "expected": "commit: 8",
+   "model": "commit: 8",
+   "modelRight": true,
+   "rules": "commit: 8",
+   "rulesRight": true
+  },
+  {
+   "text": "The Annual Minimum is $5M. Should resale of the Models in any twelve-month period beginning on the Effective Date or an anniversary of it come in below the Annual Minimum, Tarnwick will pay Corvenmoor what it would have received had the Annual Minimum been met.",
+   "expected": "commit: 5",
+   "model": "commit: 5",
+   "modelRight": true,
+   "rules": "nothing",
+   "rulesRight": false
+  },
+  {
+   "text": "Nothing in this Agreement obliges Tarnwick to achieve any particular volume of Model sales. Forecasts are supplied for planning purposes only, and Tarnwick’s sole undertaking in this regard is to use commercially reasonable endeavours to resell the Models.",
+   "expected": "commit: none",
+   "model": "commit: none",
+   "modelRight": true,
+   "rules": "nothing",
+   "rulesRight": false
+  },
+  {
+   "text": "Corvenmoor is free to source its infrastructure wherever it chooses and shall be under no obligation, minimum or otherwise, to purchase hosting, accelerator or other compute services from Tarnwick.",
+   "expected": "compute: none",
+   "model": "compute: none",
+   "modelRight": true,
+   "rules": "compute: none",
+   "rulesRight": true
+  },
+  {
+   "text": "Corvenmoor undertakes to consume cloud infrastructure services supplied by Tarnwick having a net value of no less than five million US dollars in each Contract Year, and any unconsumed portion shall be invoiced at year end.",
+   "expected": "compute: 5",
+   "model": "compute: 5",
+   "modelRight": true,
+   "rules": "nothing",
+   "rulesRight": false
+  },
+  {
+   "text": "Committed Spend: US$10,000,000 per Contract Year, payable by Corvenmoor for GPU and storage capacity in Tarnwick’s data centres, whether or not such capacity is in fact used.",
+   "expected": "compute: 10",
+   "model": "compute: 10",
+   "modelRight": true,
+   "rules": "nothing",
+   "rulesRight": false
+  },
+  {
+   "text": "During each year of the Term, the Model Provider shall purchase from Tarnwick accelerator instances and associated networking for an aggregate price of at least $20M, except that such figure shall be reduced pro rata for any period in which Tarnwick is unable to supply the capacity ordered.",
+   "expected": "compute: 20",
+   "model": "compute: 20",
+   "modelRight": true,
+   "rules": "nothing",
+   "rulesRight": false
+  },
+  {
+   "text": "The rights granted to Tarnwick are non-exclusive. Corvenmoor reserves the right to license, distribute and sell the Models itself and to appoint other resellers, including other hyperscale cloud providers, in any territory.",
+   "expected": "exclusive: none",
+   "model": "exclusive: none",
+   "modelRight": true,
+   "rules": "exclusive: none",
+   "rulesRight": true
+  },
+  {
+   "text": "Private Tuning shall be made available on Tarnwick’s platform sixty (60) days before it is offered on any other third-party cloud; save for that head start, nothing in this Agreement restricts the channels through which Corvenmoor may distribute its products.",
+   "expected": "exclusive: early",
+   "model": "exclusive: early",
+   "modelRight": true,
+   "rules": "nothing",
+   "rulesRight": false
+  },
+  {
+   "text": "Throughout the Term Corvenmoor shall not, and shall ensure that its Affiliates do not, make the Models available on or through the infrastructure or marketplace of any cloud provider apart from Tarnwick, although Corvenmoor may continue to sell access via its own website and API.",
+   "expected": "exclusive: only",
+   "model": "exclusive: only",
+   "modelRight": true,
+   "rules": "nothing",
+   "rulesRight": false
+  },
+  {
+   "text": "Tarnwick acknowledges that Corvenmoor has entered into, and will continue to enter into, distribution arrangements with Tarnwick’s competitors, and agrees that it has no claim to sole or preferred status in respect of the Models.",
+   "expected": "exclusive: none",
+   "model": "exclusive: none",
+   "modelRight": true,
+   "rules": "nothing",
+   "rulesRight": false
+  },
+  {
+   "text": "Following General Availability of any new Model, Corvenmoor shall have up to thirty (30) days in which to deliver that Model to Tarnwick for listing in the Tarnwick catalogue.",
+   "expected": "parity: 30",
+   "model": "parity: 30",
+   "modelRight": true,
+   "rules": "parity: 30",
+   "rulesRight": true
+  },
+  {
+   "text": "No later than two weeks after Corvenmoor first releases a new Model to the public, the same Model shall be enabled for Tarnwick’s End Customers.",
+   "expected": "parity: 14",
+   "model": "parity: 14",
+   "modelRight": true,
+   "rules": "nothing",
+   "rulesRight": false
+  },
+  {
+   "text": "New versions and successor Models shall launch on the Tarnwick platform simultaneously with their launch on Corvenmoor’s own API, it being agreed that Tarnwick’s customers shall at no time receive access later than Corvenmoor’s direct customers.",
+   "expected": "parity: 0",
+   "model": "parity: 0",
+   "modelRight": true,
+   "rules": "nothing",
+   "rulesRight": false
+  },
+  {
+   "text": "Customer Content, meaning prompts submitted to and completions generated by the Models, shall not be used by Corvenmoor or by Tarnwick for the training, fine-tuning or enhancement of any machine learning model or other product, whether or not such content has been de-identified.",
+   "expected": "training: never",
+   "model": "training: never",
+   "modelRight": true,
+   "rules": "training: never",
+   "rulesRight": true
+  },
+  {
+   "text": "Unless the relevant End Customer has given its prior express consent in writing, neither party shall incorporate that End Customer’s prompts or outputs into any training dataset.",
+   "expected": "training: optin",
+   "model": "training: optin",
+   "modelRight": true,
+   "rules": "training: never",
+   "rulesRight": false
+  },
+  {
+   "text": "Tarnwick shall be permitted to access, store and analyse End Customer prompts and responses for the purposes of delivering, maintaining, developing and enhancing the Tarnwick services.",
+   "expected": "training: improve",
+   "model": "training: improve",
+   "modelRight": true,
+   "rules": "nothing",
+   "rulesRight": false
+  },
+  {
+   "text": "An End Customer may elect, by signing the form at Schedule 6, to allow its inputs and outputs to be used for model training. Absent a signed form, such use is prohibited.",
+   "expected": "training: optin",
+   "model": "training: optin",
+   "modelRight": true,
+   "rules": "nothing",
+   "rulesRight": false
+  },
+  {
+   "text": "A party that confirms a Security Incident involving Customer Data shall notify the other party’s security contact by email and telephone not later than twenty-four (24) hours after such confirmation.",
+   "expected": "breach: 24",
+   "model": "breach: 24",
+   "modelRight": true,
+   "rules": "breach: 24",
+   "rulesRight": true
+  },
+  {
+   "text": "Where either party verifies that Customer Data has been accessed, lost or disclosed without authorisation, it shall alert the other within 36 hours and provide updates as its investigation proceeds.",
+   "expected": "breach: 48",
+   "model": "breach: 48",
+   "modelRight": true,
+   "rules": "nothing",
+   "rulesRight": false
+  },
+  {
+   "text": "Notice of any Personal Data Breach shall be given to the other party within three (3) days of its being confirmed, accompanied by such details of the affected records as are then known.",
+   "expected": "breach: 72",
+   "model": "breach: 72",
+   "modelRight": true,
+   "rules": "breach: 72",
+   "rulesRight": true
+  },
+  {
+   "text": "Each party shall inform the other without undue delay after it establishes that unauthorised access to Customer Data has taken place.",
+   "expected": "breach: 72",
+   "model": "breach: 72",
+   "modelRight": true,
+   "rules": "nothing",
+   "rulesRight": false
+  },
+  {
+   "text": "Save for liability which cannot be excluded by law, the aggregate liability of either party arising out of or in connection with this Agreement, whether in contract, tort (including negligence) or otherwise, shall not exceed the total fees paid in the twelve (12) months immediately preceding the event giving rise to the claim.",
+   "expected": "liability: 1",
+   "model": "liability: 1",
+   "modelRight": true,
+   "rules": "liability: 1",
+   "rulesRight": true
+  },
+  {
+   "text": "The maximum amount recoverable from either party, for all claims taken together, is the sum of the fees paid under this Agreement over the twenty-four months before the first claim arose.",
+   "expected": "liability: 2",
+   "model": "liability: 2",
+   "modelRight": true,
+   "rules": "nothing",
+   "rulesRight": false
+  },
+  {
+   "text": "Corvenmoor shall be liable to Tarnwick for all losses, damages, costs and expenses of whatever kind arising from this Agreement, and no monetary cap, whether express or implied, shall apply to that liability.",
+   "expected": "liability: unlimited",
+   "model": "liability: unlimited",
+   "modelRight": true,
+   "rules": "nothing",
+   "rulesRight": false
+  },
+  {
+   "text": "Neither party’s cumulative exposure to the other will be greater than twice the fees paid in the twelve-month period before the claim was made.",
+   "expected": "liability: 2",
+   "model": "liability: 2",
+   "modelRight": true,
+   "rules": "nothing",
+   "rulesRight": false
+  },
+  {
+   "text": "This Agreement shall commence on the Effective Date and continue in force for an initial period of twenty-four (24) months, after which it shall expire unless the parties agree in writing to renew it.",
+   "expected": "term: 2",
+   "model": "term: 2",
+   "modelRight": true,
+   "rules": "nothing",
+   "rulesRight": false
+  },
+  {
+   "text": "The Term is three years, counted from the date on which the last party signs. There is no automatic renewal.",
+   "expected": "term: 3",
+   "model": "term: 3",
+   "modelRight": true,
+   "rules": "nothing",
+   "rulesRight": false
+  },
+  {
+   "text": "Unless extended by a written amendment signed by both parties, this Agreement, having come into effect on the Effective Date, shall expire on the fifth anniversary of that date.",
+   "expected": "term: 5",
+   "model": "term: 5",
+   "modelRight": true,
+   "rules": "nothing",
+   "rulesRight": false
+  },
+  {
+   "text": "Either party may terminate this Agreement for convenience at any time by giving the other not less than ninety (90) days’ prior written notice.",
+   "expected": "exit: 90",
+   "model": "exit: 90",
+   "modelRight": true,
+   "rules": "exit: 90",
+   "rulesRight": true
+  },
+  {
+   "text": "Each of Corvenmoor and Tarnwick shall be at liberty to bring this Agreement to an end without cause on giving 120 days’ notice in writing to the other.",
+   "expected": "exit: 180",
+   "model": "exit: 180",
+   "modelRight": true,
+   "rules": "exit: 180",
+   "rulesRight": true
+  },
+  {
+   "text": "A party wishing to withdraw from this Agreement, for whatever reason or for none, must serve written notice on the other at least 180 days before the date on which the withdrawal is to take effect, and existing End Customers shall be entitled to continued access for twelve months afterwards.",
+   "expected": "exit: 180",
+   "model": "exit: 180",
+   "modelRight": true,
+   "rules": "nothing",
+   "rulesRight": false
+  },
+  {
+   "text": "There is no right to terminate this Agreement for convenience. It may be brought to an end before expiry only where the other party is in material breach and has failed to remedy that breach within 30 days of being asked to do so.",
+   "expected": "exit: none",
+   "model": "exit: none",
+   "modelRight": true,
+   "rules": "nothing",
+   "rulesRight": false
+  },
+  {
+   "text": "Tarnwick shall submit to Corvenmoor any marketing material that refers to Corvenmoor or describes the Models, and shall not publish it until Corvenmoor’s written consent has been received. Corvenmoor shall give its decision within ten (10) Business Days of submission.",
+   "expected": "brand: 10",
+   "model": "brand: 10",
+   "modelRight": true,
+   "rules": "nothing",
+   "rulesRight": false
+  },
+  {
+   "text": "A request to use a party’s name or trade marks, or to publish statements about its products, shall be deemed granted if the party receiving the request has not objected within five Business Days.",
+   "expected": "brand: 5",
+   "model": "brand: 5",
+   "modelRight": true,
+   "rules": "nothing",
+   "rulesRight": false
+  },
+  {
+   "text": "Corvenmoor grants Tarnwick the right to use the Corvenmoor name and logo, and to make statements regarding the performance and features of the Models, in Tarnwick’s advertising at Tarnwick’s discretion and without prior review.",
+   "expected": "brand: free",
+   "model": "brand: free",
+   "modelRight": true,
+   "rules": "brand: free",
+   "rulesRight": true
+  },
+  {
+   "text": "Tarnwick need not seek Corvenmoor’s sign-off on press releases, web pages or sales collateral that name Corvenmoor or characterise the capabilities of the Models, provided that it takes down any item which Corvenmoor shows to be factually wrong.",
+   "expected": "brand: free",
+   "model": "brand: free",
+   "modelRight": true,
+   "rules": "nothing",
+   "rulesRight": false
+  },
+  {
+   "text": "Corvenmoor shall contribute a quarter of a million dollars ($250,000) annually to the Joint Marketing Fund, to be disbursed solely on activities approved by both parties’ marketing leads.",
+   "expected": "fund: 250",
+   "model": "fund: 250",
+   "modelRight": true,
+   "rules": "fund: 250",
+   "rulesRight": true
+  },
+  {
+   "text": "A sum of USD 400,000 shall be made available by Corvenmoor in each Contract Year for co-marketing campaigns, the allocation of which shall be settled between the parties in the annual plan.",
+   "expected": "fund: 500",
+   "model": "fund: 500",
+   "modelRight": true,
+   "rules": "nothing",
+   "rulesRight": false
+  },
+  {
+   "text": "Market Development Funds. Corvenmoor’s contribution is $1M per Contract Year, payable in four equal quarterly instalments, with all spending plans subject to joint approval.",
+   "expected": "fund: 1000",
+   "model": "fund: 1000",
+   "modelRight": true,
+   "rules": "nothing",
+   "rulesRight": false
+  },
+  {
+   "text": "Tarnwick shall remit all sums due to Corvenmoor no later than forty-five (45) days following the last day of the calendar month in which the relevant End Customer was invoiced.",
+   "expected": "pay: 45",
+   "model": "pay: 45",
+   "modelRight": true,
+   "rules": "pay: 45",
+   "rulesRight": true
+  },
+  {
+   "text": "Payment terms are net 60 from the end of the month in which the customer is billed. Tarnwick may hold back only those amounts that it disputes in good faith and has itemised in writing.",
+   "expected": "pay: 60",
+   "model": "pay: 60",
+   "modelRight": true,
+   "rules": "pay: 60",
+   "rulesRight": true
+  },
+  {
+   "text": "Corvenmoor’s portion of receipts shall be paid over by Tarnwick on or before the ninetieth day after the close of the month in which the corresponding customer invoice was issued.",
+   "expected": "pay: 90",
+   "model": "pay: 90",
+   "modelRight": true,
+   "rules": "nothing",
+   "rulesRight": false
+  },
+  {
+   "text": "Amounts owing to Corvenmoor in respect of a given month’s customer billings shall be settled by Tarnwick by bank transfer within 45 days after that month ends, and any late sum shall bear interest at 1% per month.",
+   "expected": "pay: 45",
+   "model": "pay: 45",
+   "modelRight": true,
+   "rules": "nothing",
+   "rulesRight": false
+  },
+  {
+   "text": "Tarnwick shall provide Level 1 and Level 2 support to End Customers. Tickets that Tarnwick is unable to resolve because they concern the behaviour of a Model shall be escalated to Corvenmoor.",
+   "expected": "support: them",
+   "model": "support: them",
+   "modelRight": true,
+   "rules": "support: them",
+   "rulesRight": true
+  },
+  {
+   "text": "The first point of contact for any End Customer experiencing difficulty shall be the Tarnwick service desk, with Corvenmoor acting only as a second-line resource to Tarnwick on matters peculiar to the Models.",
+   "expected": "support: them",
+   "model": "support: them",
+   "modelRight": true,
+   "rules": "nothing",
+   "rulesRight": false
+  },
+  {
+   "text": "All End Customer enquiries relating to the Models, of whatever severity and at every tier, shall be handled directly by Corvenmoor, and Tarnwick shall have no obligation in that respect beyond passing on Corvenmoor’s contact details.",
+   "expected": "support: us",
+   "model": "support: us",
+   "modelRight": true,
+   "rules": "nothing",
+   "rulesRight": false
+  },
+  {
+   "text": "This Agreement and any non-contractual obligations arising out of it shall be governed by the laws of the State of New York, and the parties submit to the jurisdiction of the state and federal courts sitting in New York County.",
+   "expected": "nothing",
+   "model": "nothing",
+   "modelRight": true,
+   "rules": "nothing",
+   "rulesRight": true
+  },
+  {
+   "text": "Neither party may assign or transfer this Agreement without the prior written consent of the other, such consent not to be unreasonably withheld, save that either party may assign it in full to a successor to substantially all of its business.",
+   "expected": "nothing",
+   "model": "nothing",
+   "modelRight": true,
+   "rules": "nothing",
+   "rulesRight": true
+  },
+  {
+   "text": "Each party shall keep the other’s Confidential Information secret, shall use it only to perform this Agreement, and shall continue to be bound by this clause for five (5) years after the Agreement comes to an end.",
+   "expected": "nothing",
+   "model": "nothing",
+   "modelRight": true,
+   "rules": "nothing",
+   "rulesRight": true
+  },
+  {
+   "text": "Notices under this Agreement must be in writing and sent by courier or email to the address given on the signature page. A notice sent by courier is treated as received two Business Days after dispatch.",
+   "expected": "nothing",
+   "model": "nothing",
+   "modelRight": true,
+   "rules": "nothing",
+   "rulesRight": true
+  },
+  {
+   "text": "Tarnwick shall keep complete and accurate books relating to its resale of the Models for seven years, and shall allow Corvenmoor’s independent auditor to inspect them once in any Contract Year on 30 days’ written notice.",
+   "expected": "nothing",
+   "model": "nothing",
+   "modelRight": true,
+   "rules": "nothing",
+   "rulesRight": true
+  },
+  {
+   "text": "Each party shall maintain, with a reputable insurer, commercial general liability and cyber cover with limits of at least $5 million per occurrence, and shall produce a certificate of insurance on request.",
+   "expected": "nothing",
+   "model": "nothing",
+   "modelRight": true,
+   "rules": "nothing",
+   "rulesRight": true
+  },
+  {
+   "text": "A steering committee made up of two representatives of each party shall meet every quarter to review the sales pipeline, open support tickets and upcoming marketing activity. The committee has no power to amend this Agreement.",
+   "expected": "nothing",
+   "model": "nothing",
+   "modelRight": true,
+   "rules": "nothing",
+   "rulesRight": true
+  },
+  {
+   "text": "Corvenmoor may retire an older Model from service, provided that it gives Tarnwick at least 180 days’ written notice of the retirement date and identifies a suggested replacement.",
+   "expected": "nothing",
+   "model": "nothing",
+   "modelRight": true,
+   "rules": "nothing",
+   "rulesRight": true
+  }
+ ]
+}
