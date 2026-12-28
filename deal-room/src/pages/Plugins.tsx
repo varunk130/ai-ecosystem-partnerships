@@ -32,7 +32,7 @@ export function Plugins() {
             {PLUGINS.map((p) => (
               <label className="toggle" key={p.name} style={{ fontWeight: 400 }}>
                 <input type="checkbox" checked={on[p.name]} onChange={(e) => setOn({ ...on, [p.name]: e.target.checked })} />
-                <span><strong>{p.name}</strong> <span className="dim small">{p.skills.length} skills</span><br />{p.description}</span>
+                <span><span className="row"><strong>{p.name}</strong><span className="tag">{p.skills.length} skills</span></span><span className="dim">{p.description}</span></span>
               </label>
             ))}
           </div>

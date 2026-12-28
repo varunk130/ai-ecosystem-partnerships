@@ -23,16 +23,16 @@ export function Need() {
   const picked = options.find((o) => o.id === deal.route)!;
   return (
     <Frame id="need" ready={picked.id === 'one'} wait="You can explore this option, but the rest of the deal follows the one-cloud route." summary={<p><strong>{picked.name}.</strong> {picked.deals ? `It could bring back ${picked.deals} deals worth ${money(picked.value)} a year.` : picked.note}</p>}>
-      <Tabs label="The need" tabs={[{ name: 'Why deals stopped', view: <>
+      <Tabs label="The need" tabs={[{ name: 'Lost deals', view: <>
       <div className="callout us"><h3>What the agent found</h3><p>{blocked.length} of {STALLED.length} deals, worth {money(total)} a year, are stuck for the same reason: the customer can only buy through its own cloud provider. {best.deals.length} of them use {best.name}.</p></div>
       <section className="panel scroll"><table>
         <thead><tr><th>Account</th><th className="num">Per year</th><th>Why it stopped</th><th>Sales note</th></tr></thead>
         <tbody>{STALLED.map((s) => <tr key={s.account}><td><strong>{s.account}</strong></td><td className="num">{money(s.value)}</td><td><span className={`tag ${WHY[s.blocker][1]}`}>{WHY[s.blocker][0]}</span></td><td className="dim">{s.note}</td></tr>)}</tbody>
-      </table></section></> }, { name: 'Three ways to respond', view: <section>
-        <div className="row between" style={{ marginBottom: 12 }}>
+      </table></section></> }, { name: 'Options', view: <section className="stack">
+        <div className="panel"><div className="bar">
           <h2>Three ways to respond</h2>
           <label className="row small">Deals we would win: {deal.win}%<input type="range" style={{ width: 150 }} min={10} max={90} step={10} value={deal.win} onChange={(e) => set({ win: +e.target.value })} /></label>
-        </div>
+        </div></div>
         <div className="three">
           {options.map((o) => (
             <button key={o.id} className="option" aria-pressed={deal.route === o.id} onClick={() => set({ route: o.id })}>
@@ -49,6 +49,7 @@ export function Need() {
   );
 }
 
+const avoided = (answers: (typeof CANDIDATES)[number]['answers']) => { const n = Object.values(answers).filter((a) => dodges(a.text)).length; return n ? `${n} ${n === 1 ? 'answer avoids' : 'answers avoid'} the question.` : 'Every question answered.'; };
 const LEVEL = [['1', 'Low'], ['2', 'Normal'], ['3', 'High']] as const;
 export function Partner() {
   const { deal, set } = useDeal();
@@ -61,7 +62,7 @@ export function Partner() {
           <section key={c.id} className="panel pad">
             <div className="row between"><h2>{c.name}</h2>{fails.length ? <span className="tag bad">Ruled out</span> : i === 0 && <span className="tag us">Best match</span>}</div>
             <p className="big-num">{score}<small> of 100</small></p>
-            <p className="small dim">{c.reach}. {Object.values(c.answers).filter((a) => dodges(a.text)).length || 'No'} answers that avoid the question.</p>
+            <p className="small dim">{c.reach}. {avoided(c.answers)}</p>
             {fails.map((q) => <p key={q.id} className="small warn">Would not rule out using customer data. {q.must}.</p>)}
           </section>
         ))}
@@ -70,7 +71,7 @@ export function Partner() {
         <h2>What matters most to us?</h2>
         <p className="dim small">Change these and the scores move. A failed must-have still rules a partner out, whatever its score.</p>
         <div className="weights">{(Object.keys(GROUPS) as GroupId[]).map((g) => <div key={g}><span>{GROUPS[g]}</span><Seg label={GROUPS[g]} value={`${deal.weights[g]}` as '1' | '2' | '3'} options={LEVEL} onChange={(v) => set({ weights: { ...deal.weights, [g]: +v } })} /></div>)}</div>
-      </section></> }, { name: 'Their answers', view: <section className="panel scroll tall"><table className="answers">
+      </section></> }, { name: 'Answers', view: <section className="panel scroll tall"><table className="answers">
         <thead><tr><th>We asked</th>{CANDIDATES.map((c) => <th key={c.id}>{c.name}</th>)}</tr></thead>
         <tbody>{QUESTIONS.map((q) => (
           <tr key={q.id}><td><strong>{q.ask}</strong>{q.must && <span className="tag hold">Must-have</span>}</td>
@@ -91,7 +92,7 @@ export function Meeting() {
   const mail = `Subject: What we agreed today\n\nHi Marta,\n\nThank you for your time. Here is what I took away.\n\nTarnwick will:\n${of('promise', 'them').map((n) => `- ${strip(n.text)}`).join('\n') || '- (nothing yet)'}\n\nCorvenmoor will:\n${of('promise', 'us').map((n) => `- ${strip(n.text)}`).join('\n') || '- (nothing yet)'}\n\nWe talked about these, and nothing is agreed on them yet:\n${of('idea').map((n) => `- ${n.text}`).join('\n') || '- (nothing)'}\n\nPlease tell me if I missed anything.`;
   return (
     <Frame id="meeting" summary={<p><strong>{of('promise').length} promises go into the plan.</strong> {of('idea').length} ideas stay ideas.{of('idea').some((n) => n.text.includes('only cloud')) && ' Being “the only cloud” is one of them, and it comes back in step ' + numberOf('contract') + '.'}</p>}>
-      <Tabs label="Meeting" start={1} tabs={[{ name: 'Before: the brief', view: <section className="panel pad">
+      <Tabs label="Meeting" start={1} tabs={[{ name: 'Brief', view: <section className="panel pad">
           <h2>The brief our chief executive carried in</h2>
           <dl className="record">
             <dt>Goal</dt><dd>Agree to launch one integration this spring</dd>
@@ -101,7 +102,7 @@ export function Meeting() {
             <dt>Raise</dt><dd>Tarnwick’s own models compete with ours</dd>
             <dt>Who decides there</dt><dd>Marta, Senior Vice President of AI</dd>
           </dl>
-        </section> }, { name: 'After: what was said', view: <section className="panel">        <div className="bar"><div><h2>What was really said</h2><p className="dim small">“We will” is a promise. “We could” is not. Correct anything the agent sorted wrongly.</p></div></div>
+        </section> }, { name: 'Promises', view: <section className="panel"><div className="bar"><div><h2>What was really said</h2><p className="dim small">“We will” is a promise. “We could” is not. Correct anything the agent sorted wrongly.</p></div></div>
         <div className="scroll"><table>
           <thead><tr><th>Who</th><th>What they said</th><th>When</th><th>This is a</th></tr></thead>
           <tbody>{notes.map((n, i) => (
@@ -109,11 +110,11 @@ export function Meeting() {
               <td><select aria-label={`Type for: ${n.text}`} value={n.kind} onChange={(e) => set({ kinds: { ...deal.kinds, [n.text]: e.target.value as NoteKind } })}>{KINDS.map(([k, label]) => <option key={k} value={k}>{label}</option>)}</select></td></tr>
           ))}</tbody>
         </table></div>
-      </section> }, { name: 'Raw notes', view: <section className="panel pad">
+      </section> }, { name: 'Notes', view: <section className="panel pad">
           <label htmlFor="notes"><h2>Notes from the meeting</h2></label>
           <p className="dim small">Edit these or paste your own, one line per person: “Name: what they said”.</p>
           <textarea id="notes" className="mt" rows={11} value={deal.notes} onChange={(e) => set({ notes: e.target.value, kinds: {} })} />
-        </section> }, { name: 'Follow-up email', view: <section className="panel pad"><pre>{mail}</pre></section> }]} />
+        </section> }, { name: 'Follow-up', view: <section className="panel pad"><pre>{mail}</pre></section> }]} />
     </Frame>
   );
 }

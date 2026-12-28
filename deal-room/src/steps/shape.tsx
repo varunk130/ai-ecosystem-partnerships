@@ -21,7 +21,7 @@ export function Questions() {
   const own = q.trim().length > 5 ? draftAnswer(q) : null;
   return (
     <Frame id="questions" ready={!waiting.length} wait={`${waiting.length} answers still need a person.`} summary={<p><strong>{rows.length - waiting.length} of {rows.length} answers approved.</strong> Nothing goes to Tarnwick until every answer has a person behind it.</p>}>
-      <Tabs label="Security questions" tabs={[{ name: 'Their questions', flag: waiting.length || undefined, view: <section className="panel">
+      <Tabs label="Security questions" tabs={[{ name: 'Questions', flag: waiting.length || undefined, view: <section className="panel">
         <div className="bar"><h2>Tarnwick’s questions</h2>{ready.length > 0 && <button className="btn" onClick={() => set({ asked: { ...deal.asked, ...Object.fromEntries(ready.map((r) => [r.id, 'approved' as const])) } })}>Approve the {ready.length} current answers</button>}</div>
         <ul className="rows tight tall">{rows.map((r) => {
           const { status, from, age } = r.draft;
@@ -98,6 +98,7 @@ export function Money({ terms }: { terms: Terms }) {
   );
 }
 
+const SHORT: Record<DocId, string> = { terms: 'Term sheet', master: 'Master', distribution: 'Distribution', work: 'Work', marketing: 'Marketing', data: 'Data' };
 export function DocViewer({ terms, scope, launch, last }: { terms: Terms; scope: string[]; launch: string; last?: IssueId | null }) {
   const [id, setId] = useState<DocId>('terms');
   const paper = useRef<HTMLOListElement>(null);
@@ -117,9 +118,9 @@ export function DocViewer({ terms, scope, launch, last }: { terms: Terms; scope:
   }, [last, id, terms]);
   return (
     <section className="panel">
-      <div className="tabs" role="group" aria-label="Documents">{docs.map((d) => <button key={d.id} aria-pressed={d.id === id} onClick={() => setId(d.id)}>{d.name}{last && d.sections.some((s) => s.issue === last) && <i aria-label="changed" />}</button>)}</div>
+      <div className="tabs" role="group" aria-label="Documents">{docs.map((d) => <button key={d.id} aria-pressed={d.id === id} onClick={() => setId(d.id)}>{SHORT[d.id]}{last && d.sections.some((s) => s.issue === last) && <i aria-label="changed" />}</button>)}</div>
       <div className="pad">
-        <div className="row between"><p className="dim">{doc.use}</p><button className="btn" onClick={() => download(`${doc.name.toLowerCase().replace(/ /g, '-')}.doc`, toWord(doc), 'application/msword')}>Download for Word</button></div>
+        <div className="row between"><div><h2>{doc.name}</h2><p className="dim small">{doc.use}</p></div><button className="btn" onClick={() => download(`${doc.name.toLowerCase().replace(/ /g, '-')}.doc`, toWord(doc), 'application/msword')}>Download for Word</button></div>
         <ol className="paper" ref={paper} tabIndex={0} aria-label={doc.name}>{doc.sections.map((s) => <li key={s.title} className={last && s.issue === last ? 'fresh' : ''}><h3>{s.title}</h3><p>{s.text}</p></li>)}</ol>
         <p className="small dim">{NOTICE}</p>
       </div>
@@ -140,7 +141,7 @@ export function TermsStep() {
   return (
     <Frame id="terms" summary={<p><strong>Tarnwick keeps {deal.terms.share}%, {choiceOf('commit', deal.terms.commit).label.toLowerCase()} in committed sales, {choiceOf('term', deal.terms.term).label}.</strong> {extra.length ? `${extra.map((a) => a.role).join(', ')} would need to approve this.` : 'Everything is within our standard terms.'}</p>}>
       {clashes(deal.terms).map((c) => <p key={c.text} className="callout bad"><strong>These terms clash.</strong> {c.text}</p>)}
-      <Tabs label="Terms" tabs={[{ name: 'Terms and documents', view: <div className="drafting">
+      <Tabs label="Terms" tabs={[{ name: 'Terms', view: <div className="drafting">
         <section className="panel pad">
           <h2>Choose the terms</h2>
           <div className="mt"><Seg label="Group of terms" value={group} options={(Object.keys(GROUPS) as (keyof typeof GROUPS)[]).map((k) => [k, GROUPS[k].name] as const)} onChange={setGroup} /></div>
@@ -150,7 +151,7 @@ export function TermsStep() {
           })}</div>
         </section>
         <DocViewer terms={deal.terms} scope={deal.scope} launch={launchOf(deal.scope, deal.plan.models)} last={last} />
-      </div> }, { name: 'What year one leaves us', view: <Money terms={deal.terms} /> }]} />
+      </div> }, { name: 'Year one', view: <Money terms={deal.terms} /> }]} />
     </Frame>
   );
 }
