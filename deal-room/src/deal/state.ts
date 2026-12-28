@@ -1,8 +1,9 @@
 import { FOR_MEETING, lawyersSettle, replyTo, SETTLED, suggest, theirTerms, type Decision, type Reply } from './bargain.ts';
 import { ANNOUNCEMENT, BUILD_WEEKS, FEATURES, LAUNCH, MEETING, SHARED, type GroupId, type NoteKind, type Outcome, type Route } from './story.ts';
-import { ISSUES, OPENING, stamp, type IssueId, type Role, type Terms } from './terms.ts';
+import { CHECK_TIME, CHECK_WEEKS, type Offer } from './offer.ts';
+import { ISSUES, OPENING, PLAN, stamp, type IssueId, type Plan, type Role, type Terms } from './terms.ts';
 
-export type StepId = 'need' | 'partner' | 'meeting' | 'questions' | 'scope' | 'terms' | 'contract' | 'negotiate' | 'approve' | 'launch' | 'sell' | 'renew';
+export type StepId = 'need' | 'partner' | 'meeting' | 'models' | 'questions' | 'scope' | 'price' | 'split' | 'terms' | 'contract' | 'negotiate' | 'approve' | 'market' | 'launch' | 'sell' | 'renew';
 
 export interface Deal {
   route: Route;
@@ -12,6 +13,9 @@ export interface Deal {
   kinds: Record<string, NoteKind>;
   asked: Record<string, 'asked' | 'approved'>;
   scope: string[];
+  plan: Plan;
+  offers: Record<string, Offer>;
+  setup: string[];
   terms: Terms;
   review: Partial<Record<IssueId, Decision>>;
   keptTraps: string[];
@@ -29,7 +33,7 @@ export interface Deal {
 
 export const START: Deal = {
   route: 'one', win: 50, weights: { reach: 2, product: 2, trust: 2, selling: 2 }, notes: MEETING, kinds: {}, asked: {},
-  scope: FEATURES.filter((f) => f.id !== 'tuning' && f.id !== 'batch').map((f) => f.id), terms: OPENING, review: {}, keptTraps: [], sent: false,
+  scope: FEATURES.filter((f) => f.id !== 'tuning' && f.id !== 'batch').map((f) => f.id), plan: PLAN, offers: {}, setup: [], terms: OPENING, review: {}, keptTraps: [], sent: false,
   offer: {}, replies: [], agreed: null, approvals: {}, signed: null, copy: {}, accounts: SHARED.filter((s) => s.ok).slice(0, 3).map((s) => s.account), outcome: 'mixed', done: [],
 };
 
@@ -66,17 +70,23 @@ export const finalTerms = (d: Deal): Terms => d.agreed ?? SETTLED;
 
 export const weeksOf = (scope: string[]) => FEATURES.filter((f) => scope.includes(f.id)).reduce((n, f) => n + f.weeks, 0);
 export const addDays = (iso: string, n: number) => new Date(Date.parse(iso) + n * 86_400_000).toISOString().slice(0, 10);
-export const launchOf = (scope: string[]) => addDays(LAUNCH, 7 * Math.max(0, weeksOf(scope) - BUILD_WEEKS));
-export const mark = (d: Deal) => stamp(finalTerms(d), d.scope.join());
+/** Building and checking happen side by side, so the slower one sets the date. */
+export const launchOf = (scope: string[], models: string[] = PLAN.models) => addDays(LAUNCH, 7 * Math.max(0, weeksOf(scope) - BUILD_WEEKS, models.length * CHECK_WEEKS - CHECK_TIME));
+export const mark = (d: Deal) => stamp(finalTerms(d), JSON.stringify([d.scope, d.plan]));
 
 /** What a step decided, once that step's inputs change later, has to be looked at again. */
 const AFTER: StepId[] = ['terms', 'contract', 'negotiate', 'approve'];
+const DECIDED_IN: Record<keyof Plan, StepId> = { models: 'models', kits: 'models', pay: 'price', discount: 'price', match: 'price', own: 'split' };
 
 export function reduce(d: Deal, a: Action): Deal {
   switch (a.type) {
     case 'set': {
       const next = { ...d, ...a.patch };
-      if (a.patch.terms) return { ...next, review: {}, keptTraps: [], sent: false, offer: {}, replies: [], agreed: null, signed: null, done: d.done.filter((s) => !AFTER.includes(s)) };
+      if (a.patch.terms) return { ...next, review: {}, keptTraps: [], sent: false, offer: {}, replies: [], agreed: null, signed: null, done: d.done.filter((s) => !AFTER.includes(s) && (s !== 'split' || a.patch.terms!.share === d.terms.share)) };
+      if (a.patch.plan) {
+        const moved = (Object.keys(DECIDED_IN) as (keyof Plan)[]).filter((k) => a.patch.plan![k] !== d.plan[k]).map((k) => DECIDED_IN[k]);
+        return { ...next, setup: [], signed: null, done: d.done.filter((s) => !moved.includes(s) && s !== 'approve' && s !== 'market') };
+      }
       if (a.patch.scope) return { ...next, signed: null, done: d.done.filter((s) => s !== 'scope' && s !== 'approve') };
       return next;
     }

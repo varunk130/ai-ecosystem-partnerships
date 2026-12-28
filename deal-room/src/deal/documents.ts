@@ -1,6 +1,7 @@
 /** Builds every agreement from the one list of terms, so no two documents can disagree. */
 import { BUILD_WEEKS, FEATURES, LAUNCH, STALLED } from './story.ts';
-import { choiceOf, issueOf, THEM, US, type IssueId, type Terms } from './terms.ts';
+import { modelOf, PAY } from './offer.ts';
+import { choiceOf, discountOf, issueOf, ownShare, PLAN, THEM, US, type IssueId, type Plan, type Terms } from './terms.ts';
 
 export type DocId = 'terms' | 'master' | 'distribution' | 'work' | 'marketing' | 'data';
 export interface Section { title: string; text: string; issue?: IssueId }
@@ -9,7 +10,8 @@ export interface Doc { id: DocId; name: string; use: string; sections: Section[]
 const c = (t: Terms, id: IssueId, title?: string): Section => ({ title: title ?? issueOf(id).name, text: choiceOf(id, t[id]).text, issue: id });
 const counsel = (title: string): Section => ({ title, text: '[For our lawyers to write.]' });
 
-export function documents(t: Terms, scope: string[], launch = LAUNCH): Doc[] {
+export function documents(t: Terms, scope: string[], launch = LAUNCH, plan: Plan = PLAN): Doc[] {
+  const models = plan.models.map((m) => modelOf(m).name).join(', ') || 'None chosen yet';
   const items = FEATURES.filter((f) => scope.includes(f.id));
   const weeks = items.reduce((n, f) => n + f.weeks, 0);
   const waiting = STALLED.filter((s) => s.cloud === 'Tarnwick' && s.blocker === 'cloud').length;
@@ -35,6 +37,9 @@ export function documents(t: Terms, scope: string[], launch = LAUNCH): Doc[] {
       sections: [
         { title: 'Appointment', text: 'Corvenmoor appoints Tarnwick to offer the Models to its customers through its model catalog.' },
         c(t, 'exclusive'), c(t, 'parity'), c(t, 'share'), c(t, 'pay'), c(t, 'commit'), c(t, 'compute'), c(t, 'support'),
+        { title: 'Models included', text: `${models}. Adding or removing one needs written agreement from both product managers.` },
+        { title: 'Prices', text: `Corvenmoor sets the list price. ${PAY[plan.pay].name}. ${discountOf(plan) ? `A customer that commits for a year can get up to ${plan.discount}% off.` : 'There is no standard discount.'} ${plan.match === 'same' ? 'The list price on Tarnwick is the same as Corvenmoor’s direct price.' : 'The list price on Tarnwick is 5% above Corvenmoor’s direct price.'}` },
+        { title: 'Deals Corvenmoor brings', text: plan.own === 'same' ? 'The same share applies, whoever finds the customer.' : `When Corvenmoor registers a customer before Tarnwick does, Tarnwick’s part is ${ownShare(choiceOf('share', t.share).value!, plan.own)}% in place of its usual one. A registration lasts 90 days and can be renewed once.` },
         { title: 'Reviews', text: 'The parties review sales, usage, incidents and customer feedback every quarter. Each names one person responsible.' },
       ],
     },
