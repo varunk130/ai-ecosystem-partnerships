@@ -27,6 +27,8 @@ export class LiveDriver implements Driver {
 }
 
 export async function liveAvailable(): Promise<boolean> {
+  // Only a local server can hold a key. The published demo is static, so don't ask it.
+  if (!['localhost', '127.0.0.1', '[::1]'].includes(window.location.hostname)) return false;
   try {
     const res = await fetch('/api/status');
     if (!res.ok) return false;

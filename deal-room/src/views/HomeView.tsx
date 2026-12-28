@@ -81,7 +81,7 @@ export function HomeView({ startTour }: { startTour: (id: string) => void }) {
             </p>
             <div className="row">
               <a className="btn go big" href="#/room/dovemarsh">Open the prototype</a>
-              <button className="btn big" onClick={() => document.getElementById('tours')!.scrollIntoView({ behavior: 'smooth' })}>Take a guided tour</button>
+              <button className="btn big" onClick={() => document.getElementById('tours')!.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })}>Take a guided tour</button>
             </div>
             <p className="fine">Runs in your browser. No sign-in and no keys.</p>
           </div>
