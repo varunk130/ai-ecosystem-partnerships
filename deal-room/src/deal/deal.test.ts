@@ -3,13 +3,14 @@ import saved from '../../results/reader-test.json';
 import { calendar, health, toCalendarFile } from './after';
 import { SETTLED, theirTerms } from './bargain';
 import { documents, toWord } from './documents';
+import { BUYERS, bestFor, FEES, KIT_TIME, KITS, kitWeeks, MODELS, setup, WORK, yearlyCost } from './offer';
 import { readClause } from './reader';
 import { ASKED, draftAnswer, FROM_PEOPLE } from './rfi';
 import { MINE, UNSEEN } from './score';
 import { afterReview, checkClaim, launchCopy, launchOf, mark, reduce, START, type Deal } from './state';
 import { STEPS } from './steps';
-import { ANNOUNCEMENT, CANDIDATES, failsMust, MEETING, readNotes, SHARED } from './story';
-import { approvalsFor, choiceOf, ISSUES, OPENING, SALES, yearOne, type Terms } from './terms';
+import { ANNOUNCEMENT, CANDIDATES, failsMust, FEATURES, MEETING, readNotes, SHARED, STALLED } from './story';
+import { approvalsFor, averageShare, breakEven, choiceOf, ISSUES, OPENING, PLAN, SALES, yearOne, type Terms } from './terms';
 
 const play = (...steps: Parameters<typeof reduce>[1][]): Deal => steps.reduce(reduce, START);
 const offer = (o: Partial<Terms>) => [{ type: 'set', patch: { offer: o } }, { type: 'offer' }] as const;
@@ -49,6 +50,63 @@ describe('earlier steps', () => {
   it('moves the launch when the scope is too big', () => {
     expect(launchOf(START.scope)).toBe('2027-04-13');
     expect(launchOf([...START.scope, 'tuning'])).toBe('2027-06-01');
+  });
+});
+
+describe('models, prices and the marketplace', () => {
+  const all = MODELS.map((m) => m.id);
+  it('needs a different model for different jobs, and never picks a dearer one', () => {
+    expect(WORK.map((w) => bestFor(w, all).id)).toEqual(['core', 'core', 'swift', 'deep']);
+    expect(WORK.map((w) => bestFor(w, PLAN.models)?.id)).toEqual(['core', 'core', 'swift', undefined]);
+  });
+  it('prices each job at the value of the deal sales lost', () => {
+    for (const w of WORK) expect(yearlyCost(w, bestFor(w, all)), w.account).toBeCloseTo(STALLED.find((s) => s.account === w.account)!.value, 1);
+  });
+  it('moves the launch for a third model, and fits the suggested toolkits', () => {
+    expect(launchOf(START.scope, all)).toBe('2027-04-27');
+    expect(kitWeeks(PLAN)).toBeLessThanOrEqual(KIT_TIME);
+    expect(KITS.filter((k) => PLAN.kits.includes(k.id)).every((k) => k.asked.length >= 2)).toBe(true);
+  });
+  it('only suggests selling to customers the first release can serve', () => {
+    const blocked = (a: string) => !bestFor(WORK.find((w) => w.account === a)!, PLAN.models) || FEATURES.some((f) => f.needs.includes(a) && !START.scope.includes(f.id));
+    expect(START.accounts.filter((a) => WORK.some((w) => w.account === a) && blocked(a))).toEqual([]);
+  });
+  it('works out what a discount costs', () => {
+    expect(averageShare(OPENING, PLAN)).toBeCloseTo(12);
+    expect([10, 20, 30].map((d) => Math.round(breakEven(12, d)! * 100))).toEqual([21, 54, 112]);
+    expect(breakEven(12, 0)).toBe(0);
+    expect(breakEven(50, 30)).toBeNull();
+    expect(yearOne(OPENING, 14, { ...PLAN, discount: 20 }).left).toBeLessThan(yearOne(OPENING, 14).left);
+    expect(yearOne(OPENING, 14, { ...PLAN, pay: 'use', discount: 20 }).left).toBeGreaterThan(yearOne(OPENING, 14).left);
+  });
+  it('sends a large discount to finance, and drops approvals when the price changes', () => {
+    expect(approvalsFor(OPENING).some((a) => a.role === 'Finance')).toBe(false);
+    expect(approvalsFor(OPENING, { ...PLAN, discount: 20 }).find((a) => a.role === 'Finance')?.reasons[0]).toContain('20%');
+    const d = play({ type: 'approve', role: 'Legal' });
+    expect(d.approvals.Legal).toBe(mark(d));
+    expect(d.approvals.Legal).not.toBe(mark(reduce(d, { type: 'set', patch: { plan: { ...PLAN, own: 'fee' } } })));
+  });
+  it('reopens only the step whose choice changed, plus approval and the listing', () => {
+    const d = play({ type: 'done', step: 'models' }, { type: 'done', step: 'price' }, { type: 'done', step: 'market' }, { type: 'set', patch: { plan: { ...PLAN, discount: 5 } } });
+    expect(d.done).toEqual(['models']);
+  });
+  it('puts the models, prices and deal rule into the agreement', () => {
+    const text = (own: 'same' | 'half' | 'fee') => documents(OPENING, START.scope, '2027-04-13', { ...PLAN, own }).find((d) => d.id === 'distribution')!.sections.map((s) => s.text).join(' ');
+    expect(text('half')).toContain('Corven Swift, Corven Core');
+    expect(text('half')).toContain('up to 10% off');
+    expect(text('half')).toContain('7.5%');
+    expect(text('same')).toContain('The same share applies');
+  });
+  it('uses the published fee bands', () => {
+    const at = (m: number, renewal = false) => FEES.map((f) => f.rate(m, renewal));
+    expect(at(0.25)).toEqual([3, 3, 3]);
+    expect(at(1)).toEqual([2, 2, 3]);
+    expect(at(10)).toEqual([1.5, 1.5, 3]);
+    expect(at(0.25, true)).toEqual([1.5, 1.5, 1.5]);
+  });
+  it('blocks the listing on the committed spend test', () => {
+    expect(setup(PLAN, SETTLED).filter((c) => c.fail).map((c) => c.id)).toEqual(['spend']);
+    expect(BUYERS.map((b) => b.fit)).toEqual(['public', 'private', 'reseller']);
   });
 });
 

@@ -54,7 +54,7 @@ export const ISSUES: Issue[] = [
     ],
   },
   {
-    id: 'training', name: 'Use of customer data to train models', owner: 'Security', why: 'We promise customers this in every contract we sign.',
+    id: 'training', name: 'Use of customer data to train models', owner: 'Security', why: 'We promise every customer that nobody trains on their data.',
     choices: [
       { id: 'never', label: 'Never', grade: S, text: 'Neither party may use customer inputs or outputs to train or improve any model or service.' },
       { id: 'optin', label: 'Only with the customer’s written consent', grade: F, text: 'A party may use customer inputs or outputs to train a model only with that customer’s written consent.' },
@@ -127,14 +127,47 @@ export const OPENING: Terms = {
 export const RUN_COST = 0.38;
 export const SALES = { low: 6, base: 14, high: 24 };
 
-/** Year one in millions of dollars. The commitment only matters when sales fall short of it. */
-export function yearOne(t: Terms, sales: number) {
-  const keep = 1 - choiceOf('share', t.share).value! / 100;
+/** What product and go-to-market decide before the contract: what to sell, at what price, and who earns what. */
+export interface Plan {
+  models: string[];
+  kits: string[];
+  pay: 'use' | 'both' | 'seat';
+  discount: number;
+  match: 'same' | 'higher';
+  own: 'same' | 'half' | 'fee';
+}
+export const PLAN: Plan = { models: ['swift', 'core'], kits: ['sdk', 'connector', 'tests'], pay: 'both', discount: 10, match: 'same', own: 'half' };
+/** Assumptions behind the money. Made up, and shown on the page wherever they are used. */
+export const YEARLY_PART = 0.6;
+export const OWN_PART = 0.4;
+export const MARKUP = 0.05;
+export const BILLING_FEE = 3;
+/** The largest discount a seller can give without asking finance. */
+export const DISCOUNT_LIMIT = 10;
+
+export const discountOf = (p: Plan) => (p.pay === 'both' ? p.discount : 0);
+/** Average price paid for each dollar of list price. */
+export const priceLevel = (p: Plan) => (p.match === 'higher' ? 1 + MARKUP : 1) * (1 - (YEARLY_PART * discountOf(p)) / 100);
+/** Tarnwick's share, in percent, on a deal that we brought. */
+export const ownShare = (share: number, own: Plan['own']) => (own === 'same' ? share : own === 'half' ? share / 2 : Math.min(share, BILLING_FEE));
+/** Tarnwick's average share across the deals it brings and the deals we bring. */
+export const averageShare = (t: Terms, p: Plan) => { const s = choiceOf('share', t.share).value!; return s * (1 - OWN_PART) + ownShare(s, p.own) * OWN_PART; };
+/** How much more a customer must use before a discount leaves us the same money. Null when it never does. */
+export function breakEven(share: number, discount: number): number | null {
+  const keep = 1 - share / 100;
+  const after = keep * (1 - discount / 100) - RUN_COST;
+  return after <= 0 ? null : (keep - RUN_COST) / after - 1;
+}
+
+/** Year one in millions of dollars. `sales` is usage at list price. The commitment only matters when sales fall short of it. */
+export function yearOne(t: Terms, atList: number, p: Plan = PLAN) {
+  const keep = 1 - averageShare(t, p) / 100;
+  const sales = atList * priceLevel(p);
   const committed = choiceOf('commit', t.commit).value!;
   const fund = choiceOf('fund', t.fund).value!;
   const received = sales * keep;
   const shortfall = Math.max(0, committed - sales) * keep;
-  const running = sales * RUN_COST;
+  const running = atList * RUN_COST;
   return { sales, received, shortfall, running, fund, left: received + shortfall - running - fund };
 }
 
@@ -150,7 +183,7 @@ export function clashes(t: Terms): { issues: IssueId[]; text: string }[] {
 export interface Approval { role: Role; reasons: string[] }
 
 /** Who has to say yes, worked out from the terms. Standard terms need nobody extra. */
-export function approvalsFor(t: Terms): Approval[] {
+export function approvalsFor(t: Terms, p: Plan = PLAN): Approval[] {
   const need = new Map<Role, string[]>([['Legal', ['Reads the final wording of every agreement']], ['Chief executive', ['Signs for Corvenmoor']]]);
   const add = (role: Role, reason: string) => need.set(role, [...(need.get(role) ?? []), reason]);
   for (const issue of ISSUES) {
@@ -160,6 +193,7 @@ export function approvalsFor(t: Terms): Approval[] {
     if (issue.owner !== 'Chief executive') add(issue.owner, line);
     if (c.grade === 'outside' || issue.owner === 'Chief executive') add('Chief executive', `${line}${c.grade === 'outside' ? ' (outside our limits)' : ''}`);
   }
+  if (discountOf(p) > DISCOUNT_LIMIT) add('Finance', `Discounts of up to ${p.discount}%, above the ${DISCOUNT_LIMIT}% limit`);
   for (const c of clashes(t)) add('Chief executive', c.text);
   return [...need].map(([role, reasons]) => ({ role, reasons })).sort((a, b) => +(a.role === 'Chief executive') - +(b.role === 'Chief executive'));
 }
