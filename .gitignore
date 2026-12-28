@@ -12,3 +12,11 @@ dist/
 
 # Generated reports
 report.html
+deal-room/public/report.html
+
+# Node
+node_modules/
+*.local
+.env
+.env.*
+!.env.example

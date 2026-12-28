@@ -37,34 +37,34 @@ class AnalyzeTests(unittest.TestCase):
 
     def test_live_plays_come_first_largest_deal_first(self):
         plays = sample().plays
-        self.assertEqual((plays[0].account, plays[0].partner, plays[0].play), ("Dovetail Bank", "Halcyon Cloud", "co-sell"))
+        self.assertEqual((plays[0].account, plays[0].partner, plays[0].play), ("Dovemarsh Bank", "Tarnwick Cloud", "co-sell"))
 
 
 class RecommendationTests(unittest.TestCase):
     def test_actions_cover_deals_balance_and_portfolio(self):
         headlines = [headline for headline, _ in recommendations(sample())]
-        # Harborline Logistics has two live plays; its open amount counts once.
+        # Harborwend Freight has two live plays; its open amount counts once.
         self.assertEqual(headlines[0], "Run 4 partner plays on $925K of open deals")
-        self.assertEqual(headlines[1], "Give before the next ask to Halcyon Cloud and Northwind Data")
+        self.assertEqual(headlines[1], "Give before the next ask to Ledgermoor Finance and Tarnwick Cloud")
         self.assertIn("Review 5 borderline partners before changing tiers", headlines)
         self.assertIn("Move 4 Watchlist partners to the self-serve program", headlines)
 
     def test_strategic_partners_with_the_same_gap_are_grouped(self):
         detail = dict(recommendations(sample()))["Invest in the 3 Strategic partners where they are weakest"]
-        self.assertTrue(detail.startswith("Northwind Data and Halcyon Cloud: focus joint targeting"))
+        self.assertTrue(detail.startswith("Ledgermoor Finance and Tarnwick Cloud: focus joint targeting"))
 
 
 class RenderTests(unittest.TestCase):
     def test_headline_and_sections(self):
         html = render_html(sample(), as_of=date(2026, 11, 26))
-        self.assertIn("Partners helped win $980K and lift win rate by 31 points.", html)
+        self.assertIn("Partners helped win $980K.", html)
         self.assertIn("November 26, 2026", html)
         for section in ("What to do this quarter", "Portfolio: who earns investment", "Co-sell plays on shared accounts", "What partners delivered"):
             self.assertIn(section, html)
 
     def test_partner_names_are_escaped(self):
-        self.assertIn("Lumen &amp; Vale", render_html(sample()))
-        self.assertNotIn("Lumen & Vale", render_html(sample()))
+        self.assertIn("Vexmoor &amp; Fen", render_html(sample()))
+        self.assertNotIn("Vexmoor & Fen", render_html(sample()))
 
     def test_page_is_self_contained(self):
         html = render_html(sample())

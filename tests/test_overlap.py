@@ -54,9 +54,9 @@ class MapOverlapTests(unittest.TestCase):
         )
         self.assertEqual(len(overlaps), 11)
         summary = summarize(overlaps)
-        self.assertEqual(summary["Northwind Data"]["co-sell"], 1)
-        self.assertEqual(summary["Halcyon Cloud"]["joint expansion"], 1)
-        self.assertEqual(summary["Brightline Consulting"]["co-sell"], 1)
+        self.assertEqual(summary["Ledgermoor Finance"]["co-sell"], 1)
+        self.assertEqual(summary["Tarnwick Cloud"]["joint expansion"], 1)
+        self.assertEqual(summary["Fenbrook Advisory"]["co-sell"], 1)
 
     def test_sample_data_give_ask_balance(self):
         balance = give_ask_balance(
@@ -65,8 +65,8 @@ class MapOverlapTests(unittest.TestCase):
                 load_partner_accounts(DATA / "partner_accounts.csv"),
             )
         )
-        self.assertEqual(balance["Brightline Consulting"], {"asks": 1, "gives": 1})
-        self.assertEqual(balance["Halcyon Cloud"], {"asks": 2, "gives": 0})
+        self.assertEqual(balance["Fenbrook Advisory"], {"asks": 1, "gives": 1})
+        self.assertEqual(balance["Tarnwick Cloud"], {"asks": 2, "gives": 0})
 
 
 class RankOverlapsTests(unittest.TestCase):
