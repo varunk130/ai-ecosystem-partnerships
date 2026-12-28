@@ -20,8 +20,8 @@ jobs:
       matrix:
         python-version: ["3.10", "3.12", "3.13"]
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: ${{ matrix.python-version }}
       - name: Run tests
@@ -30,3 +30,50 @@ jobs:
         run: python -m partner_ecosystem score data/partners.csv
       - name: Smoke-test the report
         run: python -m partner_ecosystem report --out report.html
+
+  skills:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Check skills, README tables and links
+        run: python scripts/validate_skills.py
+      - name: Lint the validator
+        run: |
+          pip install ruff==0.17.7
+          ruff check scripts tests/test_validate_skills.py
+          ruff format --check scripts tests/test_validate_skills.py
+      - name: Lint the installer
+        run: shellcheck install.sh
+      - name: Test the installer
+        run: |
+          HOME="$RUNNER_TEMP" ./install.sh
+          test -f "$RUNNER_TEMP/.claude/skills/partnership-thesis/SKILL.md"
+          test "$(./install.sh --list | wc -l)" -eq "$(ls -d skills/*/*/ | wc -l)"
+          HOME="$RUNNER_TEMP/tab" ./install.sh skills/3-deal/negotiation-prep/
+          test -f "$RUNNER_TEMP/tab/.claude/skills/negotiation-prep/SKILL.md"
+          HOME="$RUNNER_TEMP/dup" ./install.sh negotiation-prep skills/3-deal/negotiation-prep/ | grep -q "Done: 1 skill(s)"
+          if HOME="$RUNNER_TEMP/typo" ./install.sh partnership-thesis no-such-skill; then exit 1; fi
+          test ! -e "$RUNNER_TEMP/typo/.claude"
+          if HOME="$RUNNER_TEMP/up" ./install.sh ../skills/3-deal/negotiation-prep; then exit 1; fi
+          test ! -e "$RUNNER_TEMP/up/.claude"
+
+  deal-room:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: deal-room
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: deal-room/package-lock.json
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
