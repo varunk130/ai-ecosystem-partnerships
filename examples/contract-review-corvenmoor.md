@@ -1,6 +1,6 @@
 # Example: Contract Review of Tarnwick Cloud's Draft
 
-Skill: [contract-review](../skills/3-deal/contract-review/SKILL.md). All companies and numbers are synthetic. This is step 7 of the [live demo](https://varunk130.github.io/ai-ecosystem-partnerships/#/step/contract).
+Skill: [contract-review](../skills/3-deal/contract-review/SKILL.md). All companies and numbers are synthetic. This is step 10 of the [live demo](https://varunk130.github.io/ai-ecosystem-partnerships/#/step/contract).
 
 ## The prompt
 

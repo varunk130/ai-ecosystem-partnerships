@@ -62,7 +62,7 @@ Co-sell programs usually require some combination of a technical validation, a l
 |---------|--------|---------------|
 | Price dimension | Per seat, per unit of usage, tiered, flat contract | Match your direct price list to avoid channel conflict |
 | Metering | Report usage to the marketplace via its metering API | Automate; manual reporting breaks at scale |
-| Fees | Marketplace keeps a percentage; private offers may differ | Check current program terms; model fees into deal margin |
+| Fees | Marketplace keeps a percentage; private offers may differ | Read the current page for [AWS](https://docs.aws.amazon.com/marketplace/latest/userguide/listing-fees.html), [Google Cloud](https://cloud.google.com/terms/marketplace-revenue-share-schedule) or [Microsoft](https://learn.microsoft.com/en-us/partner-center/marketplace-offers/marketplace-commercial-transaction-capabilities-and-considerations); model fees into deal margin |
 | Price parity | Same price direct and marketplace | Default yes; gross up only with a stated reason |
 
 ### Step 5: Build the internal motion
@@ -118,6 +118,7 @@ Sellers avoid motions that hurt their comp. Fix credit before launch.
 
 ## Related
 
+- [partner-pricing](../../3-deal/partner-pricing/SKILL.md): the prices and discount limits to load into the listing
 - [ecosystem-landscape-map](../../1-strategy/ecosystem-landscape-map/SKILL.md): confirm which clouds your buyers use
 - [deal-structure-designer](../../3-deal/deal-structure-designer/SKILL.md): structure reseller and channel margins
 - [partnership-business-case](../../3-deal/partnership-business-case/SKILL.md): model marketplace economics

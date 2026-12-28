@@ -1,6 +1,6 @@
 # Example: RFI Response from Corvenmoor Labs to Tarnwick Cloud
 
-Skill: [rfi-response](../skills/3-deal/rfi-response/SKILL.md). All companies and numbers are synthetic. This is step 4 of the [live demo](https://varunk130.github.io/ai-ecosystem-partnerships/#/step/questions).
+Skill: [rfi-response](../skills/3-deal/rfi-response/SKILL.md). All companies and numbers are synthetic. This is step 5 of the [live demo](https://varunk130.github.io/ai-ecosystem-partnerships/#/step/questions).
 
 ## The prompt
 
