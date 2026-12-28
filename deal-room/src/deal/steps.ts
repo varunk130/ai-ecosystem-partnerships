@@ -58,9 +58,38 @@ export const stepOf = (id: string) => STEPS.find((s) => s.id === id);
 export const numberOf = (id: StepId) => STEPS.findIndex((s) => s.id === id) + 1;
 export const PHASES = [...new Set(STEPS.map((s) => s.phase))];
 
-/** The three jobs this demo speaks to, and the steps where each one leads or has the most to do. */
-export const JOBS: Record<string, { name: string; ask: string; steps: StepId[] }> = {
-  partnerships: { name: 'Partnerships', ask: 'Choose the partner, split the revenue, negotiate and keep it working.', steps: ['partner', 'split', 'terms', 'contract', 'negotiate', 'renew'] },
-  product: { name: 'Product', ask: 'Prove the need, choose models and toolkits, and decide what ships first.', steps: ['need', 'models', 'questions', 'scope', 'price', 'contract'] },
-  market: { name: 'Go-to-market', ask: 'Set the price, open the marketplace, launch honestly and sell together.', steps: ['need', 'price', 'market', 'launch', 'sell', 'renew'] },
+export interface Job { name: string; ask: string; steps: StepId[]; parts: Partial<Record<StepId, string>> }
+const job = (name: string, ask: string, parts: Job['parts']): Job => ({ name, ask, parts, steps: STEPS.filter((s) => parts[s.id]).map((s) => s.id) });
+/** The three jobs this demo speaks to: the steps where each one has the most to do, and its part in them. */
+export const JOBS: Record<string, Job> = {
+  partnerships: job('Partnerships', 'Choose the partner, split the revenue, negotiate and keep it working.', {
+    partner: 'Compare the three partners and pick one to meet.',
+    split: 'Propose a share that both companies can live with.',
+    terms: 'Choose the terms. The documents follow.',
+    contract: 'See which points come to you and which stay with the lawyers.',
+    negotiate: 'Make each offer and decide what to trade.',
+    renew: 'Judge the partnership against what was signed.',
+  }),
+  product: job('Product', 'Prove the need, choose models and toolkits, and decide what ships first.', {
+    need: 'Check that a partner solves this better than a new feature would.',
+    models: 'Match models and toolkits to customer jobs in the time you have.',
+    questions: 'Make sure we only promise what the product does today.',
+    scope: 'Fit the first release into 12 engineering weeks.',
+    price: 'Check that the price fits how customers use the models.',
+    contract: 'Look for promises about new models and customer data that you would have to keep.',
+  }),
+  market: job('Go-to-market', 'Set the price, open the marketplace, launch honestly and sell together.', {
+    need: 'See which customers cannot buy, and what they are worth.',
+    price: 'Agree a discount limit that sellers can use.',
+    market: 'Give each kind of buyer an offer it can use.',
+    launch: 'Publish only lines that are true and approved.',
+    sell: 'Pick the first accounts and who owns each one.',
+    renew: 'See whether sales met the commitment.',
+  }),
 };
+/** The steps before and after this one, following the chosen role when there is one. */
+export function around(id: StepId, role = '') {
+  const path = STEPS.filter((s) => s.id === id || !role || JOBS[role].steps.includes(s.id));
+  const at = path.findIndex((s) => s.id === id);
+  return { back: path[at - 1] as Step | undefined, next: path[at + 1] as Step | undefined };
+}

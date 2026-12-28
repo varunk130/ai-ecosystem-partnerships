@@ -8,7 +8,7 @@ import { readClause } from './reader';
 import { ASKED, draftAnswer, FROM_PEOPLE } from './rfi';
 import { MINE, UNSEEN } from './score';
 import { afterReview, checkClaim, launchCopy, launchOf, mark, reduce, START, type Deal } from './state';
-import { STEPS } from './steps';
+import { around, JOBS, STEPS } from './steps';
 import { ANNOUNCEMENT, CANDIDATES, failsMust, FEATURES, MEETING, readNotes, SHARED, STALLED } from './story';
 import { approvalsFor, averageShare, breakEven, choiceOf, ISSUES, OPENING, PLAN, SALES, yearOne, type Terms } from './terms';
 
@@ -107,6 +107,18 @@ describe('models, prices and the marketplace', () => {
   it('blocks the listing on the committed spend test', () => {
     expect(setup(PLAN, SETTLED).filter((c) => c.fail).map((c) => c.id)).toEqual(['spend']);
     expect(BUYERS.map((b) => b.fit)).toEqual(['public', 'private', 'reseller']);
+  });
+});
+
+describe('view as a role', () => {
+  it('gives every role its own steps, each with a part to play', () => {
+    for (const j of Object.values(JOBS)) for (const s of j.steps) expect(j.parts[s], `${j.name} ${s}`).toBeTruthy();
+  });
+  it('moves back and next through that role’s steps only', () => {
+    expect(around('partner').next?.id).toBe('meeting');
+    expect(around('partner', 'partnerships').next?.id).toBe('split');
+    expect(around('launch', 'product').back?.id).toBe('contract');
+    expect(around('renew', 'market').next).toBeUndefined();
   });
 });
 
