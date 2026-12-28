@@ -38,6 +38,7 @@ Every step has the same four parts: what came in, what the agent prepared, the w
 
 ## Things to try
 
+- **View as:** pick a role at the top right to see only its steps and its part in each one.
 - **Step 4:** launch all three models and watch the date move. Then drop one and see which customer is left out.
 - **Step 7:** raise the discount to 20% and see how much more a customer has to use before it pays for itself.
 - **Step 9:** change a term and watch the contract beside it change. Download the agreement for Word.

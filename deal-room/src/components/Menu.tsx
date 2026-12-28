@@ -23,6 +23,7 @@ export function Menu({ page, step, job, setJob }: { page: string; step?: string;
   }, []);
 
   const groups = [...PHASES.map((name) => ({ name, here: STEPS.some((s) => s.id === step && s.phase === name) })), { name: 'More', here: MORE.some(([k]) => k === page) }];
+  const pick = <select aria-label="View as" value={job} onChange={(e) => { setJob(e.target.value); setAll(false); }}><option value="">Everyone</option>{Object.entries(JOBS).map(([id, j]) => <option key={id} value={id}>{j.name}</option>)}</select>;
   return (
     <header className="top" ref={box}>
       <a className="brand" href="#/" aria-label="Partner Deal Room, summary"><img src="./favicon.svg" alt="" /> <span>Partner Deal Room</span></a>
@@ -38,16 +39,17 @@ export function Menu({ page, step, job, setJob }: { page: string; step?: string;
               {g.name === 'More'
                 ? MORE.map(([k, label, what]) => <a key={k} href={`#/${k}`} aria-current={page === k ? 'page' : undefined} onClick={close}><span><strong>{label}</strong><small>{what}</small></span></a>)
                 : STEPS.map((s, i) => s.phase === g.name && (
-                  <a key={s.id} href={`#/step/${s.id}`} className={job && !JOBS[job].steps.includes(s.id) ? 'faded' : ''} aria-current={step === s.id ? 'page' : undefined} onClick={close}>
+                  <a key={s.id} href={`#/step/${s.id}`} aria-current={step === s.id ? 'page' : undefined} onClick={close}>
                     <i className={deal.done.includes(s.id) ? 'tick on' : 'tick'} aria-hidden="true">{deal.done.includes(s.id) ? '✓' : i + 1}</i>
-                    <span><strong>{s.title}</strong><small>{s.lead} decides{deal.done.includes(s.id) && <span className="sr">. Decided</span>}</small></span>
+                    <span><strong>{s.title}</strong><small>{job && JOBS[job].steps.includes(s.id) && <b>Your step. </b>}{s.lead} decides{deal.done.includes(s.id) && <span className="sr">. Decided</span>}</small></span>
                   </a>
                 ))}
             </div>
           </div>
         ))}
+        {all && <div className="job-small"><span>View as</span>{pick}</div>}
       </nav>
-      <label className="job">View as<select value={job} onChange={(e) => setJob(e.target.value)}><option value="">Everyone</option>{Object.entries(JOBS).map(([id, j]) => <option key={id} value={id}>{j.name}</option>)}</select></label>
+      <div className="job"><span>View as</span>{pick}</div>
     </header>
   );
 }

@@ -1,6 +1,8 @@
 import { lazy, Suspense, useEffect, useState } from 'react';
 import { DealProvider } from './app/store';
+import { RoleContext } from './app/context';
 import { Menu, MORE } from './components/Menu';
+import { RoleBar } from './components/RoleBar';
 import { JOBS, stepOf } from './deal/steps';
 import { Approve, Contract, Negotiate } from './steps/agree';
 import { Meeting, Need, Partner } from './steps/find';
@@ -37,6 +39,11 @@ function Shell() {
   const step = page === 'step' ? stepOf(arg) : undefined;
   const more = MORE.some(([k]) => k === page);
   const home = !step && !more;
+  /** Picking a role always shows a change: its own row of steps, starting at its first one unless this step is already its. */
+  const viewAs = (id: string) => {
+    setJob(id);
+    if (id && !(step && JOBS[id].steps.includes(step.id))) window.location.hash = `#/step/${JOBS[id].steps[0]}`;
+  };
 
   let view;
   if (step) { const V = VIEWS[step.id]; view = <V key={step.id} />; }
@@ -45,13 +52,14 @@ function Shell() {
   else if (page === 'skills') view = <Skills name={arg} />;
   else if (page === 'plugins') view = <Plugins />;
   else if (page === 'how') view = <How />;
-  else view = <Home openAs={(id) => { setJob(id); window.location.hash = `#/step/${JOBS[id].steps[0]}`; }} />;
+  else view = <Home openAs={viewAs} />;
 
   return (
-    <>
-      <Menu page={page} step={step?.id} job={job} setJob={setJob} />
+    <RoleContext.Provider value={job}>
+      <Menu page={page} step={step?.id} job={job} setJob={viewAs} />
+      {job && !home && <RoleBar role={job} step={step?.id} clear={() => setJob('')} />}
       <main className={`main ${home ? 'wide' : ''}`}><Suspense fallback={<p className="dim">Loading…</p>}>{view}</Suspense></main>
-    </>
+    </RoleContext.Provider>
   );
 }
 
