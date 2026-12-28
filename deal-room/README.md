@@ -16,34 +16,40 @@ Corvenmoor Labs makes AI models. Four of its biggest stalled customers can only 
 
 ```mermaid
 flowchart LR
-    subgraph A [Find the right partner]
+    subgraph A [Partner]
     1[Need] --> 2[Partner] --> 3[Executives]
     end
-    subgraph B [Shape the deal]
-    4[Security questions] --> 5[Scope] --> 6[Terms and drafts]
+    subgraph B [Product]
+    4[Models and toolkits] --> 5[Security questions] --> 6[Scope]
     end
-    subgraph C [Reach agreement]
-    7[Contract review] --> 8[Negotiation] --> 9[Approval]
+    subgraph C [Pricing]
+    7[Price] --> 8[Revenue split] --> 9[Terms and drafts]
     end
-    subgraph D [Grow together]
-    10[Launch] --> 11[Co-sell] --> 12[Renewal]
+    subgraph D [Agreement]
+    10[Contract review] --> 11[Negotiation] --> 12[Approval]
     end
-    A --> B --> C --> D
+    subgraph E [Launch]
+    13[Marketplace] --> 14[Launch] --> 15[Co-sell] --> 16[Renewal]
+    end
+    A --> B --> C --> D --> E
 ```
 
 Every step has the same four parts: what came in, what the agent prepared, the work itself, and one decision with a named owner. The result goes into the next step.
 
 ## Things to try
 
-- **Step 6:** change a term and watch the contract beside it change. Download the agreement for Word.
-- **Step 7:** read clause 1.4. It looks like a definition, and it lets the partner learn from our customers' data.
-- **Step 8:** close the deal without going outside your limits. There is more than one way.
-- **Step 9:** collect every approval, then change a term. The approvals stop counting, because each one covers only the exact terms that person saw.
-- **Step 10:** type your own marketing claim and see if it can be published.
+- **Step 4:** launch all three models and watch the date move. Then drop one and see which customer is left out.
+- **Step 7:** raise the discount to 20% and see how much more a customer has to use before it pays for itself.
+- **Step 9:** change a term and watch the contract beside it change. Download the agreement for Word.
+- **Step 10:** read clause 1.4. It looks like a definition, and it lets the partner learn from our customers' data.
+- **Step 11:** close the deal without going outside your limits. There is more than one way.
+- **Step 12:** collect every approval, then change a term. The approvals stop counting, because each one covers only the exact terms that person saw.
+- **Step 13:** run the test purchase. It fails the first time, for a reason that matters to two of the blocked customers.
+- **Step 14:** type your own marketing claim and see if it can be published.
 
 ## The contract reading test
 
-Step 7 depends on reading a clause correctly. I wrote rules for 14 contract points and tested them.
+Step 10 depends on reading a clause correctly. I wrote rules for 14 contract points and tested them.
 
 | | Clauses I wrote | Clauses the rules had not seen |
 |---|---|---|
@@ -77,7 +83,7 @@ npm run dev
 | Command | What it does |
 |---|---|
 | `npm test` | Runs the tests, including the contract reading test |
-| `npm run report` | Builds the sample portfolio report that step 12 links to. Needs Python 3.10 or newer |
+| `npm run report` | Builds the sample portfolio report that step 16 links to. Needs Python 3.10 or newer |
 | `npm run build` | Builds the site |
 
 ## Where things are
@@ -85,9 +91,10 @@ npm run dev
 | Path | What it holds |
 |---|---|
 | `src/deal/terms.ts` | The 14 points, their limits, who approves them and what they cost |
+| `src/deal/offer.ts` | Models, toolkits, prices, marketplace setup and the published marketplace fees |
 | `src/deal/reader.ts` | The rules that read a clause |
 | `src/deal/documents.ts` | The six documents |
 | `src/deal/bargain.ts` | How Tarnwick answers an offer |
 | `src/deal/state.ts` | What each decision changes later in the deal |
 | `src/deal/story.ts` | All the made-up companies, notes, clauses and results |
-| `src/steps/` | The 12 steps |
+| `src/steps/` | The 16 steps |

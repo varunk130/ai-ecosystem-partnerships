@@ -8,8 +8,10 @@ All notable changes to this project are documented here. The format follows
 ## [0.5.0] - 2026-12-28
 
 ### Added
-- A new Partner Deal Room: one deal in 12 steps, from first need to renewal, with views for partnerships, product and go-to-market. Agents prepare the work and people decide
-- Four skills with worked examples: `rfi-response`, `agreement-drafting`, `contract-review` and `marketing-terms`
+- A new Partner Deal Room: one deal in 16 steps, from first need to renewal, with views for partnerships, product and go-to-market. Agents prepare the work and people decide
+- Six skills with worked examples: `rfi-response`, `agreement-drafting`, `contract-review`, `marketing-terms`, `model-and-toolkit-plan` and `partner-pricing`
+- Published seller fees for three real cloud marketplaces, with links, in the marketplace step
+- Market figures from 2026 reports
 - A contract reading test on 60 unseen clauses. Written rules read 24 and Claude read 60
 
 ### Removed
