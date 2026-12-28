@@ -35,11 +35,11 @@ export function Contract() {
       ? <p><strong>The lawyers settled the wording.</strong> {holds.filter((h) => !FOR_MEETING.includes(h.issue)).map((h) => `${nameOf(h.issue)}: ${choiceOf(h.issue, lawyersSettle(h.issue, deal.terms[h.issue])).label}. `)}{toMeeting(open.length)}</p>
       : <p><strong>Accept {diffs.length - holds.length} changes and hold {holds.length}.</strong> The lawyers settle the legal wording. {toMeeting(open.length)}</p>}>
       <div className="callout bad slim"><p><strong>What the agent found:</strong> {diffs.length} points differ from our proposal, and {rows.flatMap((r) => r.traps).length} clauses could cause trouble later. Clause 1.4 looks like a definition, and it lets Tarnwick use our customers’ prompts to improve its own products. In step {numberOf('partner')}, Tarnwick told us it never does that.</p></div>
-      <Tabs label="Contract" tabs={[{ name: 'Their draft', view: <>
-      <div className="row between"><h2 className="minor">{DRAFT_NAME}</h2><Seg label="Show" value={only} options={[['problems', 'Changes only'], ['all', 'Every clause']] as const} onChange={setOnly} /></div>
-      <div className="reader"><ul className="list panel">{shown.map((r) => { const held = r.readings.some((x) => holds.some((h) => h.issue === x.issue)); return <li key={r.n}><button aria-current={r.n === here.n} onClick={() => setAt(r.n)}><span>{r.n} {r.title}</span><span className={`tag ${held || r.traps.length ? 'bad' : r.readings.some((x) => diffs.some((d) => d.issue === x.issue)) ? 'hold' : 'us'}`}>{held ? 'Hold' : r.traps.length ? 'Risk' : r.readings.some((x) => diffs.some((d) => d.issue === x.issue)) ? 'Accept' : 'Fine'}</span></button></li>; })}</ul>
+      <Tabs label="Contract" tabs={[{ name: 'Draft', view: <>
+      <section className="panel"><div className="bar"><h2>{DRAFT_NAME}</h2><Seg label="Show" value={only} options={[['problems', 'Changes only'], ['all', 'Every clause']] as const} onChange={setOnly} /></div>
+      <div className="reader"><ul className="list">{shown.map((r) => { const held = r.readings.some((x) => holds.some((h) => h.issue === x.issue)); return <li key={r.n}><button aria-current={r.n === here.n} onClick={() => setAt(r.n)}><span>{r.n} {r.title}</span><span className={`tag ${held || r.traps.length ? 'bad' : r.readings.some((x) => diffs.some((d) => d.issue === x.issue)) ? 'hold' : 'us'}`}>{held ? 'Hold' : r.traps.length ? 'Risk' : r.readings.some((x) => diffs.some((d) => d.issue === x.issue)) ? 'Accept' : 'Fine'}</span></button></li>; })}</ul>
       <div className="clauses" aria-live="polite">{[here].map((r) => (
-        <article key={r.n} className="panel">
+        <article key={r.n}>
           <div className="theirs"><h3>{r.n} {r.title}</h3><p><Marked text={r.text} quotes={[...r.readings, ...r.traps].map((x) => x.quote).filter((q) => q !== r.text)} /></p></div>
           <div className="finding">
             {r.readings.map((x) => {
@@ -59,7 +59,7 @@ export function Contract() {
             {!r.readings.length && !r.traps.length && <p className="dim">Nothing to flag.</p>}
           </div>
         </article>
-      ))}</div></div></> }, { name: 'Try your own clause', view: <section className="panel pad">
+      ))}</div></div></section></> }, { name: 'Try your own', view: <section className="panel pad">
         <label htmlFor="clause"><h2>Try your own clause</h2></label>
         <p className="dim small">Paste one clause between “Corvenmoor” (us) and “Tarnwick” (them). This page reads with written rules, which miss a lot of unfamiliar wording. <a href="#/how">See how it scored against Claude</a>.</p>
         <textarea id="clause" className="mt" rows={3} value={own} onChange={(e) => setOwn(e.target.value)} placeholder="Tarnwick will pay Corvenmoor within 75 days of month end." />
@@ -81,7 +81,7 @@ export function Negotiate() {
   const lineOn = (id: IssueId) => last?.lines.find((l) => l.issue === id);
   return (
     <Frame id="negotiate" ready={!!deal.agreed || none} wait="Tarnwick has not agreed yet. Change your offer and send it again." onDecide={() => none && set({ agreed: terms })}
-      assumed={deal.sent ? undefined : 'You have not sent the contract response yet, so this uses the agent’s suggestions from step ' + numberOf('contract') + '.'}
+      assumed={deal.sent ? undefined : 'contract'}
       summary={deal.agreed ? <p><strong>{none ? 'Nothing left to negotiate.' : `Agreed after ${deal.replies.length} ${deal.replies.length === 1 ? 'offer' : 'offers'}.`}</strong> An expected first year now leaves us {`$${yearOne(deal.agreed, SALES.base, deal.plan).left.toFixed(1)}M`}.</p> : none ? <p><strong>Nothing is left to negotiate.</strong> You accepted every commercial change.</p> : <p><strong>{open.length} points are open.</strong> Give something that costs you little to get something you need.</p>}>
       {!none && <div className="side-by">
         <section className="panel">
@@ -118,9 +118,9 @@ export function Approve() {
   const others = missing.filter((a) => a.role !== 'Chief executive');
   const signed = deal.done.includes('approve');
   return (
-    <Frame id="approve" ready={!missing.length} wait={`Waiting for: ${missing.map((m) => m.role).join(', ')}.`} assumed={deal.agreed ? undefined : 'You have not finished the negotiation, so this uses a sample settlement.'}
+    <Frame id="approve" ready={!missing.length} wait={`Waiting for: ${missing.map((m) => m.role).join(', ')}.`} assumed={deal.agreed ? undefined : 'negotiate'}
       summary={signed ? <p><strong>Signed.</strong> The agreement starts on March 1, 2027 and we launch on {day(launchOf(deal.scope, deal.plan.models))}.</p> : <p><strong>{list.length - missing.length} of {list.length} approvals in.</strong> An approval counts only for these exact terms.</p>}>
-      <Tabs label="Approval" tabs={[{ name: 'Who must approve', flag: missing.length || undefined, view: <section className="panel">
+      <Tabs label="Approval" tabs={[{ name: 'Approvals', flag: missing.length || undefined, view: <section className="panel">
         <div className="bar"><div><h2>Who has to say yes</h2><p className="dim small">Worked out from the terms. Standard terms need nobody extra.</p></div></div>
         <ul className="rows tight">{list.map((a) => {
           const at = deal.approvals[a.role];
@@ -132,10 +132,10 @@ export function Approve() {
             </li>
           );
         })}</ul>
-      </section> }, { name: 'If a term changes late', view: <section className="panel pad row between">
+      </section> }, { name: 'Late change', view: <section className="panel pad row between">
         <div style={{ flex: '1 1 340px' }}><h2>What if a term changes at the last minute?</h2><p className="dim">Tarnwick’s finance team asks to pay in {t.pay === '90' ? 60 : 90} days instead of {t.pay}. Make the change and see what happens to the approvals. Each one covers only the exact terms that person saw.</p></div>
         <button className="btn" onClick={() => send({ type: 'change', issue: 'pay', choice: t.pay === '90' ? '60' : '90' })}>{t.pay === '90' ? 'Go back to 60 days' : 'Change it to 90 days'}</button>
-      </section> }, { name: 'The final documents', view: <DocViewer terms={t} scope={deal.scope} launch={launchOf(deal.scope, deal.plan.models)} /> }]} />
+      </section> }, { name: 'Documents', view: <DocViewer terms={t} scope={deal.scope} launch={launchOf(deal.scope, deal.plan.models)} /> }]} />
     </Frame>
   );
 }

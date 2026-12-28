@@ -10,7 +10,6 @@ import { OUTCOMES, SHARED, type Outcome, type Shared } from '../deal/story';
 import { choiceOf } from '../deal/terms';
 import { Frame } from './Frame';
 
-const sample = 'The negotiation is not finished, so this uses a sample settlement.';
 
 export function Launch() {
   const { deal, set } = useDeal();
@@ -23,9 +22,9 @@ export function Launch() {
   const ask = wait ? addDays(launch, -Math.ceil((wait * 7) / 5)) : null;
   const mine = own.trim().length > 8 ? checkClaim(own, t) : null;
   return (
-    <Frame id="launch" ready={!bad.length} wait={`${bad.length} lines cannot be published as written.`} assumed={deal.agreed ? undefined : sample}
+    <Frame id="launch" ready={!bad.length} wait={`${bad.length} ${bad.length === 1 ? 'line' : 'lines'} cannot be published as written.`} assumed={deal.agreed ? undefined : 'negotiate'}
       summary={<p><strong>{lines.length - bad.length} of {lines.length} lines are ready.</strong> {ask ? `Send it to Tarnwick by ${day(ask)}, because the agreement gives them ${wait} working days to approve.` : 'The agreement does not require approval, so check it twice.'}</p>}>
-      <Tabs label="Launch" tabs={[{ name: 'The announcement', flag: bad.length || undefined, view: <section className="panel">
+      <Tabs label="Launch" tabs={[{ name: 'Announcement', flag: bad.length || undefined, view: <section className="panel">
         <div className="bar"><div><h2>The announcement, line by line</h2><p className="dim small">Checked against the signed terms and the evidence we hold.</p></div></div>
         <ul className="rows tight">{lines.map((l) => (
           <li key={l.id}>
@@ -37,11 +36,11 @@ export function Launch() {
             {!l.original.ok ? <button className="btn" onClick={() => set({ copy: { ...deal.copy, [l.id]: l.useFix ? 'original' : 'fixed' }, done: deal.done.filter((s) => s !== 'launch') })}>{l.useFix ? 'Undo' : 'Use the suggestion'}</button> : <span className="tag us">Ready</span>}
           </li>
         ))}</ul>
-      </section> }, { name: 'Try your own line', view: <section className="panel pad">
+      </section> }, { name: 'Try your own', view: <section className="panel pad">
           <label htmlFor="claim"><h2>Try your own line</h2></label>
           <input id="claim" type="search" className="mt" placeholder="For example: The safest AI for banks" value={own} onChange={(e) => setOwn(e.target.value)} />
           {mine && <p className="mt" aria-live="polite"><span className={`tag ${mine.ok ? 'us' : 'bad'}`}>{mine.ok ? 'Nothing flagged' : 'Cannot publish'}</span> {mine.why}</p>}
-        </section> }, { name: 'Launch plan', view: <section className="panel pad">
+        </section> }, { name: 'Plan', view: <section className="panel pad">
           <h2>Ready to launch?</h2>
           <ul className="plain mt">
             <li><strong>Product:</strong> {deal.scope.length} features and {deal.plan.models.length} models due {day(launch)}</li>
@@ -71,7 +70,7 @@ export function Sell() {
   const first = chosen[0];
   return (
     <Frame id="sell" ready={chosen.length > 0} wait="Choose at least one account." summary={<p><strong>{chosen.length} accounts worth {money(chosen.reduce((n, c) => n + c.value, 0))} a year.</strong> Each has one owner and one first move. The limit is {LIMIT}, so each one gets real follow-up.</p>}>
-      <Tabs label="Selling" tabs={[{ name: 'Shared accounts', view: <section className="panel">
+      <Tabs label="Selling" tabs={[{ name: 'Accounts', view: <section className="panel">
         <div className="bar"><div><h2>Accounts on both lists</h2><p className="dim small">Each company shares only the names it is allowed to.</p></div></div>
         <div className="scroll"><table>
           <thead><tr><th>Start with</th><th>Account</th><th>With us</th><th>With Tarnwick</th><th className="num">Per year</th><th>First move</th><th>Owner</th></tr></thead>
@@ -92,12 +91,12 @@ export function Renew() {
   const h = health(t, deal.outcome);
   const dates = calendar(t, launchOf(deal.scope, deal.plan.models), deal.scope);
   return (
-    <Frame id="renew" assumed={deal.agreed ? undefined : sample} summary={<p><strong>{h.verdict}</strong> {h.action}</p>}>
-      <div className="row between"><h2>How did the first nine months go?</h2><Seg label="How it went" value={deal.outcome} options={(Object.keys(OUTCOMES) as Outcome[]).map((k) => [k, OUTCOMES[k].label] as const)} onChange={(o) => set({ outcome: o, done: deal.done.filter((s) => s !== 'renew') })} /></div>
+    <Frame id="renew" assumed={deal.agreed ? undefined : 'negotiate'} summary={<p><strong>{h.verdict}</strong> {h.action}</p>}>
+      <section className="panel"><div className="bar"><h2>How did the first nine months go?</h2><Seg label="How it went" value={deal.outcome} options={(Object.keys(OUTCOMES) as Outcome[]).map((k) => [k, OUTCOMES[k].label] as const)} onChange={(o) => set({ outcome: o, done: deal.done.filter((s) => s !== 'renew') })} /></div></section>
       <Tabs label="Review" tabs={[{ name: 'Results', view: <section className="panel scroll"><table>
         <thead><tr><th>Measure</th><th>What the agreement says</th><th>What happened</th><th /></tr></thead>
         <tbody>{h.rows.map((r) => <tr key={r.name}><td><strong>{r.name}</strong></td><td>{r.plan}</td><td>{r.actual}</td><td><span className={`tag ${r.ok ? 'us' : 'bad'}`}>{r.ok ? 'On track' : 'Off track'}</span></td></tr>)}</tbody>
-      </table></section> }, { name: 'What to ask for', view: <section className="panel pad"><h2>What to bring to the review</h2><p className="mt">{OUTCOMES[deal.outcome].note}</p><ul className="plain mt">{h.asks.map((a) => <li key={a}>{a}</li>)}</ul><p className="small mt">Running many partners? <a href="./report.html" target="_blank" rel="noreferrer">See a sample report on 12 of them</a>, written by the Python toolkit in this repository.</p></section> }, { name: 'Key dates', view: <section className="panel pad">
+      </table></section> }, { name: 'Agenda', view: <section className="panel pad"><h2>What to bring to the review</h2><p className="mt">{OUTCOMES[deal.outcome].note}</p><ul className="plain mt">{h.asks.map((a) => <li key={a}>{a}</li>)}</ul><p className="small mt">Running many partners? <a href="./report.html" target="_blank" rel="noreferrer">See a sample report on 12 of them</a>, written by the Python toolkit in this repository.</p></section> }, { name: 'Dates', view: <section className="panel pad">
           <div className="row between"><h2>Dates from the agreement</h2><button className="btn" onClick={() => download('partnership-dates.ics', toCalendarFile(dates), 'text/calendar')}>Add to calendar</button></div>
           <ul className="log mt">{dates.map((d) => <li key={d.what}><b>{long(d.date)}</b>{d.what}</li>)}</ul>
         </section> }]} />

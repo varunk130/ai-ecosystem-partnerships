@@ -73,7 +73,7 @@ export function Price() {
     <Frame id="price" ready={plan.pay !== 'seat'} wait="Price per person fits none of the four blocked jobs. Choose another way to charge."
       summary={<p><strong>{PAY[plan.pay].name}{off ? `, up to ${off}% off for a yearly commitment` : ''}.</strong> {plan.match === 'same' ? 'The same list price on Tarnwick as direct.' : 'Tarnwick customers pay 5% more than direct.'}{off > DISCOUNT_LIMIT ? ' Finance must approve this discount.' : ''}</p>}>
       <Tabs label="Pricing" tabs={[
-        { name: 'How customers pay', view: (
+        { name: 'Payment', view: (
           <div className="three">{(Object.keys(PAY) as Plan['pay'][]).map((k) => (
             <button key={k} className="option" aria-pressed={plan.pay === k} onClick={() => change({ pay: k })}><strong>{PAY[k].name}</strong><span>{PAY[k].good}</span><span className="dim small">{PAY[k].bad}</span>{k === 'both' && <span className="tag us" style={{ justifySelf: 'start' }}>Suggested</span>}</button>
           ))}</div>
@@ -116,13 +116,13 @@ export function Split() {
   return (
     <Frame id="split" summary={<p><strong>Tarnwick keeps {share}% of what it sells and {pct(own)} when we bring the customer.</strong> That averages {pct(averageShare(deal.terms, plan))}. This is our proposal, and Tarnwick will push back.</p>}>
       <Tabs label="Revenue split" tabs={[
-        { name: 'Where $100 goes', view: (
+        { name: 'The split', view: (
           <section className="panel pad"><div className="row between"><h2>Tarnwick’s share</h2><Seg label="Tarnwick’s share" value={deal.terms.share} options={issueOf('share').choices.map((c) => [c.id, c.label] as const)} onChange={(v) => set({ terms: { ...deal.terms, share: v } })} /></div>
             <Hundred name="Tarnwick finds the customer" share={share} /><Hundred name="We find the customer" share={own} />
             <p className="keys"><span className="them">Tarnwick</span><span className="run">Running the models</span><span className="ours">Left for us</span></p>
             <p className="small dim">For $100 of sales at list price, before discounts and joint marketing.{choiceOf('share', deal.terms.share).grade !== 'standard' && ' This share is above our standard limit and needs approval.'}</p></section>
         ) },
-        { name: 'Who brought the deal', view: (
+        { name: 'Deal source', view: (
           <section className="panel"><div className="bar"><h2>When we bring the customer, Tarnwick keeps</h2><Seg label="Share on deals we bring" value={plan.own} options={[['same', 'The same'], ['half', 'Half'], ['fee', '3% for billing']] as const} onChange={(v) => change({ own: v })} /></div>
             <div className="scroll"><table><thead><tr><th>Deal</th><th>Who sells</th><th className="num">Tarnwick keeps</th><th>Why</th></tr></thead><tbody>
               <tr><td><strong>Tarnwick finds the customer</strong></td><td>Tarnwick, with our help</td><td className="num">{share}%</td><td>Its seller did the work and has to be paid.</td></tr>
@@ -131,7 +131,7 @@ export function Split() {
             </tbody></table></div>
             <p className="note">The first company to register a customer owns that deal for 90 days. Our blocked deals are about {OWN_PART * 100}% of expected first-year sales, so this rule matters.</p></section>
         ) },
-        { name: 'Other structures', view: (
+        { name: 'Alternatives', view: (
           <section className="panel scroll"><table><thead><tr><th>Structure</th><th>Who does what</th><th>What the partner earns</th><th>For this deal</th></tr></thead>
             <tbody>{KINDS.map(([n, who, earns, fit, on]) => <tr key={n}><td><strong>{n}</strong>{on && <> <span className="tag us">Suggested</span></>}</td><td>{who}</td><td>{earns}</td><td>{fit}</td></tr>)}</tbody></table></section>
         ) },
@@ -156,8 +156,8 @@ export function Market() {
   const undo = deal.done.filter((s) => s !== 'market');
   const pass = (id: string) => set({ setup: [...deal.setup, id] });
   return (
-    <Frame id="market" ready={!left.length && !misfit.length} wait={misfit.length ? 'One group of buyers has an offer it cannot use.' : `${left.length} checks still need a person.`}
-      assumed={deal.agreed ? undefined : 'The negotiation is not finished, so this uses a sample settlement.'}
+    <Frame id="market" ready={!left.length && !misfit.length} wait={misfit.length ? 'One group of buyers has an offer it cannot use.' : `${left.length} ${left.length === 1 ? 'check still needs' : 'checks still need'} a person.`}
+      assumed={deal.agreed ? undefined : 'negotiate'}
       summary={<p><strong>{checks.length - left.length} of {checks.length} checks passed.</strong> Customers get {new Set(BUYERS.map((b) => offerOf(b.id))).size} ways to buy.</p>}>
       <Tabs label="Marketplace" tabs={[
         { name: 'Ways to buy', flag: misfit.length ? '!' : undefined, view: (
@@ -165,12 +165,12 @@ export function Market() {
             <li key={b.id}><div><h3>{b.who}</h3><p className="dim small">They need: {b.need}</p><p className={o === b.fit ? 'small' : 'small warn'}>{o === b.fit ? OFFERS[o].what : b.wrong}</p></div>
               <Seg label={`Offer for ${b.who}`} value={o} options={(Object.keys(OFFERS) as Offer[]).map((k) => [k, OFFERS[k].name] as const)} onChange={(v) => set({ offers: { ...deal.offers, [b.id]: v }, done: undo })} /></li>); })}</ul></section>
         ) },
-        { name: 'Get it live', flag: left.length || undefined, view: (
+        { name: 'Checks', flag: left.length || undefined, view: (
           <section className="panel"><ul className="rows tight">{checks.map((c) => { const ok = deal.setup.includes(c.id); return (
             <li key={c.id}><div><h3>{c.name} <span className="dim small">{c.owner}</span></h3><p className={!ok && c.fail && tried ? 'warn' : ''}>{!ok && c.fail ? (tried ? c.fail : 'Buy it as a customer would, and check the bill.') : c.text}</p></div>
               {ok ? <span className="tag us">Passed</span> : c.fail && !tried ? <button className="btn" onClick={() => setTried(true)}>Run a test purchase</button> : <button className="btn" onClick={() => pass(c.id)}>{c.fixed ?? 'Confirm'}</button>}</li>); })}</ul></section>
         ) },
-        { name: 'Fees on real marketplaces', view: (
+        { name: 'Real fees', view: (
           <section className="panel"><div className="bar"><label className="row">Contract size<select value={size} onChange={(e) => setSize(+e.target.value)}>{SIZES.map((s) => <option key={s} value={s}>{money(s)}</option>)}</select></label><Seg label="Kind of contract" value={renewal} options={[['new', 'New customer'], ['renewal', 'Renewal']] as const} onChange={setRenewal} /></div>
             <div className="scroll"><table><thead><tr><th>Marketplace</th><th className="num">Fee</th><th className="num">On this contract</th><th>What to know</th></tr></thead>
               <tbody>{FEES.map((f) => { const r = f.rate(size, renewal === 'renewal'); return <tr key={f.name}><td><a href={f.href} target="_blank" rel="noreferrer">{f.name}</a></td><td className="num"><strong>{r}%</strong></td><td className="num">{money((size * r) / 100)}</td><td className="dim small">{f.note}</td></tr>; })}

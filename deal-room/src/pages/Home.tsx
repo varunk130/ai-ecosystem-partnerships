@@ -55,7 +55,7 @@ export function Home({ openAs }: { openAs: (id: string) => void }) {
 
       <section className="band">
         <Tabs label="About this demo" tabs={[
-          { name: 'The short version', view: (
+          { name: 'Summary', view: (
             <dl className="brief">
               <div><dt>Where things stand</dt><dd>Partners will deliver <Src href={SOURCES.channel}>more than $4 trillion of technology sales</Src> in 2026. The work behind each deal still sits in email, slides, spreadsheets and contracts that different teams own.</dd></div>
               <div><dt>The problem</dt><dd>What the executives agree, what product can build and what the contract says drift apart. Companies lose <Src href={SOURCES.contracts}>nearly 10% of contract value</Src> through weak contracting, and a partnership depends on several contracts at once.</dd></div>
@@ -64,22 +64,22 @@ export function Home({ openAs }: { openAs: (id: string) => void }) {
               <div><dt>What is not proven</dt><dd>No company has used this on a real deal. This page runs on rules and sample data, with no AI model connected.</dd></div>
             </dl>
           ) },
-          { name: 'The market in 2026', view: (
+          { name: 'Market', view: (
             <>
               <div className="sizing">
                 <div className="panel pad"><h3>Spending on generative AI models</h3><Bars max={51.62} rows={[['2025', 13.02, '$13B'], ['2026 forecast', 28.27, '$28B'], ['2027 forecast', 51.62, '$52B']]} /><p className="src">Source: Gartner, September 2026, <Src href={SOURCES.models}>reported by Dataquest</Src></p></div>
                 <div className="panel pad"><h3>Bought through cloud marketplaces</h3><Bars max={163.1} rows={[['2025', 45.5, '$46B'], ['2030 forecast', 163.1, '$163B']]} /><p className="src">Source: <Src href={SOURCES.market}>Omdia, January 2026</Src>, prepared for AWS. It expects 60% to go through partners by 2030.</p></div>
               </div>
-              <ul className="facts"><li><b>68%</b><span>of software companies surveyed sell on two or more cloud marketplaces.</span></li><li><b>42%</b><span>see larger contracts there. Only 5% see smaller ones.</span></li><li><b>61%</b><span>say cloud partners send too few leads to matter.</span></li></ul>
-              <p className="src">Source: <Src href={SOURCES.cloud}>Tackle, State of Cloud GTM 2026</Src>, a summer 2026 survey of more than 100 software companies. These figures describe the market, not this product.</p>
+              <div className="panel pad"><h3>Selling through cloud marketplaces in 2026</h3><ul className="facts"><li><b>68%</b><span>of software companies surveyed sell on two or more cloud marketplaces.</span></li><li><b>42%</b><span>see larger contracts there. Only 5% see smaller ones.</span></li><li><b>61%</b><span>say cloud partners send too few leads to matter.</span></li></ul>
+              <p className="src">Source: <Src href={SOURCES.cloud}>Tackle, State of Cloud GTM 2026</Src>, a summer 2026 survey of more than 100 software companies. These figures describe the market, not this product.</p></div>
             </>
           ) },
-          { name: `The ${STEPS.length} steps`, view: (
+          { name: 'Steps', view: (
             <div className="map">{PHASES.map((phase) => (
               <section key={phase}><h3>{phase}</h3><ul>{STEPS.map((s, i) => s.phase === phase && <li key={s.id}><a href={`#/step/${s.id}`}><b>{i + 1}</b><span><strong>{s.title}</strong><small>{s.lead}</small></span></a></li>)}</ul></section>
             ))}</div>
           ) },
-          { name: 'Pick your role', view: (
+          { name: 'Roles', view: (
             <div className="tours">{Object.entries(JOBS).map(([id, j]) => (
               <div key={id}><h3>{j.name}</h3><p className="dim">{j.ask}</p><ul>{j.steps.map((s) => <li key={s}>{stepOf(s)!.title}</li>)}</ul><button className="btn go" onClick={() => openAs(id)}>Open as {j.name}</button></div>
             ))}</div>
