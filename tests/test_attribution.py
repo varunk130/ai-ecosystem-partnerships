@@ -29,7 +29,7 @@ class OpportunityTests(unittest.TestCase):
 class LoadOpportunitiesTests(unittest.TestCase):
     def test_sample_data_has_normalized_domains(self):
         opportunities = load_opportunities(DATA / "opportunities.csv")
-        self.assertEqual(opportunities[0].domain, "acmefreight.example")
+        self.assertEqual(opportunities[0].domain, "acornfell.example")
 
     def test_domain_defaults_to_empty(self):
         self.assertEqual(opp("O-1", 10, "open").domain, "")
@@ -47,8 +47,8 @@ class OpenAmountByDomainTests(unittest.TestCase):
 
     def test_sample_data(self):
         amounts = open_amount_by_domain(load_opportunities(DATA / "opportunities.csv"))
-        self.assertEqual(amounts["dovetail-bank.example"], 410000)
-        self.assertEqual(len(amounts), 4)
+        self.assertEqual(amounts["dovemarsh-bank.example"], 410000)
+        self.assertEqual(len(amounts), 6)
 
 
 class AttributeTests(unittest.TestCase):
@@ -72,7 +72,7 @@ class AttributeTests(unittest.TestCase):
 
     def test_sample_data_ranking(self):
         result = attribute(load_opportunities(DATA / "opportunities.csv"))
-        self.assertEqual([entry.partner for entry in result], ["Halcyon Cloud", "Northwind Data", "Brightline Consulting"])
+        self.assertEqual([entry.partner for entry in result], ["Tarnwick Cloud", "Ledgermoor Finance", "Fenbrook Advisory"])
         self.assertEqual(result[0].sourced_won, 150000)
         self.assertEqual(result[0].influenced_won, 320000)
 

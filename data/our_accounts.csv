@@ -1,11 +1,14 @@
 domain,name,status
-acmefreight.example,Acme Freight,customer
-bluepeak.example,Bluepeak Health,open_opp
-cindercorp.example,Cinder Corp,prospect
-dovetail-bank.example,Dovetail Bank,open_opp
-everstone.example,Everstone Retail,customer
-foxglove.example,Foxglove Media,prospect
-granite-energy.example,Granite Energy,prospect
-harborline.example,Harborline Logistics,open_opp
-ironwood.example,Ironwood Insurance,customer
-junipergrid.example,Juniper Grid,prospect
+acornfell.example,Acornfell Freight,customer
+helixfen.example,Helixfen Biosciences,open_opp
+cindermarsh.example,Cindermarsh Mills,prospect
+dovemarsh-bank.example,Dovemarsh Bank,open_opp
+everwend.example,Everwend Retail,customer
+foxwend.example,Foxwend Media,prospect
+granitefell.example,Granitefell Energy,prospect
+harborwend.example,Harborwend Freight,open_opp
+ironmarsh.example,Ironmarsh Insurance,customer
+junipermarsh.example,Junipermarsh Grid,prospect
+orchardfell.example,Orchardfell Foods,open_opp
+quarrywend.example,Quarrywend Minerals,open_opp
+bramblemoor.example,Bramblemoor Retail,open_opp

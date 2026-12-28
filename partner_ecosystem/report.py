@@ -21,14 +21,14 @@ from .tiering import BORDERLINE_MARGIN, TIERS, assign_tier, is_borderline
 
 # What to do about the dimension that holds a partner back most.
 FIXES = {
-    "icp_fit": "focus joint targeting on accounts inside our ICP",
+    "icp_fit": "focus joint targeting on accounts that match our ideal customer",
     "pipeline": "agree a joint pipeline target and review it monthly",
     "integration": "build or certify the integration",
     "traction": "land and reference the first joint customers",
     "commitment": "secure an exec sponsor and certify their team",
 }
 DIMENSION_LABELS = {
-    "icp_fit": "ICP fit",
+    "icp_fit": "customer fit",
     "pipeline": "Pipeline",
     "integration": "Integration",
     "traction": "Traction",
@@ -186,7 +186,7 @@ def _portfolio_chart(eco: Ecosystem) -> str:
     for i, p in enumerate(eco.partners):
         y = top + i * (row + gap)
         tier_index = [t.name for t in TIERS].index(p.tier)
-        flag = " · borderline" if p.borderline else ""
+        flag = ", borderline" if p.borderline else ""
         parts.append(
             f'<g><title>{escape(p.name)}: {p.score:g} ({p.tier}{flag}); weakest: {DIMENSION_LABELS[p.weakest]}</title>'
             f'<text class="row-label" x="{_LABEL - 12}" y="{y + row / 2 + 4}" text-anchor="end">{escape(p.name)}</text>'
@@ -272,16 +272,16 @@ def _plays_table(eco: Ecosystem, limit: int = 8) -> str:
 
 
 CSS = """
-:root{--bg:#f6f6f4;--card:#fff;--ink:#1c1c1a;--ink2:#55554f;--muted:#7a7a73;--line:#e6e5e0;
---accent:#3b2fb5;--accent-soft:#eeedfc;--t0:#3b2fb5;--t1:#6a5fe0;--t2:#a29bf0;--t3:#d6d3f7;
---sourced:#2a78d6;--influenced:#eb6834;--neutral:#b9b8b0;--live:#e7f0fc;--live-ink:#1d5bb0}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121211;--card:#1c1c1b;--ink:#eeeeea;
---ink2:#c3c3bc;--muted:#96968e;--line:#2f2f2c;--accent:#b9b2fa;--accent-soft:#25233d;--t0:#b9b2fa;--t1:#8a7ef0;
---t2:#5b4bd0;--t3:#3a3270;--sourced:#3d8ff0;--influenced:#d9692f;--neutral:#5c5c56;--live:#1b2a40;--live-ink:#9cc4f5}}
+:root{--bg:#f1f5f4;--card:#fff;--ink:#12302f;--ink2:#465f5d;--muted:#5f7674;--line:#d9e3e1;
+--accent:#0c3b3a;--accent-soft:#dff1ed;--t0:#0c3b3a;--t1:#00896b;--t2:#6dbba6;--t3:#c4e2da;
+--sourced:#00896b;--influenced:#7a4fd0;--neutral:#aebdbb;--live:#dff1ed;--live-ink:#0b5c4a}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1f1f;--card:#152a2a;--ink:#eaf4f2;
+--ink2:#b9cbc8;--muted:#8fa5a2;--line:#2a4240;--accent:#9fdccb;--accent-soft:#1c3d3a;--t0:#9fdccb;--t1:#1fa583;
+--t2:#1d7560;--t3:#1d4a43;--sourced:#1fa583;--influenced:#9a78ea;--neutral:#526a67;--live:#1c3d3a;--live-ink:#9fdccb}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif}
 .page{max-width:920px;margin:0 auto;padding:40px 20px 56px}
-.kicker{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.kicker{font-size:12px;font-weight:700;color:var(--accent)}
 h1{font-size:28px;line-height:1.25;margin:8px 0 10px;letter-spacing:-.01em}
 h2{font-size:18px;margin:0 0 4px}
 .sub{color:var(--ink2);margin:0}
@@ -336,14 +336,10 @@ def render_html(eco: Ecosystem, title: str = "Partner ecosystem review", as_of: 
     influenced = sum(r.influenced_won for r in eco.attribution)
     open_pipeline = sum(r.open_pipeline for r in eco.attribution)
     rates = eco.win_rates
-    lift = rates["lift"]
     strategic = sum(p.tier == TIERS[0].name for p in eco.partners)
     live = [o for o in eco.plays if o.play in LIVE_PLAYS]
 
-    headline = f"Partners helped win {money(sourced + influenced)}"
-    if lift is not None:
-        headline += f" and lift win rate by {round(lift * 100)} points"
-    headline += "."
+    headline = f"Partners helped win {money(sourced + influenced)}."
     if live:
         headline += f" {len(live)} plays on shared accounts can move open deals now."
 
@@ -372,7 +368,7 @@ def render_html(eco: Ecosystem, title: str = "Partner ecosystem review", as_of: 
 </head>
 <body>
 <main class="page">
-  <div class="kicker">{escape(title)} · {as_of:%B} {as_of.day}, {as_of.year}</div>
+  <div class="kicker">{escape(title)}, {as_of:%B} {as_of.day}, {as_of.year}</div>
   <h1>{escape(headline)}</h1>
   <p class="sub">{len(eco.partners)} partners scored, {len(eco.plays)} shared accounts mapped, {eco.opportunity_count} opportunities attributed.</p>
 

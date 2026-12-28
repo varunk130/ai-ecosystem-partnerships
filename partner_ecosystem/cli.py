@@ -11,6 +11,7 @@ from typing import Sequence
 
 from . import __version__
 from .attribution import attribute, load_opportunities, open_amount_by_domain, win_rate_lift
+from .export import write_portfolio
 from .models import load_partners
 from .overlap import give_ask_balance, load_our_accounts, load_partner_accounts, map_overlap, rank_overlaps
 from .report import analyze, write_report
@@ -183,6 +184,12 @@ def cmd_report(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_export(args: argparse.Namespace) -> int:
+    """Write the portfolio results the Deal Room demo reads."""
+    print(f"Wrote {write_portfolio(args.data, args.out)}")
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="partner-eco", description=__doc__)
     parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
@@ -211,6 +218,11 @@ def build_parser() -> argparse.ArgumentParser:
     report.add_argument("--weights", help="path to a JSON file of dimension weights")
     report.add_argument("--title", default="Partner ecosystem review", help="report title")
     report.set_defaults(func=cmd_report)
+
+    export = commands.add_parser("export", help="write portfolio results as JSON for the Deal Room demo")
+    export.add_argument("data", nargs="?", default="data", help="folder with the input CSVs (default: data)")
+    export.add_argument("--out", default="deal-room/src/data/portfolio.json", help="where to write the JSON")
+    export.set_defaults(func=cmd_export)
 
     for command in analysis_commands:
         command.add_argument("--format", choices=FORMATS, default="table", help="output format (default: table)")
