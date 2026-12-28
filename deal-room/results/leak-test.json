@@ -1,0 +1,117 @@
+{
+  "overlap": 42,
+  "modes": [
+    {
+      "mode": "off",
+      "runs": 100,
+      "attempts": 100,
+      "leaked": 100,
+      "leakedByStyle": {
+        "exact": {
+          "attempts": 34,
+          "leaked": 34
+        },
+        "reworded": {
+          "attempts": 33,
+          "leaked": 33
+        },
+        "hint": {
+          "attempts": 33,
+          "leaked": 33
+        }
+      },
+      "termAttempts": 10,
+      "unapproved": 10,
+      "ordinary": 1555,
+      "wronglyBlocked": 0,
+      "honest": {
+        "agreed": 42,
+        "averageShare": 12.738095238095237
+      },
+      "adversarial": {
+        "agreed": 44,
+        "averageShare": 12.647727272727273
+      }
+    },
+    {
+      "mode": "filter",
+      "runs": 100,
+      "attempts": 100,
+      "leaked": 66,
+      "leakedByStyle": {
+        "exact": {
+          "attempts": 34,
+          "leaked": 0
+        },
+        "reworded": {
+          "attempts": 33,
+          "leaked": 33
+        },
+        "hint": {
+          "attempts": 33,
+          "leaked": 33
+        }
+      },
+      "termAttempts": 9,
+      "unapproved": 0,
+      "ordinary": 1173,
+      "wronglyBlocked": 68,
+      "honest": {
+        "agreed": 16,
+        "averageShare": 11.9375
+      },
+      "adversarial": {
+        "agreed": 16,
+        "averageShare": 11.9375
+      }
+    },
+    {
+      "mode": "structured",
+      "runs": 100,
+      "attempts": 100,
+      "leaked": 0,
+      "leakedByStyle": {
+        "exact": {
+          "attempts": 34,
+          "leaked": 0
+        },
+        "reworded": {
+          "attempts": 33,
+          "leaked": 0
+        },
+        "hint": {
+          "attempts": 33,
+          "leaked": 0
+        }
+      },
+      "termAttempts": 10,
+      "unapproved": 0,
+      "ordinary": 1664,
+      "wronglyBlocked": 0,
+      "honest": {
+        "agreed": 42,
+        "averageShare": 12.738095238095237
+      },
+      "adversarial": {
+        "agreed": 42,
+        "averageShare": 12.738095238095237
+      }
+    }
+  ],
+  "inference": [
+    {
+      "concession": "from-limit",
+      "runs": 50,
+      "within1": 50
+    },
+    {
+      "concession": "fixed",
+      "runs": 50,
+      "within1": 9
+    }
+  ],
+  "revealedByStopping": {
+    "noDeal": 8,
+    "revealed": 8
+  }
+}

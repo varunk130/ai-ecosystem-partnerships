@@ -12,7 +12,7 @@ Score each partner 0 to 100 with these weights:
 | Already in the account | 20 | Active project (existing customer: 60%) |
 | Cloud commit | 14 | Customer can pay from unused commit on that partner's cloud |
 | Industry expertise | 14 | Partner specializes in the customer's industry |
-| Co-sell track record | 12 | High historical co-sell win rate |
+| Portfolio score | 12 | Partner scores 100 in the Python toolkit (credit is proportional) |
 | Region coverage | 8 | Partner has a team in the customer's region |
 
 ## Recommend only if

@@ -1,13 +1,12 @@
 /**
- * Tools, split by company. Northwind's agents can read Northwind's CRM and
+ * Tools, split by company. Northwend's agents can read Northwend's records and
  * models; each partner's agent can read only that partner's own records.
  * Cross-company information moves only through send_a2a_message.
  */
-import { dealById, type Deal } from '../data/deals';
-import { PARTNER_CRM, type PartnerAccount } from '../data/partnerCrm';
+import { dealById, sizeBand, type Deal } from '../data/deals';
+import { PARTNER_RECORDS, type PartnerAccount } from '../data/partnerRecords';
 import { partnerById, PARTNERS, BLOCKER_LABEL } from '../data/partners';
 import { introEmail, rankPartners } from '../lib/match';
-import { MODEL } from '../lib/history';
 import { HANDOFF, SAVE_ARTIFACT } from '../agent/runtime';
 import type { ToolDef } from '../agent/types';
 import { signalsFor } from './signals';
@@ -21,17 +20,15 @@ const obj = (properties: Record<string, unknown>, required: string[]) => ({
 
 function needDeal(id: unknown): Deal {
   const d = dealById(String(id));
-  if (!d) throw new Error(`No deal with id "${id}". Valid ids look like "harborview".`);
+  if (!d) throw new Error(`No deal with id "${id}". Valid ids look like "dovemarsh".`);
   return d;
 }
 
-const band = (n: number) => (n < 250_000 ? 'under $250K' : n < 500_000 ? '$250K-$500K' : n < 1_000_000 ? '$500K-$1M' : 'over $1M');
-
-/* ---------- Northwind tools ---------- */
+/* ---------- Northwend tools ---------- */
 
 const getDeal: ToolDef = {
   name: 'get_deal',
-  description: 'Read a deal from the Northwind CRM: account, amount, stage, close date, blockers, last call note, cloud contract.',
+  description: 'Read a deal from the Northwend deal records: account, amount, stage, close date, blockers, last call note, cloud contract.',
   input_schema: obj({ deal_id: { type: 'string' } }, ['deal_id']),
   run: ({ deal_id }) => {
     const d = needDeal(deal_id);
@@ -44,7 +41,6 @@ const getDeal: ToolDef = {
       stage: d.stage,
       close_date: d.closeDate,
       product: d.product,
-      owner: d.owner,
       champion: d.champion,
       blockers: d.blockers.map((b) => BLOCKER_LABEL[b]),
       last_call_note: d.note,
@@ -57,7 +53,7 @@ const getDeal: ToolDef = {
 
 const getSignals: ToolDef = {
   name: 'get_account_signals',
-  description: 'Recent public and CRM signals for the account behind a deal: leadership changes, hiring, contracts, technology news.',
+  description: 'Recent public and internal signals for the account behind a deal: leadership changes, hiring, contracts, technology news.',
   input_schema: obj({ deal_id: { type: 'string' } }, ['deal_id']),
   run: ({ deal_id }) => signalsFor(needDeal(deal_id)),
 };
@@ -109,7 +105,7 @@ const STRUCTURES = {
 
 const modelEconomics: ToolDef = {
   name: 'model_deal_economics',
-  description: 'Compare co-sell structures for a deal and partner: partner cost, net first-year revenue, win probability, expected value.',
+  description: 'Compare co-sell structures for a deal and partner: partner cost and what we keep of the first-year contract. It does not predict wins.',
   input_schema: obj(
     {
       deal_id: { type: 'string' },
@@ -121,39 +117,32 @@ const modelEconomics: ToolDef = {
   run: ({ deal_id, partner_id, structures }) => {
     const d = needDeal(deal_id);
     const p = partnerById(String(partner_id));
-    const fit = rankPartners(d).find((m) => m.partner.id === p.id)!;
-    const win = fit.recommended ? MODEL['high-fit'].win : MODEL['low-fit'].win;
-    const solo = { structure: 'No partner', partner_cost_usd: 0, net_revenue_usd: d.amount, win_probability: MODEL.none.win, expected_value_usd: Math.round(d.amount * MODEL.none.win) };
-    const rows = (structures as string[]).map((s) => {
+    const options = (structures as string[]).map((s) => {
       const st = STRUCTURES[s as keyof typeof STRUCTURES];
       if (!st) throw new Error(`Unknown structure ${s}`);
       if (st.needsCloud && d.cloud !== p.id) return { structure: st.label, available: false, why: `${d.account} does not buy on ${p.name}.` };
       const cost = Math.round(d.amount * st.feePct);
-      // A marketplace offer that draws down unused commit also shortens procurement, which lifts the odds a little more.
-      const commitBonus = st.needsCloud && d.commitRemaining >= d.amount ? 0.04 : 0;
-      const pWin = Math.min(0.9, win + commitBonus);
       return {
         structure: st.label,
         partner_cost_usd: cost,
         net_revenue_usd: d.amount - cost,
-        win_probability: Number(pWin.toFixed(2)),
-        expected_value_usd: Math.round((d.amount - cost) * pWin),
+        ...(st.needsCloud && { covered_by_unused_commit: d.commitRemaining >= d.amount }),
       };
     });
-    return { deal: d.account, partner: p.name, baseline: solo, options: rows };
+    return { deal: d.account, partner: p.name, contract_value_usd: d.amount, options };
   },
 };
 
 const draftIntro: ToolDef = {
   name: 'draft_partner_intro',
-  description: 'Draft the intro email to a partner manager from the match reasons and the last call note.',
+  description: 'Draft the intro email to the partner team. It gives a size band, never the exact value.',
   input_schema: obj({ deal_id: { type: 'string' }, partner_id: { type: 'string' } }, ['deal_id', 'partner_id']),
   run: ({ deal_id, partner_id }) => {
     const d = needDeal(deal_id);
     const m = rankPartners(d).find((x) => x.partner.id === String(partner_id));
     if (!m) throw new Error(`Unknown partner ${partner_id}`);
     const e = introEmail(d, m);
-    return { to: m.partner.managerEmail, subject: e.subject, body: e.body };
+    return { to: m.partner.contact, subject: e.subject, body: e.body };
   },
 };
 
@@ -161,11 +150,11 @@ const draftIntro: ToolDef = {
 
 const selfPartner = (agentId: string) => partnerById(agentId.replace(/^partner_/, ''));
 
-/** Partners look accounts up by name in their own CRM; they never see Northwind's deals. */
+/** Partners look accounts up by name in their own records; they never see Northwend's deals. */
 function findAccount(partnerId: string, name: string): PartnerAccount | undefined {
   const q = name.toLowerCase().trim();
   if (!q) return undefined;
-  return PARTNER_CRM[partnerId]?.find((r) => {
+  return PARTNER_RECORDS[partnerId]?.find((r) => {
     const a = r.account.toLowerCase();
     return a === q || q.includes(a) || a.includes(q);
   });
@@ -173,7 +162,7 @@ function findAccount(partnerId: string, name: string): PartnerAccount | undefine
 
 const checkRelationship: ToolDef = {
   name: 'check_account_relationship',
-  description: "Look up an account in your own company's CRM: do you have a relationship, and what kind.",
+  description: "Look up an account in your own company's records: do you have a relationship, and what kind.",
   input_schema: obj({ account: { type: 'string' } }, ['account']),
   run: ({ account }, ctx) => {
     const rec = findAccount(selfPartner(ctx.agent.id).id, String(account));
@@ -184,7 +173,7 @@ const checkRelationship: ToolDef = {
       relationship: rel === 'active-project' ? 'active project' : rel === 'customer' ? 'existing customer' : 'cloud customer',
       detail:
         rec.unusedCommitUsd !== null
-          ? `On our enterprise agreement; committed spend available this fiscal year: ${band(rec.unusedCommitUsd)}.`
+          ? `On our enterprise agreement; committed spend available this fiscal year: ${sizeBand(rec.unusedCommitUsd)}.`
           : rel === 'active-project'
             ? 'Our team is on site on a current engagement.'
             : 'They buy from us today; no active project.',
@@ -220,5 +209,3 @@ const getTerms: ToolDef = {
 export const TOOLS: Record<string, ToolDef> = Object.fromEntries(
   [HANDOFF, SAVE_ARTIFACT, getDeal, getSignals, scorePartners, sendA2A, modelEconomics, draftIntro, checkRelationship, checkCapacity, getTerms].map((t) => [t.name, t]),
 );
-
-export { band };

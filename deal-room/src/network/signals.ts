@@ -1,4 +1,4 @@
-/** Synthetic account signals, as a research tool would surface them. All fictional. */
+/** Synthetic account signals, as a research tool would surface them. All made up. */
 import type { Deal } from '../data/deals';
 
 export interface Signal {
@@ -8,28 +8,28 @@ export interface Signal {
 }
 
 const SPECIFIC: Record<string, Signal[]> = {
-  harborview: [
-    { date: '2026-11-04', type: 'Contract', text: 'Renewed its Stratus Cloud enterprise agreement with a larger 3-year commit; $820K remains unused this fiscal year.' },
-    { date: '2026-10-18', type: 'Leadership', text: 'New CFO announced a freeze on adding new vendors until Q2, "except through existing cloud agreements".' },
-    { date: '2026-09-30', type: 'Hiring', text: 'Posted 4 revenue-management data roles mentioning dynamic pricing and forecasting.' },
+  dovemarsh: [
+    { date: '2026-11-04', type: 'Contract', text: 'Renewed its Tarnwick Cloud agreement with a larger three-year commit. $1.2M is unused this fiscal year.' },
+    { date: '2026-10-18', type: 'Leadership', text: 'New finance chief paused new vendor contracts until April, except purchases through existing cloud agreements.' },
+    { date: '2026-09-30', type: 'Hiring', text: 'Posted three branch logistics roles that mention delivery tracking.' },
   ],
-  cobalt: [
-    { date: '2026-11-10', type: 'Technology', text: 'Keystone Digital press release: phase 2 of Cobalt’s Ledgerline ERP upgrade starts in January.' },
-    { date: '2026-10-22', type: 'News', text: 'Q3 earnings call: CFO cites "margin visibility by store" as the top 2027 priority.' },
-    { date: '2026-10-02', type: 'Hiring', text: 'Hiring a Director of Merchandising Analytics, reporting to the VP who is our champion.' },
+  bramblemoor: [
+    { date: '2026-11-10', type: 'Technology', text: 'Pellwright Integrators started phase two of the warehouse system rollout.' },
+    { date: '2026-10-22', type: 'News', text: 'Third-quarter results named store stockouts as the main problem to fix in 2027.' },
+    { date: '2026-10-02', type: 'Hiring', text: 'Hiring a Director of Demand Planning who will report to the Head of Supply Chain.' },
   ],
-  delmar: [
-    { date: '2026-11-12', type: 'News', text: 'Regional health regulator published new guidance on third-party data processors, effective March 2027.' },
-    { date: '2026-10-28', type: 'Leadership', text: 'Appointed a new Chief Information Security Officer from a national health service.' },
-    { date: '2026-10-05', type: 'Contract', text: 'Halden & Rowe began a data-governance advisory engagement with Delmar’s executive team.' },
+  quarrywend: [
+    { date: '2026-11-12', type: 'News', text: 'The regional regulator published new rules on third-party data processors, effective March 2027.' },
+    { date: '2026-10-28', type: 'Leadership', text: 'Appointed a new Chief Information Security Officer.' },
+    { date: '2026-10-05', type: 'Contract', text: 'Renewed Wardenmoor Security for access control at all sites.' },
   ],
 };
 
 export function signalsFor(deal: Deal): Signal[] {
   return (
     SPECIFIC[deal.id] ?? [
-      { date: '2026-10-15', type: 'Hiring', text: `${deal.account} is hiring data and analytics roles in ${deal.region}.` },
-      { date: '2026-09-20', type: 'News', text: `${deal.account} named data modernization a 2027 priority in its latest update.` },
+      { date: '2026-10-15', type: 'Hiring', text: `${deal.account} is hiring logistics roles in ${deal.region}.` },
+      { date: '2026-09-20', type: 'News', text: `${deal.account} named delivery times a 2027 priority in its latest update.` },
     ]
   );
 }

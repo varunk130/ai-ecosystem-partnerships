@@ -1,17 +1,21 @@
 {
-  "name": "ai-cosell-matchmaker",
+  "name": "deal-room",
   "private": true,
-  "version": "0.1.0",
+  "version": "0.4.0",
   "type": "module",
-  "description": "PartnerFit: an agent network for B2B co-sell. Agents research the account, match a partner, negotiate agent-to-agent with the partner's own agent, price the deal, and write the plan.",
+  "description": "Two companies' agents negotiate a co-sell deal, a gate checks every message, and people approve the terms.",
   "scripts": {
+    "report": "cd .. && python3 -m partner_ecosystem report data --title \"Partner portfolio review (made-up sample data)\" --out deal-room/public/report.html",
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
-    "test": "vitest run"
+    "test": "vitest run",
+    "leak-test": "node scripts/leak-test.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.14.0",
+    "@fontsource-variable/red-hat-display": "^6.0.0",
+    "@fontsource-variable/red-hat-text": "^6.0.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },

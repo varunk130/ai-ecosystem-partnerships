@@ -1,33 +1,25 @@
 /**
- * Synthetic partner ecosystem for Northwind Analytics, a fictional B2B data
- * platform. Every company and person here is made up.
+ * The eight partners in data/partners.csv that have an agent in the demo.
+ * Scores and tiers come from the Python toolkit. The rest of each profile is
+ * made up, like every company here.
  */
+import { portfolioFor } from './portfolio.ts';
+
+export const US = 'Northwend Logistics';
 
 export type PartnerType = 'Cloud marketplace' | 'Systems integrator' | 'Software partner';
-export type Region = 'North America' | 'EMEA' | 'APAC' | 'LATAM';
-export type Industry =
-  | 'Financial services'
-  | 'Insurance'
-  | 'Retail'
-  | 'Manufacturing'
-  | 'Healthcare'
-  | 'Public sector'
-  | 'Hospitality'
-  | 'Energy'
-  | 'Telecom'
-  | 'Media'
-  | 'Education';
+export type Region = 'North America' | 'Europe' | 'Asia Pacific' | 'Latin America';
+export type Industry = 'Life sciences' | 'Financial services' | 'Freight' | 'Food' | 'Mining' | 'Retail';
 
 /** What is standing between the deal and a signature. Partners solve different blockers. */
-export type Blocker = 'marketplace-procurement' | 'migration-capacity' | 'security-review' | 'crm-integration' | 'erp-integration' | 'exec-access';
+export type Blocker = 'marketplace-procurement' | 'migration-capacity' | 'security-review' | 'sales-integration' | 'finance-integration';
 
 export const BLOCKER_LABEL: Record<Blocker, string> = {
   'marketplace-procurement': 'Wants to buy through a cloud marketplace',
-  'migration-capacity': 'No in-house team to migrate legacy data',
-  'security-review': 'Stuck in security and compliance review',
-  'crm-integration': 'Needs the platform wired into their CRM',
-  'erp-integration': 'Needs finance data from their ERP',
-  'exec-access': 'No access to an executive sponsor',
+  'migration-capacity': 'No in-house team to move old data',
+  'security-review': 'Stuck in security review',
+  'sales-integration': 'Needs shipment status inside their sales system',
+  'finance-integration': 'Needs shipment records inside their finance system',
 };
 
 export interface Partner {
@@ -35,63 +27,61 @@ export interface Partner {
   name: string;
   type: PartnerType;
   initials: string;
-  manager: string;
-  managerEmail: string;
+  contact: string;
   solves: Blocker[];
   industries: Industry[] | 'all';
   regions: Region[];
-  /** Historical win rate on co-sold deals. */
-  winRate: number;
-  /** Median days from intro to the partner's first meeting with the customer. */
+  /** Portfolio score from the toolkit, 0 to 100. */
+  portfolioScore: number;
+  tier: string;
+  /** Days to a first meeting with the customer. */
   responseDays: number;
-  /** Share of partner team capacity already committed this quarter. */
+  /** Share of the partner team's time already booked this quarter. */
   load: number;
-  /** One line a seller would use to describe them. */
   pitch: string;
 }
 
-export const PARTNERS: Partner[] = [
+type Profile = Omit<Partner, 'portfolioScore' | 'tier' | 'contact'>;
+
+const PROFILES: Profile[] = [
   {
-    id: 'stratus', name: 'Stratus Cloud', type: 'Cloud marketplace', initials: 'SC', manager: 'Dana Okafor', managerEmail: 'dana.okafor@stratus.example',
-    solves: ['marketplace-procurement'], industries: 'all', regions: ['North America', 'EMEA', 'APAC', 'LATAM'],
-    winRate: 0.44, responseDays: 3, load: 0.55, pitch: 'Customers can buy on their existing cloud bill and burn down committed spend.',
+    id: 'tarnwick', name: 'Tarnwick Cloud', type: 'Cloud marketplace', initials: 'TC', solves: ['marketplace-procurement'], industries: 'all',
+    regions: ['North America', 'Europe', 'Asia Pacific', 'Latin America'], responseDays: 3, load: 0.55, pitch: 'Customers can buy on their existing cloud bill.',
   },
   {
-    id: 'nimbus', name: 'Nimbus Cloud', type: 'Cloud marketplace', initials: 'NC', manager: 'Leo Varga', managerEmail: 'leo.varga@nimbus.example',
-    solves: ['marketplace-procurement'], industries: 'all', regions: ['North America', 'EMEA', 'APAC'],
-    winRate: 0.39, responseDays: 5, load: 0.4, pitch: 'Private offers through the Nimbus marketplace, counted against cloud commits.',
+    id: 'mossfell', name: 'Mossfell Cloud', type: 'Cloud marketplace', initials: 'MC', solves: ['marketplace-procurement'], industries: 'all',
+    regions: ['North America', 'Europe'], responseDays: 5, load: 0.4, pitch: 'Private offers through the Mossfell marketplace.',
   },
   {
-    id: 'meridian', name: 'Meridian Consulting', type: 'Systems integrator', initials: 'MC', manager: 'Priya Raman', managerEmail: 'priya.raman@meridian.example',
-    solves: ['migration-capacity', 'exec-access'], industries: ['Financial services', 'Insurance'], regions: ['North America', 'EMEA'],
-    winRate: 0.47, responseDays: 6, load: 0.8, pitch: 'Runs data modernization programs for banks and insurers.',
+    id: 'fenbrook', name: 'Fenbrook Advisory', type: 'Systems integrator', initials: 'FA', solves: ['migration-capacity'], industries: ['Freight', 'Financial services'],
+    regions: ['Europe'], responseDays: 6, load: 0.6, pitch: 'Moves freight companies off old transport systems.',
   },
   {
-    id: 'keystone', name: 'Keystone Digital', type: 'Systems integrator', initials: 'KD', manager: 'Marco Silva', managerEmail: 'marco.silva@keystone.example',
-    solves: ['migration-capacity', 'erp-integration'], industries: ['Retail', 'Manufacturing', 'Hospitality', 'Energy'], regions: ['North America', 'LATAM'],
-    winRate: 0.41, responseDays: 4, load: 0.5, pitch: 'Mid-market integrator for retail and industrial companies.',
+    id: 'pellwright', name: 'Pellwright Integrators', type: 'Systems integrator', initials: 'PI', solves: ['migration-capacity', 'finance-integration', 'sales-integration'],
+    industries: ['Retail', 'Food', 'Mining'], regions: ['North America', 'Europe'], responseDays: 4, load: 0.5, pitch: 'Integrates retail and food supply chains.',
   },
   {
-    id: 'halden', name: 'Halden & Rowe', type: 'Systems integrator', initials: 'HR', manager: 'Sofia Lind', managerEmail: 'sofia.lind@haldenrowe.example',
-    solves: ['migration-capacity', 'exec-access', 'security-review'], industries: ['Healthcare', 'Public sector', 'Education', 'Telecom'], regions: ['EMEA', 'APAC'],
-    winRate: 0.38, responseDays: 9, load: 0.35, pitch: 'Advisory firm with C-level relationships in regulated industries.',
+    id: 'thornmoor', name: 'Thornmoor Systems', type: 'Systems integrator', initials: 'TS', solves: ['migration-capacity', 'security-review'], industries: ['Mining', 'Financial services'],
+    regions: ['Asia Pacific'], responseDays: 9, load: 0.35, pitch: 'Runs regulated technology projects across Asia Pacific.',
   },
   {
-    id: 'pipewise', name: 'Pipewise CRM', type: 'Software partner', initials: 'PW', manager: 'Jordan Blake', managerEmail: 'jordan.blake@pipewise.example',
-    solves: ['crm-integration'], industries: 'all', regions: ['North America', 'EMEA', 'APAC', 'LATAM'],
-    winRate: 0.36, responseDays: 2, load: 0.3, pitch: 'Certified two-way integration with the leading mid-market CRM.',
+    id: 'pipelark', name: 'Pipelark Sales', type: 'Software partner', initials: 'PS', solves: ['sales-integration'], industries: 'all',
+    regions: ['North America', 'Europe', 'Asia Pacific', 'Latin America'], responseDays: 2, load: 0.3, pitch: 'Shows shipment status inside the customer record.',
   },
   {
-    id: 'ledgerline', name: 'Ledgerline ERP', type: 'Software partner', initials: 'LL', manager: 'Amara Chen', managerEmail: 'amara.chen@ledgerline.example',
-    solves: ['erp-integration'], industries: ['Manufacturing', 'Retail', 'Energy', 'Financial services'], regions: ['North America', 'EMEA'],
-    winRate: 0.4, responseDays: 4, load: 0.45, pitch: 'Native connector for ERP finance and supply-chain data.',
+    id: 'ledgermoor', name: 'Ledgermoor Finance', type: 'Software partner', initials: 'LF', solves: ['finance-integration'], industries: ['Life sciences', 'Retail', 'Food', 'Financial services'],
+    regions: ['North America', 'Europe'], responseDays: 4, load: 0.45, pitch: 'Feeds shipment and batch records straight into the finance system.',
   },
   {
-    id: 'arcadia', name: 'Arcadia Security', type: 'Software partner', initials: 'AS', manager: 'Kenji Mori', managerEmail: 'kenji.mori@arcadia.example',
-    solves: ['security-review'], industries: 'all', regions: ['North America', 'EMEA', 'APAC'],
-    winRate: 0.42, responseDays: 3, load: 0.6, pitch: 'Pre-approved security controls that shortcut vendor risk reviews.',
+    id: 'wardenmoor', name: 'Wardenmoor Security', type: 'Software partner', initials: 'WS', solves: ['security-review'], industries: 'all',
+    regions: ['North America', 'Europe', 'Asia Pacific'], responseDays: 3, load: 0.6, pitch: 'Supplies security evidence that review teams already accept.',
   },
 ];
+
+export const PARTNERS: Partner[] = PROFILES.map((p) => {
+  const { score, tier } = portfolioFor(p.name);
+  return { ...p, portfolioScore: score, tier, contact: `partners@${p.id}.example` };
+});
 
 export const partnerById = (id: string): Partner => {
   const p = PARTNERS.find((x) => x.id === id);

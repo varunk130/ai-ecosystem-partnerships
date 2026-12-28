@@ -12,7 +12,7 @@
 import Anthropic from '@anthropic-ai/sdk';
 import type { Connect, Plugin } from 'vite';
 
-const MODEL = process.env.AGENT_MODEL ?? 'claude-opus-5-5';
+const MODEL = process.env.AGENT_MODEL ?? 'claude-opus-5-6';
 
 let client: Anthropic | null = null;
 function getClient(): Anthropic | null {
