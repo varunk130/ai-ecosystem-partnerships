@@ -1,8 +1,9 @@
-import { createContext, useContext, useEffect, useReducer, type ReactNode } from 'react';
-import { reduce, START, type Action, type Deal } from '../deal/state';
+import { useContext, useEffect, useReducer, type ReactNode } from 'react';
+import { reduce, START, type Deal } from '../deal/state';
+import { DealContext } from './context';
 
 /** Saved in this browser only. Change the key when the shape of the deal changes. */
-const KEY = 'partner-deal.v1';
+const KEY = 'partner-deal.v2';
 function load(): Deal {
   try {
     const saved = JSON.parse(localStorage.getItem(KEY) ?? 'null');
@@ -12,7 +13,6 @@ function load(): Deal {
   }
 }
 
-const Ctx = createContext<{ deal: Deal; send: (a: Action) => void } | null>(null);
 export function DealProvider({ children }: { children: ReactNode }) {
   const [deal, send] = useReducer(reduce, undefined, load);
   useEffect(() => {
@@ -22,10 +22,10 @@ export function DealProvider({ children }: { children: ReactNode }) {
       // Storage is off. The demo still works and starts fresh next time.
     }
   }, [deal]);
-  return <Ctx.Provider value={{ deal, send }}>{children}</Ctx.Provider>;
+  return <DealContext.Provider value={{ deal, send }}>{children}</DealContext.Provider>;
 }
 export function useDeal() {
-  const c = useContext(Ctx);
+  const c = useContext(DealContext);
   if (!c) throw new Error('useDeal needs a DealProvider');
   return { ...c, set: (patch: Partial<Deal>) => c.send({ type: 'set', patch }) };
 }
