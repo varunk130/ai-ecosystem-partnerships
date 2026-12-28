@@ -3,7 +3,7 @@ import { CATEGORY, LIBRARY, PLUGINS } from '../app/library';
 import { Markdown } from '../components/Markdown';
 import { Head, Seg } from '../components/ui';
 
-export function SkillsView({ name }: { name?: string }) {
+export function Skills({ name }: { name?: string }) {
   const skill = LIBRARY.find((s) => s.name === name) ?? LIBRARY.find((s) => s.name === 'negotiation-prep')!;
   const [want, setWant] = useState<'example' | 'method'>('example');
   const [q, setQ] = useState('');
@@ -13,7 +13,7 @@ export function SkillsView({ name }: { name?: string }) {
   return (
     <>
       <Head title="Skills">
-        {LIBRARY.length} written methods for partnership work. An agent reads one before it does the job, and you can use the same files in Claude Code.
+        {LIBRARY.length} written methods for partnership work. Each step in the deal names the one it follows. Use the same files in Claude Code on your own partnerships.
       </Head>
       <div className="rail">
         <aside className="panel">

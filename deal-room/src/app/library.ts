@@ -1,6 +1,11 @@
 /** The repository's own skills, examples and plugin file, read at build time so the demo shows exactly what people install. */
 import market from '../../../.claude-plugin/marketplace.json';
-import { parseSkill } from '../agent/skills';
+
+function parseSkill(raw: string) {
+  const [, meta = '', body = raw] = raw.match(/^---\n([\s\S]*?)\n---\n?([\s\S]*)$/) ?? [];
+  const field = (key: string) => meta.match(new RegExp(`^${key}:\\s*(.+)$`, 'm'))?.[1].trim().replace(/^'(.*)'$/, '$1').replace(/''/g, "'") ?? '';
+  return { name: field('name'), description: field('description'), body: body.trim() };
+}
 
 const skillFiles = import.meta.glob('../../../skills/*/*/SKILL.md', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
 const exampleFiles = import.meta.glob('../../../examples/*.md', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
