@@ -1,8 +1,0 @@
-.DS_Store
-__pycache__/
-.ruff_cache/
-*.pyc
-.venv/
-
-# Created by ./install.sh --project when run inside this repo
-.claude/

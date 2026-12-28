@@ -1,0 +1,74 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "ai-ecosystem-partnerships",
+  "owner": {
+    "name": "Varun Kulkarni"
+  },
+  "metadata": {
+    "description": "Partnership skills for Claude Code, from first idea to renewal",
+    "version": "0.4.0"
+  },
+  "plugins": [
+    {
+      "name": "partner-strategy",
+      "description": "Decide whether to partner, with whom, and why.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/1-strategy/ecosystem-landscape-map",
+        "./skills/1-strategy/partnership-thesis",
+        "./skills/1-strategy/product-partnership-evaluator"
+      ]
+    },
+    {
+      "name": "partner-vetting",
+      "description": "Research, score and check partners before you invest time in them.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/2-find-and-vet/model-provider-dependency",
+        "./skills/2-find-and-vet/partner-due-diligence",
+        "./skills/2-find-and-vet/partner-fit-scorecard",
+        "./skills/2-find-and-vet/partner-research"
+      ]
+    },
+    {
+      "name": "partner-deals",
+      "description": "Structure, price, negotiate and brief a partnership deal.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/3-deal/agentic-trust-agreement",
+        "./skills/3-deal/deal-structure-designer",
+        "./skills/3-deal/negotiation-prep",
+        "./skills/3-deal/partner-exec-briefing",
+        "./skills/3-deal/partnership-business-case",
+        "./skills/3-deal/term-sheet-builder"
+      ]
+    },
+    {
+      "name": "partner-go-to-market",
+      "description": "Launch and sell with partners: marketplaces, integrations, shared accounts and joint plans.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/4-go-to-market/agent-ecosystem-distribution",
+        "./skills/4-go-to-market/cloud-marketplace-gtm",
+        "./skills/4-go-to-market/co-sell-account-mapping",
+        "./skills/4-go-to-market/integration-launch-plan",
+        "./skills/4-go-to-market/joint-business-plan"
+      ]
+    },
+    {
+      "name": "partner-operations",
+      "description": "Review results, prepare quarterly reviews and decide renewals.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/5-operate/ecosystem-review",
+        "./skills/5-operate/partner-qbr-brief",
+        "./skills/5-operate/partnership-renewal-review"
+      ]
+    }
+  ]
+}
