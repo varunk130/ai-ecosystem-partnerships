@@ -1,6 +1,6 @@
 # Example: Agreement Drafting for Corvenmoor Labs and Tarnwick Cloud
 
-Skill: [agreement-drafting](../skills/3-deal/agreement-drafting/SKILL.md). All companies and numbers are synthetic. The clauses are sample wording, not legal advice. This is step 6 of the [live demo](https://varunk130.github.io/ai-ecosystem-partnerships/#/step/terms).
+Skill: [agreement-drafting](../skills/3-deal/agreement-drafting/SKILL.md). All companies and numbers are synthetic. The clauses are sample wording, not legal advice. This is step 9 of the [live demo](https://varunk130.github.io/ai-ecosystem-partnerships/#/step/terms).
 
 ## The prompt
 

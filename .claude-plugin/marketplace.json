@@ -34,7 +34,7 @@
     },
     {
       "name": "partner-deals",
-      "description": "Answer a partner, draft agreements, review contracts, prepare negotiations and win approval.",
+      "description": "Set prices, answer a partner, draft agreements, review contracts, prepare negotiations and win approval.",
       "source": "./",
       "strict": false,
       "skills": [
@@ -44,6 +44,7 @@
         "./skills/3-deal/deal-structure-designer",
         "./skills/3-deal/negotiation-prep",
         "./skills/3-deal/partner-exec-briefing",
+        "./skills/3-deal/partner-pricing",
         "./skills/3-deal/partnership-business-case",
         "./skills/3-deal/rfi-response",
         "./skills/3-deal/term-sheet-builder"
@@ -51,7 +52,7 @@
     },
     {
       "name": "partner-go-to-market",
-      "description": "Launch and sell with partners: marketplaces, integrations, marketing terms, shared accounts and joint plans.",
+      "description": "Launch and sell with partners: models and toolkits, marketplaces, integrations, marketing terms, shared accounts and joint plans.",
       "source": "./",
       "strict": false,
       "skills": [
@@ -60,7 +61,8 @@
         "./skills/4-go-to-market/co-sell-account-mapping",
         "./skills/4-go-to-market/integration-launch-plan",
         "./skills/4-go-to-market/joint-business-plan",
-        "./skills/4-go-to-market/marketing-terms"
+        "./skills/4-go-to-market/marketing-terms",
+        "./skills/4-go-to-market/model-and-toolkit-plan"
       ]
     },
     {

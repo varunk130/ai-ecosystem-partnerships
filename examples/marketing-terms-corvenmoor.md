@@ -1,6 +1,6 @@
 # Example: Marketing Terms for the Corvenmoor and Tarnwick Launch
 
-Skill: [marketing-terms](../skills/4-go-to-market/marketing-terms/SKILL.md). All companies and numbers are synthetic. This is step 10 of the [live demo](https://varunk130.github.io/ai-ecosystem-partnerships/#/step/launch).
+Skill: [marketing-terms](../skills/4-go-to-market/marketing-terms/SKILL.md). All companies and numbers are synthetic. This is step 14 of the [live demo](https://varunk130.github.io/ai-ecosystem-partnerships/#/step/launch).
 
 ## The prompt
 
