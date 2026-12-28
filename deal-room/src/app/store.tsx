@@ -1,48 +1,31 @@
 import { createContext, useContext, useEffect, useReducer, type ReactNode } from 'react';
-import { newBook, reduce, runAll, taskFor, type Action, type Book, type DealState, type Task } from '../room/state';
+import { reduce, START, type Action, type Deal } from '../deal/state';
 
-type BookAction = { deal: string; do: Action } | { all: 'run' | 'reset' };
-
-function step(book: Book, a: BookAction): Book {
-  if ('all' in a) return a.all === 'run' ? runAll(book) : newBook();
-  return { ...book, [a.deal]: reduce(book[a.deal], a.do) };
-}
-
-/** Saved in this browser only. Bump the version when the shape of a deal changes. */
-const KEY = 'deal-room.v1';
-function load(): Book {
-  const fresh = newBook();
+/** Saved in this browser only. Change the key when the shape of the deal changes. */
+const KEY = 'partner-deal.v1';
+function load(): Deal {
   try {
-    const saved = JSON.parse(localStorage.getItem(KEY) ?? 'null') as Book | null;
-    return saved && Object.keys(fresh).every((id) => saved[id]?.audit) ? saved : fresh;
+    const saved = JSON.parse(localStorage.getItem(KEY) ?? 'null');
+    return saved ? { ...START, ...saved } : START;
   } catch {
-    return fresh;
+    return START;
   }
 }
 
-const Ctx = createContext<{ book: Book; send: (a: BookAction) => void } | null>(null);
-
-export function BookProvider({ children }: { children: ReactNode }) {
-  const [book, send] = useReducer(step, undefined, load);
+const Ctx = createContext<{ deal: Deal; send: (a: Action) => void } | null>(null);
+export function DealProvider({ children }: { children: ReactNode }) {
+  const [deal, send] = useReducer(reduce, undefined, load);
   useEffect(() => {
     try {
-      localStorage.setItem(KEY, JSON.stringify(book));
+      localStorage.setItem(KEY, JSON.stringify(deal));
     } catch {
-      // Storage is off. The demo still works, it just starts fresh next time.
+      // Storage is off. The demo still works and starts fresh next time.
     }
-  }, [book]);
-  return <Ctx.Provider value={{ book, send }}>{children}</Ctx.Provider>;
+  }, [deal]);
+  return <Ctx.Provider value={{ deal, send }}>{children}</Ctx.Provider>;
 }
-
-export function useBook() {
+export function useDeal() {
   const c = useContext(Ctx);
-  if (!c) throw new Error('useBook needs a BookProvider');
-  return c;
+  if (!c) throw new Error('useDeal needs a DealProvider');
+  return { ...c, set: (patch: Partial<Deal>) => c.send({ type: 'set', patch }) };
 }
-
-export function useDeal(id: string): [DealState, (a: Action) => void] {
-  const { book, send } = useBook();
-  return [book[id], (a) => send({ deal: id, do: a })];
-}
-
-export const tasksOf = (book: Book): Task[] => Object.values(book).map(taskFor).filter((t): t is Task => t !== null);

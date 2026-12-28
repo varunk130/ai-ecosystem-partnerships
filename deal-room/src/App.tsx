@@ -1,27 +1,22 @@
 import { lazy, Suspense, useEffect, useState } from 'react';
-import { BookProvider, tasksOf, useBook } from './app/store';
-import { TOURS } from './app/tours';
-import { dealById } from './data/deals';
-import { ApprovalsView } from './views/ApprovalsView';
-import { BriefView, BriefsView } from './views/BriefsView';
-import { HomeView } from './views/HomeView';
-import { ResultsView } from './views/ResultsView';
-import { RoomView } from './views/RoomView';
+import { DealProvider, useDeal } from './app/store';
+import { JOBS, PHASES, STEPS, stepOf } from './deal/steps';
+import { Approve, Contract, Negotiate } from './steps/agree';
+import { Meeting, Need, Partner } from './steps/find';
+import { Launch, Renew, Sell } from './steps/grow';
+import { Questions, Scope, TermsStep } from './steps/shape';
+import { Home } from './pages/Home';
 
-const AgentsView = lazy(() => import('./views/AgentsView').then((m) => ({ default: m.AgentsView })));
-const SkillsView = lazy(() => import('./views/SkillsView').then((m) => ({ default: m.SkillsView })));
-const PluginsView = lazy(() => import('./views/PluginsView').then((m) => ({ default: m.PluginsView })));
-const SafetyView = lazy(() => import('./views/SafetyView').then((m) => ({ default: m.SafetyView })));
-const HowView = lazy(() => import('./views/HowView').then((m) => ({ default: m.HowView })));
+const Agents = lazy(() => import('./pages/Agents').then((m) => ({ default: m.Agents })));
+const DealFile = lazy(() => import('./pages/DealFile').then((m) => ({ default: m.DealFile })));
+const Skills = lazy(() => import('./pages/Skills').then((m) => ({ default: m.Skills })));
+const Plugins = lazy(() => import('./pages/Plugins').then((m) => ({ default: m.Plugins })));
+const How = lazy(() => import('./pages/How').then((m) => ({ default: m.How })));
 
-const NAV: [string, [string, string][]][] = [
-  ['Start', [['', 'Summary']]],
-  ['Work a deal', [['briefs', 'Deal briefs'], ['room', 'Deal room'], ['approvals', 'Approvals'], ['results', 'Results']]],
-  ['Look inside', [['agents', 'Agents'], ['skills', 'Skills'], ['plugins', 'Plugins'], ['safety', 'Leak test'], ['how', 'Decisions']]],
-];
+const VIEWS = { need: Need, partner: Partner, meeting: Meeting, questions: Questions, scope: Scope, terms: TermsStep, contract: Contract, negotiate: Negotiate, approve: Approve, launch: Launch, sell: Sell, renew: Renew };
+const MORE = [['file', 'Deal file'], ['agents', 'Agents'], ['skills', 'Skills'], ['plugins', 'Plugins'], ['how', 'How I built it']] as const;
 
 const read = () => window.location.hash.replace(/^#\/?/, '').split('/').filter(Boolean);
-
 function useRoute(): string[] {
   const [route, setRoute] = useState(read);
   useEffect(() => {
@@ -35,77 +30,51 @@ function useRoute(): string[] {
   return route;
 }
 
-function TourBar({ tour, at, move, close }: { tour: string; at: number; move: (n: number) => void; close: () => void }) {
-  const t = TOURS.find((x) => x.id === tour)!;
-  const s = t.steps[at];
-  const last = at === t.steps.length - 1;
-  return (
-    <aside className="tour" aria-label={`${t.name} tour`}>
-      <p aria-live="polite">
-        <strong>{s.title}</strong> ({at + 1} of {t.steps.length}). {s.notice}
-      </p>
-      <div className="row">
-        {at > 0 && <button className="btn" onClick={() => move(at - 1)}>Back</button>}
-        {!last && <button className="btn go" onClick={() => move(at + 1)}>Next: {t.steps[at + 1].title}</button>}
-        <button className={`btn ${last ? 'go' : ''}`} onClick={close}>{last ? 'Finish tour' : 'End tour'}</button>
-      </div>
-    </aside>
-  );
-}
-
 function Shell() {
   const [page = '', arg] = useRoute();
-  const { book } = useBook();
-  const waiting = tasksOf(book).length;
-  const [tour, setTour] = useState<{ id: string; at: number } | null>(null);
-
-  const go = (id: string, at: number) => {
-    setTour({ id, at });
-    window.location.hash = TOURS.find((t) => t.id === id)!.steps[at].href;
-  };
+  const { deal } = useDeal();
+  const [job, setJob] = useState('');
+  const step = page === 'step' ? stepOf(arg) : undefined;
+  const more = MORE.some(([k]) => k === page);
+  const home = !step && !more;
 
   let view;
-  if (page === 'briefs') view = arg && dealById(arg) ? <BriefView key={arg} id={arg} /> : <BriefsView />;
-  else if (page === 'room') view = <RoomView key={arg} id={arg && dealById(arg) ? arg : 'helixfen'} />;
-  else if (page === 'approvals') view = <ApprovalsView />;
-  else if (page === 'results') view = <ResultsView />;
-  else if (page === 'agents') view = <AgentsView />;
-  else if (page === 'skills') view = <SkillsView name={arg} />;
-  else if (page === 'plugins') view = <PluginsView />;
-  else if (page === 'safety') view = <SafetyView />;
-  else if (page === 'how') view = <HowView />;
-  else view = <HomeView startTour={(id) => go(id, 0)} />;
-  const home = !NAV.some(([, links]) => links.some(([k]) => k && k === page));
+  if (step) { const V = VIEWS[step.id]; view = <V key={step.id} />; }
+  else if (page === 'file') view = <DealFile />;
+  else if (page === 'agents') view = <Agents />;
+  else if (page === 'skills') view = <Skills name={arg} />;
+  else if (page === 'plugins') view = <Plugins />;
+  else if (page === 'how') view = <How />;
+  else view = <Home openAs={(id) => { setJob(id); window.location.hash = `#/step/${JOBS[id].steps[0]}`; }} />;
+
+  useEffect(() => {
+    if (!page) document.querySelector('.side')?.scrollTo(0, 0);
+    else document.querySelector('.side a[aria-current="page"]')?.scrollIntoView({ block: 'nearest', inline: 'center' });
+  }, [page, arg]);
 
   return (
     <div className="shell">
       <div className="side">
         <a className="brand" href="#/"><img src="./favicon.svg" alt="" /> Partner Deal Room</a>
+        <label className="job">Show steps for<select value={job} onChange={(e) => setJob(e.target.value)}><option value="">Everyone</option>{Object.entries(JOBS).map(([id, j]) => <option key={id} value={id}>{j.name}</option>)}</select></label>
         <nav aria-label="Main">
-          {NAV.map(([group, links]) => (
-            <div key={group}>
-              <span className="group">{group}</span>
-              {links.map(([key, label]) => (
-                <a key={key} href={`#/${key}`} aria-current={(key ? page === key : home) ? 'page' : undefined}>
-                  {label}
-                  {key === 'approvals' && waiting > 0 && <span className="count" aria-label={`${waiting} waiting`}>{waiting}</span>}
+          <div><a href="#/" aria-current={home ? 'page' : undefined}>Summary</a></div>
+          {PHASES.map((phase) => (
+            <div key={phase}>
+              <span className="group">{phase}</span>
+              {STEPS.map((s, i) => s.phase === phase && (
+                <a key={s.id} href={`#/step/${s.id}`} className={job && !JOBS[job].steps.includes(s.id) ? 'faded' : ''} aria-current={step === s ? 'page' : undefined}>
+                  <span><i className={deal.done.includes(s.id) ? 'tick on' : 'tick'} aria-hidden="true">{deal.done.includes(s.id) ? '✓' : i + 1}</i>{s.title}{deal.done.includes(s.id) && <span className="sr"> (decided)</span>}</span>
                 </a>
               ))}
             </div>
           ))}
+          <div><span className="group">Look inside</span>{MORE.map(([k, label]) => <a key={k} href={`#/${k}`} aria-current={page === k ? 'page' : undefined}>{label}</a>)}</div>
         </nav>
-        <p className="note">Every company, deal and price here is made up. The agents are scripted, so nothing needs a key and nothing leaves your browser.</p>
       </div>
-      <main className={`main ${home ? 'wide' : ''}`}>
-        <Suspense fallback={<p className="dim">Loading…</p>}>{view}</Suspense>
-      </main>
-      {tour && <TourBar tour={tour.id} at={tour.at} move={(n) => go(tour.id, n)} close={() => setTour(null)} />}
+      <main className={`main ${home ? 'wide' : ''}`}><Suspense fallback={<p className="dim">Loading…</p>}>{view}</Suspense></main>
     </div>
   );
 }
 
-export const App = () => (
-  <BookProvider>
-    <Shell />
-  </BookProvider>
-);
+export const App = () => <DealProvider><Shell /></DealProvider>;
